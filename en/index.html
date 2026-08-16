@@ -224,7 +224,9 @@
             background: var(--accent-gold); color: #14110A; font-weight: 700; font-size: 0.72rem;
             letter-spacing: 0.04em; padding: 0.3rem 0.85rem; border-radius: 50px; box-shadow: 0 6px 16px var(--accent-gold-glow);
             display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+            text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
+        .soon-chip:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 10px 22px var(--accent-gold-glow); }
 
         /* --- BENEFICIOS --- */
         .benefits { background: var(--bg-alt); }
@@ -526,7 +528,7 @@
 <a class="calc-item" href="/en/calculadoras/sugar-industry-unit-converter/" role="menuitem"><span class="ic">⇄</span><span><span class="tt">Conversion</span><span class="ds">Process units, updates itself</span></span></a>
 <a class="calc-item" href="/en/calculadoras/brix-pol-purity-calculator/" role="menuitem"><span class="ic">🧪</span><span><span class="tt">Purity</span><span class="ds">From Brix and Pol</span></span></a>
 <a class="calc-item" href="/en/calculadoras/juice-syrup-molasses-density-calculator/" role="menuitem"><span class="ic">⚖</span><span><span class="tt">Density</span><span class="ds">Product and Brix → density</span></span></a>
-<a class="calc-item" href="/en/calculadoras/sugar-factory-yield-calculator/" role="menuitem"><span class="ic">📈</span><span><span class="tt">Yield</span><span class="ds">Factory yield from shift production data</span></span></a>
+<a class="calc-item" href="/en/calculadoras/sugar-factory-yield-calculator/" role="menuitem"><span class="ic">📈</span><span><span class="tt">Yield</span><span class="ds">Industrial yield from shift production data</span></span></a>
 </div>
 <div class="calc-group-block">
 <div class="calc-group-title">Milling and extraction</div>
@@ -580,8 +582,8 @@
 <div class="container hero-grid">
 <div class="hero-content">
 <span class="badge" data-i18n="hero_badge">Industrial technical tool · 100% Offline</span>
-<h1 data-i18n-html="hero_title">Your sugar mill calculations, <span>solved on your phone and without internet</span></h1>
-<p class="hero-sub" data-i18n="hero_sub">SugarPlantCalc brings Brix, Pol, purity, extraction, mass balance, clarification and evaporation into a single app. Plant results in seconds, even with no signal.</p>
+<h1 data-i18n-html="hero_title">Your sugar mill calculations, <span>solved wherever you are</span></h1>
+<p class="hero-sub" data-i18n="hero_sub">Use the calculators right here on the web, or install the app and work offline in the plant. Brix, Pol, purity, extraction, mass balance, clarification and evaporation, in seconds.</p>
 <div class="hero-stats">
 <div class="stat"><h4 data-i18n="stat1n">+10</h4><p data-i18n="stat1l">Calculators</p></div>
 <div class="stat"><h4 data-i18n="stat2n">100%</h4><p data-i18n="stat2l">Offline in plant</p></div>
@@ -590,7 +592,7 @@
 </div>
 <div class="hero-visual">
 <div class="phone">
-<span class="soon-chip" data-i18n="gp_soon">Coming soon to Google Play</span>
+<a class="soon-chip" data-i18n="gp_soon" href="https://play.google.com/store/apps/details?id=com.ingenio.calc" rel="noopener" target="_blank">Available on Google Play</a>
 <img alt="Pantalla principal de la app SugarPlantCalc" fetchpriority="high" height="1120" sizes="(max-width: 768px) 240px, 250px" src="../assets/img/screenshot-1.jpg" srcset="../assets/img/screenshot-1-mobile.jpg 320w, ../assets/img/screenshot-1.jpg 560w" width="560"/>
 </div>
 </div>
@@ -750,7 +752,7 @@
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button"><span data-i18n="faq_q2">When will it be available?</span><span class="faq-chevron">+</span></button>
-<div class="faq-a"><p data-i18n="faq_a2">It is in final testing. It will be available on Google Play soon.</p></div>
+<div class="faq-a"><p data-i18n="faq_a2">It is already available on Google Play, ready to download and install.</p></div>
 </div>
 <div class="faq-item">
 <button aria-expanded="false" class="faq-q" type="button"><span data-i18n="faq_q3">Who is it for?</span><span class="faq-chevron">+</span></button>
@@ -811,7 +813,7 @@
 <li><a data-i18n="foot_privacy" href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacy policy</a></li>
 <li><a href="mailto:sugarfactory1995@gmail.com">sugarfactory1995@gmail.com</a></li>
 <li><a class="js-cookie-prefs" href="#">Cookie preferences</a></li>
-<li><span data-i18n="gp_soon_foot">Google Play (coming soon)</span></li>
+<li><a data-i18n="gp_soon_foot" href="https://play.google.com/store/apps/details?id=com.ingenio.calc" rel="noopener" target="_blank">Download on Google Play</a></li>
 </ul>
 </div>
 <p class="copyright" data-i18n="foot_copy">© 2026 SugarPlantCalc. All rights reserved. Developed by Ing. Yeider Rodríguez Molina.</p>
@@ -835,10 +837,10 @@
             es: {
                 nav_features: 'Funciones', nav_compare: 'Comparativa', nav_about: 'Sobre mí', nav_faq: 'FAQ', nav_calc: 'Calculadoras',
                 hero_badge: 'Herramienta técnica industrial · 100% Offline',
-                hero_title: 'Los cálculos de tu ingenio, <span>resueltos en el celular y sin internet</span>',
-                hero_sub: 'SugarPlantCalc reúne Brix, Pol, pureza, extracción, balance de masa, clarificación y evaporación en una sola app. Resultados de planta en segundos, aunque no tengas señal.',
+                hero_title: 'Los cálculos de tu ingenio, <span>resueltos donde estés</span>',
+                hero_sub: 'Usa las calculadoras aquí mismo en la web, o instala la app y trabaja sin internet en planta. Brix, Pol, pureza, extracción, balance de masa, clarificación y evaporación, en segundos.',
                 stat1n: '+10', stat1l: 'Calculadoras', stat2n: '100%', stat2l: 'Offline en planta', stat3n: '3', stat3l: 'Idiomas',
-                gp_soon: 'Próximamente en Google Play',
+                gp_soon: 'Disponible en Google Play',
                 ben_badge: 'Ventajas', ben_title: 'Pensada para el ritmo real de la planta', ben_sub: 'Menos hojas de cálculo, menos errores, más decisiones rápidas donde ocurre el proceso.',
                 ben1_t: 'Velocidad', ben1_d: 'Resultados en segundos. Deja atrás las fórmulas manuales y las hojas de cálculo lentas.',
                 ben2_t: 'Cero errores', ben2_d: 'Fórmulas validadas del proceso azucarero. Menos reprocesos y decisiones más seguras.',
@@ -872,7 +874,7 @@
                 about_cta: 'Escríbeme',
                 faq_badge: 'Preguntas frecuentes', faq_title: 'Resolvemos tus dudas', faq_sub: 'Lo que más pregunta el personal de proceso sobre SugarPlantCalc.',
                 faq_q1: '¿Necesito internet para usarla?', faq_a1: 'No. Todos los cálculos funcionan 100% offline, ideal para el trabajo en planta sin señal.',
-                faq_q2: '¿Cuándo estará disponible?', faq_a2: 'Está en fase final de pruebas. Muy pronto estará disponible en Google Play.',
+                faq_q2: '¿Cuándo estará disponible?', faq_a2: 'Ya está disponible en Google Play, lista para descargar e instalar.',
                 faq_q3: '¿Para quién está pensada?', faq_a3: 'Para ingenieros de procesos, personal de laboratorio, supervisores y operadores de ingenios azucareros.',
                 faq_q4: '¿Qué cálculos incluye?', faq_a4: 'Brix, Pol, pureza, extracción, imbibición, balance de masa, recuperación, clarificación, evaporación y conversión de unidades.',
                 faq_q5: '¿En qué dispositivos funciona?', faq_a5: 'En teléfonos y tablets Android.',
@@ -883,16 +885,16 @@
                 form_name: 'Nombre completo', form_email: 'Correo electrónico', form_message: 'Mensaje', ph_cname: 'Ing. Juan Pérez', ph_message: 'Describe tu duda o sugerencia sobre la app...', contact_btn: 'Enviar mensaje',
                 form_success_contact: '¡Gracias! Tu mensaje fue enviado. Te responderé pronto.',
                 foot_tagline: 'Calculadoras de proceso azucarero, 100% offline, por Ing. Yeider Rodríguez Molina.',
-                foot_privacy: 'Política de privacidad', gp_soon_foot: 'Google Play (próximamente)',
+                foot_privacy: 'Política de privacidad', gp_soon_foot: 'Descargar en Google Play',
                 foot_copy: '© 2026 SugarPlantCalc. Todos los derechos reservados. Desarrollado por Ing. Yeider Rodríguez Molina.'
             },
             en: {
                 nav_features: 'Features', nav_compare: 'Comparison', nav_about: 'About', nav_faq: 'FAQ', nav_calc: 'Calculators',
                 hero_badge: 'Industrial technical tool · 100% Offline',
-                hero_title: 'Your sugar mill calculations, <span>solved on your phone and without internet</span>',
-                hero_sub: 'SugarPlantCalc brings Brix, Pol, purity, extraction, mass balance, clarification and evaporation into a single app. Plant results in seconds, even with no signal.',
+                hero_title: 'Your sugar mill calculations, <span>solved wherever you are</span>',
+                hero_sub: 'Use the calculators right here on the web, or install the app and work offline in the plant. Brix, Pol, purity, extraction, mass balance, clarification and evaporation, in seconds.',
                 stat1n: '+10', stat1l: 'Calculators', stat2n: '100%', stat2l: 'Offline in plant', stat3n: '3', stat3l: 'Languages',
-                gp_soon: 'Coming soon to Google Play',
+                gp_soon: 'Available on Google Play',
                 ben_badge: 'Benefits', ben_title: 'Built for the real pace of the plant', ben_sub: 'Fewer spreadsheets, fewer errors, faster decisions right where the process happens.',
                 ben1_t: 'Speed', ben1_d: 'Results in seconds. Leave behind manual formulas and slow spreadsheets.',
                 ben2_t: 'Zero errors', ben2_d: 'Validated sugar-process formulas. Fewer reworks and safer decisions.',
@@ -926,7 +928,7 @@
                 about_cta: 'Contact me',
                 faq_badge: 'FAQ', faq_title: 'Answering your questions', faq_sub: 'The most common questions process staff ask about SugarPlantCalc.',
                 faq_q1: 'Do I need internet to use it?', faq_a1: 'No. All calculations work 100% offline, ideal for plant work with no signal.',
-                faq_q2: 'When will it be available?', faq_a2: 'It is in final testing. It will be available on Google Play soon.',
+                faq_q2: 'When will it be available?', faq_a2: 'It is already available on Google Play, ready to download and install.',
                 faq_q3: 'Who is it for?', faq_a3: 'For process engineers, lab staff, supervisors and operators at sugar mills.',
                 faq_q4: 'What calculations does it include?', faq_a4: 'Brix, Pol, purity, extraction, imbibition, mass balance, recovery, clarification, evaporation and unit conversion.',
                 faq_q5: 'What devices does it run on?', faq_a5: 'On Android phones and tablets.',
@@ -937,16 +939,16 @@
                 form_name: 'Full name', form_email: 'Email', form_message: 'Message', ph_cname: 'Eng. John Doe', ph_message: 'Describe your question or suggestion about the app...', contact_btn: 'Send message',
                 form_success_contact: 'Thanks! Your message was sent. I will reply soon.',
                 foot_tagline: 'Sugar-process calculators, 100% offline, by Ing. Yeider Rodríguez Molina.',
-                foot_privacy: 'Privacy policy', gp_soon_foot: 'Google Play (coming soon)',
+                foot_privacy: 'Privacy policy', gp_soon_foot: 'Download on Google Play',
                 foot_copy: '© 2026 SugarPlantCalc. All rights reserved. Developed by Ing. Yeider Rodríguez Molina.'
             },
             pt: {
                 nav_features: 'Funcionalidades', nav_compare: 'Comparação', nav_about: 'Sobre mim', nav_faq: 'FAQ', nav_calc: 'Calculadoras',
                 hero_badge: 'Ferramenta técnica industrial · 100% Offline',
-                hero_title: 'Os cálculos da sua usina, <span>resolvidos no celular e sem internet</span>',
-                hero_sub: 'O SugarPlantCalc reúne Brix, Pol, pureza, extração, balanço de massa, clarificação e evaporação em um só app. Resultados de planta em segundos, mesmo sem sinal.',
+                hero_title: 'Os cálculos da sua usina, <span>resolvidos onde você estiver</span>',
+                hero_sub: 'Use as calculadoras aqui mesmo na web, ou instale o app e trabalhe sem internet na planta. Brix, Pol, pureza, extração, balanço de massa, clarificação e evaporação, em segundos.',
                 stat1n: '+10', stat1l: 'Calculadoras', stat2n: '100%', stat2l: 'Offline na planta', stat3n: '3', stat3l: 'Idiomas',
-                gp_soon: 'Em breve no Google Play',
+                gp_soon: 'Disponível no Google Play',
                 ben_badge: 'Vantagens', ben_title: 'Feita para o ritmo real da planta', ben_sub: 'Menos planilhas, menos erros, decisões mais rápidas onde o processo acontece.',
                 ben1_t: 'Velocidade', ben1_d: 'Resultados em segundos. Deixe para trás fórmulas manuais e planilhas lentas.',
                 ben2_t: 'Zero erros', ben2_d: 'Fórmulas validadas do processo açucareiro. Menos retrabalho e decisões mais seguras.',
@@ -980,7 +982,7 @@
                 about_cta: 'Escreva-me',
                 faq_badge: 'Perguntas frequentes', faq_title: 'Tirando suas dúvidas', faq_sub: 'As perguntas mais comuns da equipe de processo sobre o SugarPlantCalc.',
                 faq_q1: 'Preciso de internet para usar?', faq_a1: 'Não. Todos os cálculos funcionam 100% offline, ideal para o trabalho na planta sem sinal.',
-                faq_q2: 'Quando estará disponível?', faq_a2: 'Está em fase final de testes. Em breve estará disponível no Google Play.',
+                faq_q2: 'Quando estará disponível?', faq_a2: 'Já está disponível no Google Play, pronta para baixar e instalar.',
                 faq_q3: 'Para quem é indicado?', faq_a3: 'Para engenheiros de processos, equipe de laboratório, supervisores e operadores de usinas de açúcar.',
                 faq_q4: 'Quais cálculos inclui?', faq_a4: 'Brix, Pol, pureza, extração, embebição, balanço de massa, recuperação, clarificação, evaporação e conversão de unidades.',
                 faq_q5: 'Em quais dispositivos funciona?', faq_a5: 'Em telefones e tablets Android.',
@@ -991,7 +993,7 @@
                 form_name: 'Nome completo', form_email: 'E-mail', form_message: 'Mensagem', ph_cname: 'Eng. João Silva', ph_message: 'Descreva sua dúvida ou sugestão sobre o app...', contact_btn: 'Enviar mensagem',
                 form_success_contact: 'Obrigado! Sua mensagem foi enviada. Responderei em breve.',
                 foot_tagline: 'Calculadoras de processo açucareiro, 100% offline, por Ing. Yeider Rodríguez Molina.',
-                foot_privacy: 'Política de privacidade', gp_soon_foot: 'Google Play (em breve)',
+                foot_privacy: 'Política de privacidade', gp_soon_foot: 'Baixar no Google Play',
                 foot_copy: '© 2026 SugarPlantCalc. Todos os direitos reservados. Desenvolvido por Ing. Yeider Rodríguez Molina.'
             }
         };

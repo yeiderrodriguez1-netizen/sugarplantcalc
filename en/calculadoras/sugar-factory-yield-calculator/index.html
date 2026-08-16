@@ -12,8 +12,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Sugar Factory Yield Calculator</title>
-<meta name="description" content="Calculate factory yield (%), sugar per tonne of cane and overall recovery from your shift or season production data.">
+<title>Sugar Industrial Yield Calculator</title>
+<meta name="description" content="Calculate industrial yield (%), sugar per tonne of cane and overall recovery from your shift or season production data.">
 <link rel="canonical" href="https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/">
 <link rel="alternate" hreflang="es" href="https://sugarplantcalc.com/calculadoras/rendimiento-fabril-azucar/">
 <link rel="alternate" hreflang="en" href="https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/">
@@ -35,11 +35,11 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/#app",
-      "name": "Sugar Factory Yield Calculator",
+      "name": "Sugar Industrial Yield Calculator",
       "url": "https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Calculate factory yield (%), sugar per tonne of cane and overall recovery from your shift or season production data.",
+      "description": "Calculate industrial yield (%), sugar per tonne of cane and overall recovery from your shift or season production data.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Ing. Yeider Rodríguez Molina" },
       "inLanguage": "en"
@@ -48,10 +48,10 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "What is a good factory yield in a sugar mill?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on variety and region, but values between 10% and 13% are typical; below 10% usually points to low-pol cane or high process losses." } },
-        { "@type": "Question", "name": "Why does the calculator say the result is impossible?", "acceptedAnswer": { "@type": "Answer", "text": "If the calculated factory yield exceeds the cane's Pol %, it would mean recovering more sugar than the sucrose the cane actually carried, which cannot happen: check the units of sugar produced and cane milled." } },
-        { "@type": "Question", "name": "What is the difference between factory yield and overall recovery?", "acceptedAnswer": { "@type": "Answer", "text": "Factory yield is sugar produced over cane milled; overall recovery normalises it by dividing by the cane's Pol %, allowing comparison of seasons or mills with cane of different quality." } },
-        { "@type": "Question", "name": "What factors lower factory yield the most?", "acceptedAnswer": { "@type": "Answer", "text": "The main ones are low milling extraction, sucrose losses in filter mud and molasses, and sucrose inversion from prolonged process times or inadequate pH." } }
+        { "@type": "Question", "name": "What is a good industrial yield in a sugar mill?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on variety and region, but values between 10% and 13% are typical; below 10% usually points to low-pol cane or high process losses." } },
+        { "@type": "Question", "name": "Why does the calculator say the result is impossible?", "acceptedAnswer": { "@type": "Answer", "text": "If the calculated industrial yield exceeds the cane's Pol %, it would mean recovering more sugar than the sucrose the cane actually carried, which cannot happen: check the units of sugar produced and cane milled." } },
+        { "@type": "Question", "name": "What is the difference between industrial yield and overall recovery?", "acceptedAnswer": { "@type": "Answer", "text": "Industrial yield is sugar produced over cane milled; overall recovery normalises it by dividing by the cane's Pol %, allowing comparison of seasons or mills with cane of different quality." } },
+        { "@type": "Question", "name": "What factors lower industrial yield the most?", "acceptedAnswer": { "@type": "Answer", "text": "The main ones are low milling extraction, sucrose losses in filter mud and molasses, and sucrose inversion from prolonged process times or inadequate pH." } }
       ]
     },
     {
@@ -59,7 +59,7 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sugarplantcalc.com/en/" },
         { "@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://sugarplantcalc.com/en/calculadoras/" },
-        { "@type": "ListItem", "position": 3, "name": "Sugar Factory Yield Calculator", "item": "https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/" }
+        { "@type": "ListItem", "position": 3, "name": "Sugar Industrial Yield Calculator", "item": "https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/" }
       ]
     }
   ]
@@ -79,15 +79,15 @@
 
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
-<a href="https://sugarplantcalc.com/en/">Home</a> &rsaquo; <a href="https://sugarplantcalc.com/en/calculadoras/">Calculators</a> &rsaquo; <span>Sugar Factory Yield Calculator</span>
+<a href="https://sugarplantcalc.com/en/">Home</a> &rsaquo; <a href="https://sugarplantcalc.com/en/calculadoras/">Calculators</a> &rsaquo; <span>Sugar Industrial Yield Calculator</span>
 </nav>
 
 <article>
-<h1>Sugar Factory Yield Calculator</h1>
+<h1>Sugar Industrial Yield Calculator</h1>
 
-<div class="intro"><p><strong>Factory yield</strong> is a sugar mill's central financial KPI: how much commercial sugar is obtained per tonne of cane milled. This calculator computes factory yield, sugar per tonne of cane (kg/t) and, if cane Pol % is known, the mill's overall recovery.</p></div>
+<div class="intro"><p><strong>Industrial yield</strong> is a sugar mill's central financial KPI: how much commercial sugar is obtained per tonne of cane milled. This calculator computes industrial yield, sugar per tonne of cane (kg/t) and, if cane Pol % is known, the mill's overall recovery.</p></div>
 
-<h2>Calculator: factory yield, sugar per cane and overall recovery</h2>
+<h2>Calculator: industrial yield, sugar per cane and overall recovery</h2>
 <div class="sec"><h3>Period production</h3>
     <div class="grid">
       <div><label for="rf_az">Sugar produced (t)</label><input id="rf_az" value="120" inputmode="decimal"></div>
@@ -96,7 +96,7 @@
     </div>
   </div>
   <div class="res">
-    <div class="rc"><div class="lb">Factory yield</div><div class="vl" id="rf_rend">—</div><div class="un">%</div></div>
+    <div class="rc"><div class="lb">Industrial yield</div><div class="vl" id="rf_rend">—</div><div class="un">%</div></div>
     <div class="rc"><div class="lb">Sugar per cane</div><div class="vl" id="rf_kg">—</div><div class="un">kg/t</div></div>
   </div>
   <div class="warn" id="rf_w"></div>
@@ -104,20 +104,20 @@
 
 
 <h2>Theoretical background and formulas</h2>
-<h3>Factory yield</h3>
+<h3>Industrial yield</h3>
 <div class="formula-block">\[Yield(\%) = \frac{Sugar_{produced}}{Cane_{milled}} \times 100\]</div>
 <h3>Sugar per cane</h3>
 <div class="formula-block">\[kg_{sugar}/t_{cane} = \frac{Sugar_{produced}\,(t) \times 1000}{Cane_{milled}\,(t)}\]</div>
 <h3>Overall recovery</h3>
 <div class="formula-block">\[Recovery(\%) = \frac{Factory_{yield}}{Pol_{\%cane}} \times 100\]</div>
 <p>Overall recovery expresses what fraction of the sucrose that entered with the cane was actually converted into commercial sugar, combining milling, clarification, evaporation and crystallization losses into a single number (Meade–Chen).</p>
-<p class="lit-ref"><strong>Reference literature:</strong> Meade–Chen, <em>Cane Sugar Handbook</em> (factory yield and overall recovery); Peter Rein, <em>Cane Sugar Engineering</em>; E. Hugot, <em>Handbook of Cane Sugar Engineering</em>.</p>
+<p class="lit-ref"><strong>Reference literature:</strong> Meade–Chen, <em>Cane Sugar Handbook</em> (industrial yield and overall recovery); Peter Rein, <em>Cane Sugar Engineering</em>; E. Hugot, <em>Handbook of Cane Sugar Engineering</em>.</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Typical range</th><th>Alert</th></tr></thead>
 <tbody>
-<tr><td>Factory yield</td><td>10% – 13%</td><td>Informative (varies by variety, maturity and factory efficiency)</td></tr>
+<tr><td>Industrial yield</td><td>10% – 13%</td><td>Informative (varies by variety, maturity and factory efficiency)</td></tr>
 <tr><td>Sugar per cane</td><td>100 – 130 kg/t</td><td>Informative</td></tr>
 <tr><td>Overall recovery</td><td>85% – 92%</td><td>Informative (efficient factories)</td></tr>
 <tr><td>Yield vs. cane Pol relationship</td><td>Yield ≤ cane Pol %</td><td>Yield &gt; cane Pol % → "impossible result"</td></tr>
@@ -126,10 +126,10 @@
 
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>What is a good factory yield in a sugar mill?</h3><p>It depends on variety and region, but values between 10% and 13% are typical; below 10% usually points to low-pol cane or high process losses.</p></div>
-<div class="faq-item"><h3>Why does the calculator say the result is impossible?</h3><p>If the calculated factory yield exceeds the cane's Pol %, it would mean recovering more sugar than the sucrose the cane actually carried, which cannot happen: check the units of sugar produced and cane milled.</p></div>
-<div class="faq-item"><h3>What is the difference between factory yield and overall recovery?</h3><p>Factory yield is sugar produced over cane milled; overall recovery normalises it by dividing by the cane's Pol %, allowing comparison of seasons or mills with cane of different quality.</p></div>
-<div class="faq-item"><h3>What factors lower factory yield the most?</h3><p>The main ones are low milling extraction, sucrose losses in filter mud and molasses, and sucrose inversion from prolonged process times or inadequate pH.</p></div>
+<div class="faq-item"><h3>What is a good industrial yield in a sugar mill?</h3><p>It depends on variety and region, but values between 10% and 13% are typical; below 10% usually points to low-pol cane or high process losses.</p></div>
+<div class="faq-item"><h3>Why does the calculator say the result is impossible?</h3><p>If the calculated industrial yield exceeds the cane's Pol %, it would mean recovering more sugar than the sucrose the cane actually carried, which cannot happen: check the units of sugar produced and cane milled.</p></div>
+<div class="faq-item"><h3>What is the difference between industrial yield and overall recovery?</h3><p>Industrial yield is sugar produced over cane milled; overall recovery normalises it by dividing by the cane's Pol %, allowing comparison of seasons or mills with cane of different quality.</p></div>
+<div class="faq-item"><h3>What factors lower industrial yield the most?</h3><p>The main ones are low milling extraction, sucrose losses in filter mud and molasses, and sucrose inversion from prolonged process times or inadequate pH.</p></div>
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/en/calculadoras/">&lsaquo; Back to all calculators</a></p>
@@ -137,7 +137,7 @@
 </div>
 
 <script>
-var LBL = {"recobrado": "Overall recovery (yield / cane Pol)", "avImposible": "Factory yield exceeds the cane's Pol: it is physically impossible to recover more sugar than the cane carried. Check the units of sugar produced and cane milled."};
+var LBL = {"recobrado": "Overall recovery (yield / cane Pol)", "avImposible": "Industrial yield exceeds the cane's Pol: it is physically impossible to recover more sugar than the cane carried. Check the units of sugar produced and cane milled."};
 
 function g(id){return document.getElementById(id)}
 function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
