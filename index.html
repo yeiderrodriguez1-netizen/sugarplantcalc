@@ -227,6 +227,17 @@
             text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .soon-chip:hover { transform: translateX(-50%) translateY(-2px); box-shadow: 0 10px 22px var(--accent-gold-glow); }
+        .hero-quicklinks { display: flex; gap: 1.4rem; margin-top: 1.7rem; }
+        .quick-btn { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .quick-ic {
+            width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main);
+            transition: var(--transition);
+        }
+        .quick-ic img { width: 28px; height: 28px; border-radius: 6px; }
+        .quick-btn:hover .quick-ic { border-color: var(--accent-gold); box-shadow: 0 8px 20px var(--accent-gold-glow); transform: translateY(-3px); }
+        .quick-label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+        .quick-btn:hover .quick-label { color: var(--accent-gold); }
 
         /* --- BENEFICIOS --- */
         .benefits { background: var(--bg-alt); }
@@ -589,10 +600,19 @@
 <div class="stat"><h4 data-i18n="stat2n">100%</h4><p data-i18n="stat2l">Offline en planta</p></div>
 <div class="stat"><h4 data-i18n="stat3n">3</h4><p data-i18n="stat3l">Idiomas</p></div>
 </div>
+<div class="hero-quicklinks">
+<a aria-label="Abrir calculadoras web" class="quick-btn" href="/calculadoras/">
+<span class="quick-ic"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path><line x1="16" x2="16" y1="14" y2="18"></line></svg></span>
+<span class="quick-label">Web</span>
+</a>
+<a aria-label="Descargar en Google Play" class="quick-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc" rel="noopener" target="_blank">
+<span class="quick-ic"><img alt="" height="28" src="assets/img/logo.png" width="28"/></span>
+<span class="quick-label">App</span>
+</a>
+</div>
 </div>
 <div class="hero-visual">
 <div class="phone">
-<a class="soon-chip" data-i18n="gp_soon" href="https://play.google.com/store/apps/details?id=com.ingenio.calc" rel="noopener" target="_blank">Disponible en Google Play</a>
 <img alt="Pantalla principal de la app SugarPlantCalc" fetchpriority="high" height="1120" sizes="(max-width: 768px) 240px, 250px" src="assets/img/screenshot-1.jpg" srcset="assets/img/screenshot-1-mobile.jpg 320w, assets/img/screenshot-1.jpg 560w" width="560"/>
 </div>
 </div>
