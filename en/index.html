@@ -507,6 +507,10 @@
         .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.9rem; }
         @media (max-width: 1024px) { .hero-actions { justify-content: center; } }
         @media (max-width: 520px) { .hero-actions .btn { width: 100%; } }
+        .hero-actions .btn { white-space: nowrap; padding-left: 1.5rem; padding-right: 1.5rem; }
+        .hero-actions .btn-secondary { border-color: var(--accent-gold); }
+        .hero-actions .btn-secondary:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+        @media (min-width: 1025px) { .hero-actions { flex-wrap: nowrap; } }
         /* ---- Bloque de calculadoras con buscador (2026-12) ---- */
         .calc-search-label { display: block; text-align: center; font-size: 0.85rem; color: var(--text-muted); margin: 0 auto 0.5rem; }
         .calc-results { margin-bottom: 2rem; }
