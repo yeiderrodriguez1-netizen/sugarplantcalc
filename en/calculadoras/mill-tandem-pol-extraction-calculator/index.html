@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/en/calculadoras/mill-tandem-pol-extraction-calculator/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "What is a normal Pol extraction in a sugar mill?", "acceptedAnswer": { "@type": "Answer", "text": "Well-maintained tandems operate between 94% and 97%; below 94% usually indicates roll wear, insufficient imbibition or poor cane preparation." } },
-        { "@type": "Question", "name": "What is the difference between Pol extraction and reduced extraction?", "acceptedAnswer": { "@type": "Answer", "text": "Reduced extraction normalises the result to 12.5% fibre in cane, allowing tandems of different varieties/seasons to be compared on equal terms (Hugot's method)." } },
+        { "@type": "Question", "name": "What is the difference between Pol extraction and reduced extraction?", "acceptedAnswer": { "@type": "Answer", "text": "Reduced extraction normalises the result to 12.5% fibre in cane, allowing tandems of different varieties/seasons to be compared on equal terms (Noel Deerr's formula, as given by Hugot)." } },
         { "@type": "Question", "name": "How does imbibition % fibre affect extraction?", "acceptedAnswer": { "@type": "Answer", "text": "The typical efficient range is 200–250% fibre; below it dilutes the residual juice in bagasse poorly, above it overloads evaporation without proportional extraction gain." } },
         { "@type": "Question", "name": "Why does my actual mixed juice Brix differ from the expected value?", "acceptedAnswer": { "@type": "Answer", "text": "A deviation greater than 0.8 °Bx from the value calculated by dilution usually signals leaks, poor imbibition water distribution or a sampling error." } }
       ]
@@ -122,8 +122,8 @@
 <h2>Theoretical background and formulas</h2>
 <h3>Pol extraction</h3>
 <div class="formula-block">\[EP(\%) = 100 - \frac{Pol_{bagasse} \times Fibre_{cane}}{Fibre_{bagasse} \times Pol_{cane}} \times 100\]</div>
-<h3>Reduced extraction (normalised to 12.5% fibre — E. Hugot)</h3>
-<div class="formula-block">\[ER(\%) = 100 - (100-EP)\left(\frac{Fibre_{cane}}{12.5}\right)\left(\frac{87.5}{100-Fibre_{cane}}\right)\]</div>
+<h3>Reduced extraction (normalised to 12.5% fibre — Noel Deerr formula)</h3>
+<div class="formula-block">\[ER(\%) = 100 - (100-EP)\left(\frac{12.5}{Fibre_{cane}}\right)\left(\frac{100-Fibre_{cane}}{87.5}\right)\]</div>
 <h3>Imbibition % fibre</h3>
 <div class="formula-block">\[IF(\%) = \frac{Imbibition_{\%cane}}{Fibre_{\%cane}} \times 100\]</div>
 <h3>Expected mixed juice Brix</h3>
@@ -145,7 +145,7 @@
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>What is a normal Pol extraction in a sugar mill?</h3><p>Well-maintained tandems operate between 94% and 97%; below 94% usually indicates roll wear, insufficient imbibition or poor cane preparation.</p></div>
-<div class="faq-item"><h3>What is the difference between Pol extraction and reduced extraction?</h3><p>Reduced extraction normalises the result to 12.5% fibre in cane, allowing tandems of different varieties/seasons to be compared on equal terms (Hugot's method).</p></div>
+<div class="faq-item"><h3>What is the difference between Pol extraction and reduced extraction?</h3><p>Reduced extraction normalises the result to 12.5% fibre in cane, allowing tandems of different varieties/seasons to be compared on equal terms (Noel Deerr's formula, as given by Hugot).</p></div>
 <div class="faq-item"><h3>How does imbibition % fibre affect extraction?</h3><p>The typical efficient range is 200–250% fibre; below it dilutes the residual juice in bagasse poorly, above it overloads evaporation without proportional extraction gain.</p></div>
 <div class="faq-item"><h3>Why does my actual mixed juice Brix differ from the expected value?</h3><p>A deviation greater than 0.8 °Bx from the value calculated by dilution usually signals leaks, poor imbibition water distribution or a sampling error.</p></div>
 </div>
@@ -174,7 +174,9 @@ function calcMolienda(){
   var aguaH=tch*(imb/100);
   var bagCana=(fibc/fibb)*100;
   var extPol=100-((polb*fibc)/(fibb*polc))*100;
-  var extRed=100-((100-extPol)*(fibc/12.5)*(87.5/(100-fibc)));
+  // Noel Deerr: perdida de Pol reducida a 12.5 % de fibra = (100-E)*(100-F)/(7F)
+  // (antes el factor estaba invertido; auditoria 01, 2026-12-19).
+  var extRed=100-((100-extPol)*(100-fibc)/(7*fibc));
   var hayPolP=polp>0;
   var jugoPerdido=hayPolP?(polb*100*100)/(polp*fibb):0;
   var bxmEsperado=bxp*(1-(imb/(100+imb)));

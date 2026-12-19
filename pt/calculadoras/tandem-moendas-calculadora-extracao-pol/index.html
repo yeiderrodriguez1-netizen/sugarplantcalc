@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/pt/calculadoras/tandem-moendas-calculadora-extracao-pol/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "Qual é a extração de Pol normal em um engenho de açúcar?", "acceptedAnswer": { "@type": "Answer", "text": "Tandems bem mantidos operam entre 94% e 97%; abaixo de 94% costuma indicar desgaste dos rolos, embebição insuficiente ou má preparação da cana." } },
-        { "@type": "Question", "name": "Qual a diferença entre extração de Pol e extração reduzida?", "acceptedAnswer": { "@type": "Answer", "text": "A extração reduzida normaliza o resultado a 12,5% de fibra na cana, permitindo comparar tandems de variedades/safras diferentes em igualdade de condições (método de Hugot)." } },
+        { "@type": "Question", "name": "Qual a diferença entre extração de Pol e extração reduzida?", "acceptedAnswer": { "@type": "Answer", "text": "A extração reduzida normaliza o resultado a 12,5% de fibra na cana, permitindo comparar tandems de variedades/safras diferentes em igualdade de condições (fórmula de Noel Deerr, citada por Hugot)." } },
         { "@type": "Question", "name": "Como a embebição % fibra afeta a extração?", "acceptedAnswer": { "@type": "Answer", "text": "A faixa eficiente típica é 200–250% fibra; abaixo dilui mal o caldo residual no bagaço, acima sobrecarrega a evaporação sem ganho proporcional de extração." } },
         { "@type": "Question", "name": "Por que meu brix de caldo misto real difere do esperado?", "acceptedAnswer": { "@type": "Answer", "text": "Um desvio maior que 0,8 °Bx em relação ao valor calculado por diluição costuma indicar vazamentos, má distribuição de água de embebição ou erro de amostragem." } }
       ]
@@ -122,8 +122,8 @@
 <h2>Fundamento teórico e fórmulas</h2>
 <h3>Extração de Pol</h3>
 <div class="formula-block">\[EP(\%) = 100 - \frac{Pol_{bagaço} \times Fibra_{cana}}{Fibra_{bagaço} \times Pol_{cana}} \times 100\]</div>
-<h3>Extração reduzida (normalizada a 12,5% fibra — E. Hugot)</h3>
-<div class="formula-block">\[ER(\%) = 100 - (100-EP)\left(\frac{Fibra_{cana}}{12.5}\right)\left(\frac{87.5}{100-Fibra_{cana}}\right)\]</div>
+<h3>Extração reduzida (normalizada a 12,5% fibra — fórmula de Noel Deerr)</h3>
+<div class="formula-block">\[ER(\%) = 100 - (100-EP)\left(\frac{12.5}{Fibra_{cana}}\right)\left(\frac{100-Fibra_{cana}}{87.5}\right)\]</div>
 <h3>Embebição % fibra</h3>
 <div class="formula-block">\[IF(\%) = \frac{Embebição_{\%cana}}{Fibra_{\%cana}} \times 100\]</div>
 <h3>Brix do caldo misto esperado</h3>
@@ -145,7 +145,7 @@
 <h2>Perguntas frequentes</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>Qual é a extração de Pol normal em um engenho de açúcar?</h3><p>Tandems bem mantidos operam entre 94% e 97%; abaixo de 94% costuma indicar desgaste dos rolos, embebição insuficiente ou má preparação da cana.</p></div>
-<div class="faq-item"><h3>Qual a diferença entre extração de Pol e extração reduzida?</h3><p>A extração reduzida normaliza o resultado a 12,5% de fibra na cana, permitindo comparar tandems de variedades/safras diferentes em igualdade de condições (método de Hugot).</p></div>
+<div class="faq-item"><h3>Qual a diferença entre extração de Pol e extração reduzida?</h3><p>A extração reduzida normaliza o resultado a 12,5% de fibra na cana, permitindo comparar tandems de variedades/safras diferentes em igualdade de condições (fórmula de Noel Deerr, citada por Hugot).</p></div>
 <div class="faq-item"><h3>Como a embebição % fibra afeta a extração?</h3><p>A faixa eficiente típica é 200–250% fibra; abaixo dilui mal o caldo residual no bagaço, acima sobrecarrega a evaporação sem ganho proporcional de extração.</p></div>
 <div class="faq-item"><h3>Por que meu brix de caldo misto real difere do esperado?</h3><p>Um desvio maior que 0,8 °Bx em relação ao valor calculado por diluição costuma indicar vazamentos, má distribuição de água de embebição ou erro de amostragem.</p></div>
 </div>
@@ -174,7 +174,9 @@ function calcMolienda(){
   var aguaH=tch*(imb/100);
   var bagCana=(fibc/fibb)*100;
   var extPol=100-((polb*fibc)/(fibb*polc))*100;
-  var extRed=100-((100-extPol)*(fibc/12.5)*(87.5/(100-fibc)));
+  // Noel Deerr: perdida de Pol reducida a 12.5 % de fibra = (100-E)*(100-F)/(7F)
+  // (antes el factor estaba invertido; auditoria 01, 2026-12-19).
+  var extRed=100-((100-extPol)*(100-fibc)/(7*fibc));
   var hayPolP=polp>0;
   var jugoPerdido=hayPolP?(polb*100*100)/(polp*fibb):0;
   var bxmEsperado=bxp*(1-(imb/(100+imb)));

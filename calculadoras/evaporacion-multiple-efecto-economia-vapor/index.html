@@ -48,9 +48,8 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/calculadoras/evaporacion-multiple-efecto-economia-vapor/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "¿Qué economía de vapor debo esperar en un evaporador de cuádruple efecto?", "acceptedAnswer": { "@type": "Answer", "text": "Un valor de referencia típico es 3.2 kg de agua evaporada por kg de vapor alimentado al primer efecto; por debajo de eso conviene revisar incrustación en calandrias o purgas insuficientes de vapor vegetal." } },
+        { "@type": "Question", "name": "¿Qué economía de vapor debo esperar en un evaporador de cuádruple efecto?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de cada ingenio: del número de efectos, de cuánto vapor vegetal se extrae hacia calentadores y tachos, y del estado de las calandrias. Por eso la calculadora no marca un mínimo fijo; lo útil es comparar el valor con el histórico de tu propia planta. Una caída sostenida frente a ese histórico puede indicar incrustación o una purga deficiente de gases incondensables." } },
         { "@type": "Question", "name": "¿Por qué la meladura muy concentrada (>70 °Bx) es un riesgo?", "acceptedAnswer": { "@type": "Answer", "text": "A concentraciones muy altas la meladura puede empezar a cristalizar espontáneamente dentro del propio evaporador o en las tuberías de salida, generando taponamientos y pérdida de control del proceso de cristalización aguas abajo." } },
-        { "@type": "Question", "name": "¿Cómo se calcula el Brix teórico de meladura y para qué sirve?", "acceptedAnswer": { "@type": "Answer", "text": "Se estima a partir del vapor alimentado y la economía de vapor típica según el número de efectos; comparado con el Brix real medido, una desviación mayor a 2 puntos suele indicar error de instrumentación (refractómetro) o de medición del flujo de vapor." } },
         { "@type": "Question", "name": "¿Qué efecto tiene un vacío bajo en el condensador sobre la evaporación?", "acceptedAnswer": { "@type": "Answer", "text": "Un vacío por debajo de 24 inHg en el último efecto reduce el diferencial de temperatura disponible para la transferencia de calor, disminuyendo la capacidad de evaporación de todo el tren, incluso si el vapor de entrada es suficiente." } }
       ]
     },
@@ -85,9 +84,9 @@
 <article>
 <h1>Calculadora de Evaporación de Múltiple Efecto y Economía de Vapor</h1>
 
-<div class="intro"><p>El tren de <strong>evaporación de múltiple efecto</strong> concentra el jugo clarificado hasta meladura consumiendo el mínimo vapor posible mediante el reuso del vapor vegetal entre efectos. Esta calculadora obtiene el agua evaporada total, la economía de vapor, la tasa de evaporación específica por área de calandria y el Brix teórico de meladura esperado según el vapor alimentado, comparándolo con el Brix real medido.</p></div>
+<div class="intro"><p>El tren de <strong>evaporación de múltiple efecto</strong> concentra el jugo clarificado hasta meladura consumiendo el mínimo vapor posible mediante el reuso del vapor vegetal entre efectos. Esta calculadora obtiene el agua evaporada total, la economía de vapor, la tasa de evaporación específica por área de calandria y el flujo de meladura producido, y revisa que el Brix real de la meladura esté en rango.</p></div>
 
-<h2>Calculadora: agua evaporada, economía de vapor y brix teórico</h2>
+<h2>Calculadora: agua evaporada, economía de vapor y tasa de evaporación</h2>
 <div class="sec"><h3>Jugo clarificado y meladura</h3>
     <div class="grid">
       <div><label for="ev_flujo">Jugo clarificado (t/h)</label><input id="ev_flujo" value="400" inputmode="decimal"></div>
@@ -126,7 +125,7 @@
 <div class="formula-block">\[Economía\,(kg/kg) = \frac{Agua_{evaporada}}{Vapor_{alimentado\,1er\,efecto}}\]</div>
 <h3>Tasa de evaporación específica</h3>
 <div class="formula-block">\[Tasa\,(kg/m^2\cdot h) = \frac{Agua_{evaporada}\times1000}{Área_{calandrias}}\]</div>
-<p>La economía de vapor típica escala aproximadamente con el número de efectos (Hugot): 2.6 kg/kg en triple efecto, 3.2 kg/kg en cuádruple y 4.0 kg/kg en quíntuple efecto; estos valores se usan como referencia para estimar el Brix teórico de meladura y detectar desviaciones frente al Brix real.</p>
+<p>La economía de vapor depende del número de efectos y, sobre todo, de cuánto vapor vegetal se extrae hacia calentadores y tachos, además del estado de las calandrias. Cada ingenio tiene su propio valor normal, por eso la calculadora la informa pero no la compara contra un valor típico ni marca un mínimo fijo: lo útil es seguirla frente al histórico de tu propia planta.</p>
 <p class="lit-ref"><strong>Literatura de referencia:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (evaporación de múltiple efecto y economía de vapor); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
 <h2>Rangos operacionales típicos (KPIs)</h2>
@@ -134,18 +133,15 @@
 <thead><tr><th>KPI</th><th>Rango típico</th><th>Alerta</th></tr></thead>
 <tbody>
 <tr><td>Brix de meladura real</td><td>60 – 70 °Bx</td><td>&lt;60 °Bx "meladura liviana" · &gt;70 °Bx "meladura muy concentrada"</td></tr>
-<tr><td>Economía de vapor (cuádruple efecto)</td><td>≥ 3.2 kg/kg</td><td>&lt;3.2 kg/kg "economía baja" (posible incrustación)</td></tr>
-<tr><td>Economía de vapor (quíntuple efecto)</td><td>≥ 4.0 kg/kg</td><td>&lt;4.0 kg/kg "economía baja"</td></tr>
+<tr><td>Economía de vapor</td><td>Propia de cada ingenio (efectos y extracciones de vapor)</td><td>Informativo: compárala con el histórico de tu planta</td></tr>
 <tr><td>Vacío del condensador</td><td>≥ 24 inHg</td><td>&lt;24 inHg "vacío bajo, pérdida de capacidad"</td></tr>
-<tr><td>Desviación Brix real vs. teórico por vapor</td><td>≤ 2 °Bx</td><td>&gt;2 °Bx "brix desviado, revisar instrumentos"</td></tr>
 </tbody>
 </table>
 
 <h2>Preguntas frecuentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>¿Qué economía de vapor debo esperar en un evaporador de cuádruple efecto?</h3><p>Un valor de referencia típico es 3.2 kg de agua evaporada por kg de vapor alimentado al primer efecto; por debajo de eso conviene revisar incrustación en calandrias o purgas insuficientes de vapor vegetal.</p></div>
+<div class="faq-item"><h3>¿Qué economía de vapor debo esperar en un evaporador de cuádruple efecto?</h3><p>Depende de cada ingenio: del número de efectos, de cuánto vapor vegetal se extrae hacia calentadores y tachos, y del estado de las calandrias. Por eso la calculadora no marca un mínimo fijo; lo útil es comparar el valor con el histórico de tu propia planta. Una caída sostenida frente a ese histórico puede indicar incrustación o una purga deficiente de gases incondensables.</p></div>
 <div class="faq-item"><h3>¿Por qué la meladura muy concentrada (>70 °Bx) es un riesgo?</h3><p>A concentraciones muy altas la meladura puede empezar a cristalizar espontáneamente dentro del propio evaporador o en las tuberías de salida, generando taponamientos y pérdida de control del proceso de cristalización aguas abajo.</p></div>
-<div class="faq-item"><h3>¿Cómo se calcula el Brix teórico de meladura y para qué sirve?</h3><p>Se estima a partir del vapor alimentado y la economía de vapor típica según el número de efectos; comparado con el Brix real medido, una desviación mayor a 2 puntos suele indicar error de instrumentación (refractómetro) o de medición del flujo de vapor.</p></div>
 <div class="faq-item"><h3>¿Qué efecto tiene un vacío bajo en el condensador sobre la evaporación?</h3><p>Un vacío por debajo de 24 inHg en el último efecto reduce el diferencial de temperatura disponible para la transferencia de calor, disminuyendo la capacidad de evaporación de todo el tren, incluso si el vapor de entrada es suficiente.</p></div>
 </div>
 
@@ -163,7 +159,6 @@ function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function economiaTipica(ne){return ne===3?2.6:ne===4?3.2:ne===5?4.0:3.2}
 function calcEvaporacion(){
   var flujo=n('ev_flujo'),bxc=n('ev_bxc'),bxt=n('ev_bxt'),bxr=n('ev_bxr'),vap=n('ev_vap'),
       numEf=parseInt(g('ev_efectos').value||"4",10),area=n('ev_area'),vac=n('ev_vac');
@@ -174,23 +169,16 @@ function calcEvaporacion(){
   var meladuraH=flujo-aguaH;
   var econ=aguaH/vap;
   var tasa=(aguaH*1000)/area;
-  var aguaEsperadaVapor=vap*economiaTipica(numEf);
-  var meladuraEsperada=flujo-aguaEsperadaVapor;
-  var bxTeorico=meladuraEsperada>0?bxc*flujo/meladuraEsperada:0;
   set('ev_agua',f(aguaH,2));set('ev_econ',f(econ,2));
   tabla('ev_det',[
     [LBL.pctEvap,f(pctEvap,2)+" %"],
     [LBL.meladuraH,f(meladuraH,2)+" t/h"],
-    [LBL.tasa,f(tasa,1)+" kg/m²·h"],
-    [LBL.bxTeorico, bxr>0?(f(bxTeorico,1)+" °Bx"):"—"]
+    [LBL.tasa,f(tasa,1)+" kg/m²·h"]
   ]);
   var avisos=[];
   if(bxr>0&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));
   if(bxr>70)avisos.push(LBL.avMeladuraConc.replace('{0}',f(bxr,1)));
-  if(numEf===4&&econ<3.2)avisos.push(LBL.avEconBaja4.replace('{0}',f(econ,2)));
-  if(numEf===5&&econ<4.0)avisos.push(LBL.avEconBaja5.replace('{0}',f(econ,2)));
   if(vac>0&&vac<24)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
-  if(bxr>0&&meladuraEsperada>0&&Math.abs(bxr-bxTeorico)>2)avisos.push(LBL.avBrixDesv.replace('{0}',f(bxr,1)).replace('{1}',f(bxTeorico,1)));
   aviso('ev_w', avisos.length?avisos.join("\n\n"):null);
 }
 
