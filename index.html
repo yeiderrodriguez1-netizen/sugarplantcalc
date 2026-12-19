@@ -1433,5 +1433,19 @@ pintar();arrancar();})();</script>
 })();
 </script>
 <!-- CARRUSEL-PORTADA:FIN -->
+<!-- ESPACIADO-PORTADA:INICIO -->
+<style>
+:root { --sec-sp: 4rem; }
+@media (max-width: 1024px) { :root { --sec-sp: 3.25rem; } }
+@media (max-width: 767px) { :root { --sec-sp: 2.75rem; } }
+#ventajas, #funciones, #noticias, #comparativa, #capturas, #faq, #contacto { padding-top: var(--sec-sp); padding-bottom: var(--sec-sp); }
+/* Secciones seguidas con el mismo fondo: menos espacio arriba de la segunda */
+#noticias { padding-top: calc(var(--sec-sp) * .5); }
+#faq { padding-top: calc(var(--sec-sp) * .75); }
+/* El creador es una sola tarjeta: la propia tarjeta separa */
+#creador { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+@media (max-width: 767px) { #creador { padding-top: 1.75rem; padding-bottom: 1.75rem; } }
+</style>
+<!-- ESPACIADO-PORTADA:FIN -->
 </body>
 </html>
