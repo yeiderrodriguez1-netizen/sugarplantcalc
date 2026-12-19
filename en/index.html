@@ -1368,7 +1368,17 @@ pintar();arrancar();})();</script>
   .car-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--border-color); transition: all .25s; }
   .car-dot[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--accent-gold); }
 }
-@media (min-width: 1025px) { .car-dots { display: none; } }
+@media (min-width: 1025px) {
+  .car-dots.solo-movil { display: none; }
+  .features-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; gap: 1.5rem; padding: .6rem .2rem 1rem; position: relative; overscroll-behavior-x: contain; }
+  .features-grid::-webkit-scrollbar { display: none; }
+  .features-grid > .feature-card { flex: 0 0 calc((100% - 3rem) / 3.25); scroll-snap-align: start; }
+  .features-grid > .feature-card:hover { transform: translateY(-4px); }
+  .car-dots { display: flex; justify-content: center; gap: 2px; margin-top: .6rem; }
+  .car-dot { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .car-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--border-color); transition: all .25s; }
+  .car-dot[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--accent-gold); }
+}
 </style>
 <script>
 (function () {
@@ -1376,15 +1386,17 @@ pintar();arrancar();})();</script>
   var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var lang = (document.documentElement.lang || 'es').slice(0, 2);
   var ir = { es: 'Ir a la tarjeta', en: 'Go to card', pt: 'Ir para o cartão' }[lang] || 'Ir a la tarjeta';
-  function montar(t, auto) {
+  var siempre = { matches: true };
+  function montar(t, auto, mq) {
     if (!t) return;
-    var dots = document.createElement('div'); dots.className = 'car-dots';
+    var dots = document.createElement('div'); dots.className = 'car-dots' + (mq === siempre ? '' : ' solo-movil');
     t.parentNode.insertBefore(dots, t.nextSibling);
     var pausa = false, espera = null, visible = true, pos = [];
     function calc() {
+      var desk = mq === siempre && window.innerWidth > 1024;
       var max = t.scrollWidth - t.clientWidth; pos = [];
       Array.prototype.forEach.call(t.children, function (c) {
-        var x = Math.max(0, Math.min(max, c.offsetLeft - (t.clientWidth - c.offsetWidth) / 2));
+        var x = Math.max(0, Math.min(max, desk ? c.offsetLeft - t.children[0].offsetLeft : c.offsetLeft - (t.clientWidth - c.offsetWidth) / 2));
         if (!pos.length || Math.abs(x - pos[pos.length - 1]) > 4) pos.push(x);
       });
     }
@@ -1415,8 +1427,8 @@ pintar();arrancar();})();</script>
     }
     pintar(); setTimeout(pintar, 800);
   }
-  montar(document.querySelector('.benefits-grid'), false);
-  montar(document.querySelector('.features-grid'), true);
+  montar(document.querySelector('.benefits-grid'), false, mq);
+  montar(document.querySelector('.features-grid'), true, siempre);
 })();
 </script>
 <!-- CARRUSEL-PORTADA:FIN -->
