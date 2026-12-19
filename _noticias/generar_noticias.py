@@ -73,6 +73,11 @@ T = {
                "pt": "Toda semana, até 8 artigos e novidades do processo dentro da usina, revisados pelo editor."},
     "home_btn": {"es": "Ver todas las noticias →", "en": "See all news →", "pt": "Ver todas as notícias →"},
     "nav": {"es": "Noticias", "en": "News", "pt": "Notícias"},
+    "leer_mas": {"es": "Leer el resumen", "en": "Read the summary", "pt": "Ler o resumo"},
+    "car_lbl": {"es": "Noticias recientes", "en": "Recent news", "pt": "Notícias recentes"},
+    "car_prev": {"es": "Noticia anterior", "en": "Previous story", "pt": "Notícia anterior"},
+    "car_next": {"es": "Noticia siguiente", "en": "Next story", "pt": "Próxima notícia"},
+    "car_ir": {"es": "Ir a la noticia", "en": "Go to story", "pt": "Ir para a notícia"},
 }
 
 AREAS = {
@@ -152,10 +157,17 @@ def tarjeta(i, lang, muestra, compacta=False):
     else:
         res = ""
     res_blk = (f'<div class="nc-resbox"><span class="nc-reslbl">{E(T["resumen_lbl"][lang])}</span>{res}</div>' if res and not compacta else "")
+    if compacta and i.get("resumen"):
+        res_blk = f'<p class="nc-ext">{E(i["resumen"])}</p>'
+    ancla = f'/{LANGS[lang]["ruta"]}/#n{i["id"]}' 
     cl = calc_link(i.get("calc"), lang)
     calc_html = (f'<a class="nc-calc" href="{cl[0]}">{E(T["calc"][lang])}: {E(cl[1])} ›</a>' if cl and not compacta else "")
+    if compacta:
+        calc_html = (f'<a class="nc-calc" href="{ancla}">{E(T["leer_mas"][lang])} ›</a>' if i.get("resumen") else "")
+    abre = (f'<article class="nc" data-area="{E(i["area"])}">' if compacta
+            else f'<article class="nc" id="n{i["id"]}" data-area="{E(i["area"])}">')
     return (
-        f'<article class="nc" data-area="{E(i["area"])}">'
+        f'{abre}'
         f'<div class="nc-top"><span class="nc-area">{E(area)}</span><span class="nc-tipo">{E(tipo)}</span></div>'
         f'<h3 class="nc-tt"><a href="{E(i["url"])}" rel="noopener" target="_blank">{E(i["titulo"])}</a></h3>'
         f'<p class="nc-meta">{meta}</p>'
@@ -179,6 +191,9 @@ CSS_NOTICIAS = """
 .nprev{border-radius:12px;padding:11px 14px;font-size:12.5px;background:rgba(245,179,1,.10);border:1px solid var(--border-gold);color:var(--text-main);margin:18px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .chip{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:50px;border:1px solid var(--border-color);background:transparent;color:var(--text-muted);cursor:pointer;min-height:36px}
+@media(max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}}
+.nc{scroll-margin-top:16px}
+.nc:target{border-color:var(--accent-gold)}
 .chip[aria-pressed="true"]{border-color:var(--accent-gold);color:var(--accent-gold);background:rgba(245,179,1,.08)}
 .ngrid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:900px){.ngrid{grid-template-columns:1fr 1fr;gap:14px}}
@@ -214,7 +229,26 @@ CSS_NOTICIAS = """
 
 CSS_HOME = """
 .news-home{padding:5rem 0}
-.news-home .nh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:.5rem}
+.news-home .nh-car{position:relative;margin-top:.5rem}
+.news-home .nh-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.25rem .1rem .5rem;overscroll-behavior-x:contain}
+.news-home .nh-track::-webkit-scrollbar{display:none}
+.news-home .nh-track:focus-visible{outline:2px solid var(--accent-gold);outline-offset:4px;border-radius:16px}
+.news-home .nh-track>.nc{flex:0 0 86%;scroll-snap-align:start}
+@media(min-width:640px){.news-home .nh-track>.nc{flex-basis:calc((100% - 2rem)/2.2)}}
+@media(min-width:1024px){.news-home .nh-track>.nc{flex-basis:calc((100% - 2rem)/3)}}
+.news-home .nc-ext{font-size:.86rem;line-height:1.55;color:var(--text-muted);margin:.15rem 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.news-home .nc-foot{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.news-home .nc-calc{font-size:.85rem;color:var(--text-main);text-decoration:none}
+.news-home .nc-calc:hover,.news-home .nc-leer:hover{text-decoration:underline}
+.news-home .nh-ctl{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-top:1rem}
+.news-home .nh-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-color);background:var(--bg-card);color:var(--text-main);font-size:1.2rem;line-height:1;cursor:pointer;display:none}
+@media(hover:hover) and (min-width:640px){.news-home .nh-btn{display:inline-flex;align-items:center;justify-content:center}}
+.news-home .nh-btn:hover{border-color:var(--accent-gold);color:var(--accent-gold)}
+.news-home .nh-dots{display:flex;gap:2px}
+.news-home .nh-dot{width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.news-home .nh-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--border-color);transition:all .25s}
+.news-home .nh-dot[aria-current="true"]::before{width:20px;border-radius:4px;background:var(--accent-gold)}
+.news-home .nh-car.sin-mov .nh-ctl{display:none}
 .news-home .nc{display:flex;flex-direction:column;gap:.55rem;padding:1.3rem;border-radius:16px;border:1px solid var(--border-color);background:var(--bg-card);text-align:left}
 .news-home .nc:hover{border-color:rgba(245,179,1,.28)}
 .news-home .nc-top{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
@@ -380,20 +414,49 @@ def pagina_archivo_mes(lang, datos, plantilla, ym, items):
                        mt.capitalize(), rango_de(items, lang), cuerpo_lista(lang, items, muestra), items, extra)
 
 
+JS_CARRUSEL = """(function(){var c=document.querySelector('.news-home [data-car]');if(!c)return;
+var t=c.querySelector('.nh-track'),cards=t.children,dots=c.querySelector('.nh-dots'),n=cards.length;if(!n)return;
+var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,pausa=false,visible=true,timer=null,espera=null,PASO=5500;
+function paso(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:t.clientWidth}
+function porVista(){return Math.max(1,Math.round(t.clientWidth/paso()))}
+function paginas(){return Math.max(1,n-porVista()+1)}
+function actual(){return Math.min(paginas()-1,Math.round(t.scrollLeft/paso()))}
+function ir(k){var p=paginas();k=((k%p)+p)%p;t.scrollTo({left:k*paso(),behavior:quieto?'auto':'smooth'})}
+function pintar(){var p=paginas();c.classList.toggle('sin-mov',p<2);if(dots.children.length!==p){dots.innerHTML='';for(var k=0;k<p;k++){var b=document.createElement('button');b.type='button';b.className='nh-dot';b.setAttribute('aria-label',dots.getAttribute('data-ir')+' '+(k+1));(function(k){b.onclick=function(){ir(k);detener(9000)}})(k);dots.appendChild(b)}}
+var a=actual();for(var k=0;k<dots.children.length;k++)dots.children[k].setAttribute('aria-current',k===a?'true':'false')}
+function tic(){if(!pausa&&visible&&!document.hidden&&paginas()>1){var a=actual();ir(a>=paginas()-1?0:a+1)}}
+function arrancar(){if(quieto||timer)return;timer=setInterval(tic,PASO)}
+function detener(ms){pausa=true;clearTimeout(espera);if(ms)espera=setTimeout(function(){pausa=false},ms)}
+c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')detener()});
+c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){pausa=false}});
+t.addEventListener('touchstart',function(){detener(9000)},{passive:true});
+c.addEventListener('focusin',function(){detener()});c.addEventListener('focusout',function(){detener(4000)});
+c.querySelectorAll('.nh-btn').forEach(function(b){b.onclick=function(){ir(actual()+(+b.getAttribute('data-dir')));detener(9000)}});
+var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(pintar)},{passive:true});
+window.addEventListener('resize',pintar);
+if('IntersectionObserver'in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(c);
+pintar();arrancar();})();"""
+
+
 INI = "<!-- NOTICIAS:INICIO -->"
 FIN = "<!-- NOTICIAS:FIN -->"
 
 
 def bloque_portada(lang, items, datos):
     muestra = bool(datos.get("muestra"))
-    top = items[:3]
+    top = items[:8]
     tarjetas = "".join(tarjeta(i, lang, muestra, compacta=True) for i in top)
     href = "/" + LANGS[lang]["ruta"] + "/"
     return (f'{INI}\n<style>{CSS_HOME}</style>\n'
             f'<section class="news-home" id="noticias">\n<div class="container">\n'
             f'<div class="section-header reveal"><span class="badge">{E(T["home_badge"][lang])}</span>'
             f'<h2>{E(T["home_h2"][lang])}</h2><p>{E(T["home_p"][lang])}</p></div>\n'
-            f'<div class="nh-grid">{tarjetas}</div>\n'
+            f'<div class="nh-car" data-car>'
+            f'<div class="nh-track" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="{E(T["car_lbl"][lang])}">{tarjetas}</div>'
+            f'<div class="nh-ctl"><button type="button" class="nh-btn" data-dir="-1" aria-label="{E(T["car_prev"][lang])}">‹</button>'
+            f'<div class="nh-dots" data-ir="{E(T["car_ir"][lang])}"></div>'
+            f'<button type="button" class="nh-btn" data-dir="1" aria-label="{E(T["car_next"][lang])}">›</button></div></div>\n'
+            f'<script>{JS_CARRUSEL}</script>\n'
             f'<div class="nh-more"><a class="btn btn-secondary" href="{href}">{E(T["home_btn"][lang])}</a></div>\n'
             f'</div>\n</section>\n{FIN}\n')
 

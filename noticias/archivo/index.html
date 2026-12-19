@@ -56,6 +56,9 @@ body{font-family:var(--font-main);background:var(--bg-main);color:var(--text-mai
 .nprev{border-radius:12px;padding:11px 14px;font-size:12.5px;background:rgba(245,179,1,.10);border:1px solid var(--border-gold);color:var(--text-main);margin:18px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .chip{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:50px;border:1px solid var(--border-color);background:transparent;color:var(--text-muted);cursor:pointer;min-height:36px}
+@media(max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-16px;padding-right:16px}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}}
+.nc{scroll-margin-top:16px}
+.nc:target{border-color:var(--accent-gold)}
 .chip[aria-pressed="true"]{border-color:var(--accent-gold);color:var(--accent-gold);background:rgba(245,179,1,.08)}
 .ngrid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:900px){.ngrid{grid-template-columns:1fr 1fr;gap:14px}}
