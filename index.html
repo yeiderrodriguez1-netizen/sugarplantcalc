@@ -557,6 +557,7 @@
 <ul class="nav-links" id="navLinks">
 <li><a data-i18n="nav_features" href="#funciones">Funciones</a></li>
 <li><a data-i18n="nav_compare" href="#comparativa">Comparativa</a></li>
+<li class="nav-news"><a href="/noticias/">Noticias</a></li>
 <li><a data-i18n="nav_about" href="#creador">Sobre mí</a></li>
 <li><a data-i18n="nav_faq" href="#faq">FAQ</a></li>
 <li><a data-i18n="nav_contact" href="#contacto">Contacto</a></li>
@@ -736,6 +737,31 @@
 </div>
 </div>
 </section>
+<!-- NOTICIAS:INICIO -->
+<style>
+.news-home{padding:5rem 0}
+.news-home .nh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:.5rem}
+.news-home .nc{display:flex;flex-direction:column;gap:.55rem;padding:1.3rem;border-radius:16px;border:1px solid var(--border-color);background:var(--bg-card);text-align:left}
+.news-home .nc:hover{border-color:rgba(245,179,1,.28)}
+.news-home .nc-top{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.news-home .nc-area{font-size:.7rem;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#14110A;background:var(--accent-gold);padding:.2rem .6rem;border-radius:50px}
+.news-home .nc-tipo{font-size:.75rem;color:var(--text-muted)}
+.news-home .nc-tt{font-size:1.02rem;line-height:1.4;margin:.1rem 0 0}
+.news-home .nc-tt a{color:var(--text-main);text-decoration:none}
+.news-home .nc-tt a:hover{color:var(--accent-gold)}
+.news-home .nc-meta{font-size:.8rem;color:var(--text-muted);margin:0}
+.news-home .nc-foot{margin-top:auto}
+.news-home .nc-leer{font-size:.85rem;color:var(--accent-gold);text-decoration:none}
+.news-home .nh-more{text-align:center;margin-top:2rem}
+</style>
+<section class="news-home" id="noticias">
+<div class="container">
+<div class="section-header reveal"><span class="badge">Noticias</span><h2>Lo nuevo en tecnología de fábrica</h2><p>Cada semana, hasta 8 artículos y novedades del proceso dentro del ingenio, revisados por el editor.</p></div>
+<div class="nh-grid"><article class="nc" data-area="energia"><div class="nc-top"><span class="nc-area">Energía del ingenio</span><span class="nc-tipo">Artículo científico</span></div><h3 class="nc-tt"><a href="https://doi.org/10.1016/j.enconman.2026.122529" rel="noopener" target="_blank">Low-cost steam-system retrofit of an operating sugar factory via flash-steam recovery and vapor redistribution: Energy, exergy and techno-economic analysis</a></h3><p class="nc-meta">Energy Conversion and Management · 1 feb 2027 · EN</p><div class="nc-foot"><a class="nc-leer" href="https://doi.org/10.1016/j.enconman.2026.122529" rel="noopener" target="_blank">Leer en la fuente ↗</a></div></article><article class="nc" data-area="crist"><div class="nc-top"><span class="nc-area">Cristalización y tachos</span><span class="nc-tipo">Artículo científico</span></div><h3 class="nc-tt"><a href="https://doi.org/10.36961/si35526" rel="noopener" target="_blank">Improving the continuous crystallization process with AI models</a></h3><p class="nc-meta">Sugar Industry international · 18 dic 2026 · EN</p><div class="nc-foot"><a class="nc-leer" href="https://doi.org/10.36961/si35526" rel="noopener" target="_blank">Leer en la fuente ↗</a></div></article><article class="nc" data-area="crist"><div class="nc-top"><span class="nc-area">Cristalización y tachos</span><span class="nc-tipo">Artículo científico</span></div><h3 class="nc-tt"><a href="https://doi.org/10.36961/si35525" rel="noopener" target="_blank">Evaluation of continuous evaporating crystallizers (CVP) operation in the Louisiana sugar industry: benchmarking and analysis of factors affecting final molasses purity</a></h3><p class="nc-meta">Sugar Industry international · 18 dic 2026 · EN</p><div class="nc-foot"><a class="nc-leer" href="https://doi.org/10.36961/si35525" rel="noopener" target="_blank">Leer en la fuente ↗</a></div></article></div>
+<div class="nh-more"><a class="btn btn-secondary" href="/noticias/">Ver todas las noticias →</a></div>
+</div>
+</section>
+<!-- NOTICIAS:FIN -->
 <!-- COMPARATIVA -->
 <section class="compare" id="comparativa">
 <div class="container">
