@@ -48,7 +48,7 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/calculadoras/densidad-brix-jugo-meladura-miel/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "¿Por qué la densidad de la miel usa un factor distinto al del jugo?", "acceptedAnswer": { "@type": "Answer", "text": "La miel tiene mayor concentración de no-azúcares (cenizas, gomas) que aumentan su densidad más allá de lo que predice la correlación pura de sacarosa-agua del jugo; por eso se aplica un factor de corrección de 1.010." } },
+        { "@type": "Question", "name": "¿Por qué la densidad de la miel usa un factor distinto al del jugo?", "acceptedAnswer": { "@type": "Answer", "text": "La miel tiene mayor concentración de no-azúcares (cenizas, gomas) que la hacen algo más densa que una solución de sacarosa pura al mismo Brix; por eso se aplica un factor de 1.010. Es una aproximación no validada: si necesitas precisión, usa una densidad medida." } },
         { "@type": "Question", "name": "¿Qué son los grados Baumé y para qué se usan en fábrica?", "acceptedAnswer": { "@type": "Answer", "text": "Es una escala de gravedad específica muy usada en campo porque se puede leer directo con un densímetro (pesa-jarabes) sin necesidad de calcular Brix; útil para el control rápido de lechada de cal y jarabes." } },
         { "@type": "Question", "name": "¿Por qué la calculadora avisa que el Brix está fuera de rango típico?", "acceptedAnswer": { "@type": "Answer", "text": "Cada producto (jugo, meladura, miel) tiene una ventana de concentración normal en el proceso; un valor fuera de ese rango suele indicar que se seleccionó el producto equivocado o que hay un problema de proceso real." } },
         { "@type": "Question", "name": "¿Cómo afecta la temperatura a la densidad medida?", "acceptedAnswer": { "@type": "Answer", "text": "A mayor temperatura, la densidad de una solución azucarada disminuye por expansión térmica; por eso todo densímetro y refractómetro de campo debe corregirse o leerse a la temperatura de referencia (usualmente 20 °C)." } }
@@ -99,7 +99,7 @@
         </select>
       </div>
       <div><label for="dn_bx">Brix (°Bx)</label><input id="dn_bx" value="15" inputmode="decimal"></div>
-      <div><label for="dn_t">Temperatura (°C)</label><input id="dn_t" value="30" inputmode="decimal"></div>
+      <div><label for="dn_t">Temperatura (°C)</label><input id="dn_t" value="20" inputmode="decimal"></div>
     </div>
   </div>
   <div class="res">
@@ -111,13 +111,13 @@
 
 
 <h2>Fundamento teórico y fórmulas</h2>
-<h3>Densidad del jugo a 20 °C (correlación polinómica)</h3>
-<div class="formula-block">\[\rho_{20} = 998.70 + 3.91679\,Bx + 0.0135108\,Bx^2 + 2.95998\times10^{-5}\,Bx^3\]</div>
-<h3>Corrección por temperatura</h3>
-<div class="formula-block">\[\rho(t) = \rho_{20} - \left(0.24707\,\Delta t + 0.003169\,\Delta t^2\right), \quad \Delta t = t - 20\]</div>
+<h3>Densidad de solución de sacarosa (Brix y temperatura)</h3>
+<div class="formula-block">\[\rho\,(kg/m^3) = \sum_{i=0}^{3}\sum_{j=0}^{2} c_{ij}\,Bx^{\,i}\,(t-20)^{\,j}\]</div>
+<h3>Origen de los coeficientes</h3>
+<p>Los 12 coeficientes \(c_{ij}\) se ajustaron a la tabla de densidad de soluciones de sacarosa de Endress+Hauser (BA036D, datos atribuidos a la TU Braunschweig; 0–85 °Bx y 10–80 °C) y a la densidad del agua a 90 y 100 °C. La desviación máxima frente a la tabla es 0.10 %, y a 20 °C coincide con los valores de Landolt-Börnstein dentro de 0.02 % entre 0 y 60 °Bx. Fuera de 0–85 °Bx o de 10–105 °C la calculadora avisa que el resultado es una extrapolación.</p>
 <h3>Grados Baumé</h3>
 <div class="formula-block">\[°Bé = 145 - \frac{145}{SG}\]</div>
-<p>Para meladura y miel se aplica el mismo modelo de densidad del jugo con un factor de corrección propio de cada producto, dado que sus no-azúcares y viscosidad difieren del jugo diluido (Hugot).</p>
+<p>Jugo y meladura usan la densidad de solución de sacarosa sin corrección. Solo la miel lleva un factor de 1.010 por sus no-azúcares; es una aproximación que no se ha validado contra mediciones, así que para miel conviene confirmar con una densidad medida.</p>
 <p class="lit-ref"><strong>Literatura de referencia:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (correlaciones de densidad de soluciones azucaradas); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (escala Baumé).</p>
 
 <h2>Rangos operacionales típicos (KPIs)</h2>
@@ -127,12 +127,13 @@
 <tr><td>Brix típico de jugo</td><td>10 – 20 °Bx</td><td>&lt;10 o &gt;20 °Bx "fuera de rango típico"</td></tr>
 <tr><td>Brix típico de meladura</td><td>55 – 70 °Bx</td><td>&lt;55 o &gt;70 °Bx "fuera de rango típico"</td></tr>
 <tr><td>Brix típico de miel</td><td>80 – 95 °Bx</td><td>&lt;80 o &gt;95 °Bx "fuera de rango típico"</td></tr>
+<tr><td>Intervalo verificado del modelo</td><td>0 – 85 °Bx · 10 – 80 °C (agua hasta 100 °C)</td><td>Fuera de 0–85 °Bx o 10–105 °C: "fuera del intervalo verificado"</td></tr>
 </tbody>
 </table>
 
 <h2>Preguntas frecuentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>¿Por qué la densidad de la miel usa un factor distinto al del jugo?</h3><p>La miel tiene mayor concentración de no-azúcares (cenizas, gomas) que aumentan su densidad más allá de lo que predice la correlación pura de sacarosa-agua del jugo; por eso se aplica un factor de corrección de 1.010.</p></div>
+<div class="faq-item"><h3>¿Por qué la densidad de la miel usa un factor distinto al del jugo?</h3><p>La miel tiene mayor concentración de no-azúcares (cenizas, gomas) que la hacen algo más densa que una solución de sacarosa pura al mismo Brix; por eso se aplica un factor de 1.010. Es una aproximación no validada: si necesitas precisión, usa una densidad medida.</p></div>
 <div class="faq-item"><h3>¿Qué son los grados Baumé y para qué se usan en fábrica?</h3><p>Es una escala de gravedad específica muy usada en campo porque se puede leer directo con un densímetro (pesa-jarabes) sin necesidad de calcular Brix; útil para el control rápido de lechada de cal y jarabes.</p></div>
 <div class="faq-item"><h3>¿Por qué la calculadora avisa que el Brix está fuera de rango típico?</h3><p>Cada producto (jugo, meladura, miel) tiene una ventana de concentración normal en el proceso; un valor fuera de ese rango suele indicar que se seleccionó el producto equivocado o que hay un problema de proceso real.</p></div>
 <div class="faq-item"><h3>¿Cómo afecta la temperatura a la densidad medida?</h3><p>A mayor temperatura, la densidad de una solución azucarada disminuye por expansión térmica; por eso todo densímetro y refractómetro de campo debe corregirse o leerse a la temperatura de referencia (usualmente 20 °C).</p></div>
@@ -143,30 +144,33 @@
 </div>
 
 <script>
-var LBL = {"sg": "Gravedad específica (20 °C)", "avBajo": "El Brix está por debajo del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avAlto": "El Brix está por encima del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto."};
+var LBL = {"sg": "Gravedad específica (20 °C)", "avBajo": "El Brix está por debajo del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avAlto": "El Brix está por encima del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avModelo": "Fuera del intervalo verificado del modelo (0–85 °Bx y 10–80 °C; hasta 105 °C extrapolado con el agua): mide la densidad si necesitas exactitud."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function rhoJugo(bx,tC){
-  var rho20=998.70+3.91679*bx+0.0135108*bx*bx+2.95998e-5*bx*bx*bx;
-  var dt=tC-20;
-  return rho20-(0.24707*dt+0.003169*dt*dt);
-}
+// Auditoria 02: densidad de sacarosa ajustada a la tabla Endress+Hauser (0-85 Bx, 10-80 C)
+// y al agua a 90-100 C; desviacion maxima 0.10 %. Igual que Calculos.densidadJugo.
+var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
+function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
 var PRODUCTOS_DENS={jugo:{min:10,max:20,factor:1.0},meladura:{min:55,max:70,factor:1.0},miel:{min:80,max:95,factor:1.010}};
 function calcDensidad(){
   var prod=PRODUCTOS_DENS[g('dn_prod').value],bx=n('dn_bx'),tC=n('dn_t');
-  if(bx<=0){set('dn_kgl','—');set('dn_be','—');tabla('dn_det',[]);aviso('dn_w',null);return}
+  if(!(bx>0)||bx>=100||!ok(tC)){set('dn_kgl','—');set('dn_be','—');tabla('dn_det',[]);aviso('dn_w',null);return}
   var rho=rhoJugo(bx,tC)*prod.factor;
   var kgl=rho/1000,sg=kgl/0.998203,be=sg>0?145-145/sg:0;
   set('dn_kgl',f(kgl,4));set('dn_be',f(be,1));
   tabla('dn_det',[[LBL.sg,f(sg,4)]]);
-  aviso('dn_w', bx<prod.min?LBL.avBajo.replace('{0}',prod.min).replace('{1}',prod.max) : (bx>prod.max?LBL.avAlto.replace('{0}',prod.min).replace('{1}',prod.max):null));
+  aviso('dn_w', bx<prod.min?LBL.avBajo.replace('{0}',prod.min).replace('{1}',prod.max) : (bx>prod.max?LBL.avAlto.replace('{0}',prod.min).replace('{1}',prod.max) : ((bx>85||tC<10||tC>105)?LBL.avModelo:null)));
 }
 
 var CAMPOS=[];

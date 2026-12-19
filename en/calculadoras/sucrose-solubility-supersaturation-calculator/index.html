@@ -50,7 +50,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "What is the metastable zone and why is it the working zone?", "acceptedAnswer": { "@type": "Answer", "text": "It is the supersaturation range (y between 1.00 and 1.20) where existing crystals grow by consuming dissolved sucrose without spontaneous new nuclei forming; that is why it is the target condition throughout boiling in the pan." } },
         { "@type": "Question", "name": "What happens if the massecuite enters the labile zone (y > 1.30)?", "acceptedAnswer": { "@type": "Answer", "text": "Uncontrolled spontaneous nucleation occurs, producing \"false grain\": unwanted new crystals that ruin the strike's grain size distribution and complicate later exhaustion in centrifugals." } },
-        { "@type": "Question", "name": "Why does purity affect the supersaturation coefficient?", "acceptedAnswer": { "@type": "Answer", "text": "Non-sugars present in lower-purity syrups or molasses reduce the effective solubility of sucrose (solubility depression effect), so at the same Brix and temperature, a lower-purity massecuite has a higher y than a high-purity one." } },
+        { "@type": "Question", "name": "How does purity affect the supersaturation coefficient?", "acceptedAnswer": { "@type": "Answer", "text": "At constant Brix, temperature and solubility coefficient, lower purity reduces calculated supersaturation, because there is less dissolved sucrose per unit of water. Non-sugars also change sucrose solubility; that effect enters through the solubility coefficient." } },
         { "@type": "Question", "name": "What does an \"undersaturated\" result (y < 1.0) mean?", "acceptedAnswer": { "@type": "Answer", "text": "It indicates the solution has not reached the saturation point at that temperature and concentration: if crystals were present, they would dissolve instead of growing, so it needs to be concentrated further or cooled to enter the working zone." } }
       ]
     },
@@ -85,13 +85,13 @@
 <article>
 <h1>Sucrose Supersaturation and Solubility Calculator</h1>
 
-<div class="intro"><p>The <strong>supersaturation coefficient (y)</strong> is the variable that governs all crystallization in pans: it determines whether a crystal grows, dissolves, or whether unwanted spontaneous nuclei appear. This calculator computes y from the Brix, purity and temperature of a massecuite or syrup using the pure sucrose-in-water solubility correlation, and identifies which working zone it falls into.</p></div>
+<div class="intro"><p>The <strong>supersaturation coefficient (y)</strong> is the variable that governs all crystallization in vacuum pans: it determines whether a crystal grows, dissolves or whether unwanted spontaneous nuclei appear. This calculator obtains y from the Brix, purity and temperature of the liquid phase (syrup or mother liquor), using the pure sucrose solubility correlation in water and a solubility coefficient, and identifies which working zone it is in.</p></div>
 
 <h2>Calculator: supersaturation coefficient (y) and working zone</h2>
-<div class="sec"><h3>Massecuite data</h3>
+<div class="sec"><h3>Liquid-phase data (syrup or mother liquor)</h3>
     <div class="grid">
-      <div><label for="sb_bx">Brix (°Bx)</label><input id="sb_bx" value="92" inputmode="decimal"></div>
-      <div><label for="sb_pu">Purity (%)</label><input id="sb_pu" value="80" inputmode="decimal"></div>
+      <div><label for="sb_bx">Brix (°Bx)</label><input id="sb_bx" value="78" inputmode="decimal"></div>
+      <div><label for="sb_pu">Purity (%)</label><input id="sb_pu" value="85" inputmode="decimal"></div>
       <div><label for="sb_t">Temperature (°C)</label><input id="sb_t" value="65" inputmode="decimal"></div>
       <div><label for="sb_coef">Solubility coefficient</label><input id="sb_coef" value="1.0" inputmode="decimal"></div>
     </div>
@@ -110,18 +110,18 @@
 <div class="formula-block">\[Q_{actual} = \frac{Brix\times Purity/100}{100-Brix} \qquad Q_{sat} = \frac{S_{pure}}{100-S_{pure}}\times C_{sol}\]</div>
 <h3>Supersaturation coefficient</h3>
 <div class="formula-block">\[y = \frac{Q_{actual}}{Q_{sat}}\]</div>
-<p>The solubility coefficient (\(C_{sol}\)) corrects pure sucrose solubility for the effect of the non-sugars present (lower purity reduces effective solubility), following the approach described by Rein and used in the classic pan supersaturation formula.</p>
+<p>Use the Brix and purity of the liquid phase: if the sample contains crystals, first calculate the mother liquor in the vacuum pan calculator. The solubility coefficient (\(C_{sol}\)) corrects pure sucrose solubility for the effect of non-sugars; 1.0 means assuming pure sucrose solubility. For low-purity cane molasses the correction is real (for example, Thieme’s curve gives \(C_{sol} \approx 0.86\) at purity 60 and 65 °C), so use the coefficient your factory has determined.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (supersaturation and crystallization zones); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (Charles solubility correlation).</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Typical range</th><th>Alert</th></tr></thead>
 <tbody>
-<tr><td>Metastable zone (working zone)</td><td>1.00 ≤ y ≤ 1.20</td><td>"metastable zone": crystals grow without nucleating</td></tr>
+<tr><td>Metastable zone (working zone)</td><td>1.00 &lt; y ≤ 1.20</td><td>"metastable zone": crystals grow without nucleating</td></tr>
 <tr><td>Intermediate zone</td><td>1.20 &lt; y ≤ 1.30</td><td>"intermediate zone": new nuclei may appear</td></tr>
 <tr><td>Labile zone</td><td>y &gt; 1.30</td><td>"labile zone": spontaneous nucleation, risk of false grain</td></tr>
-<tr><td>Undersaturated</td><td>0 &lt; y &lt; 1.00</td><td>"undersaturated": a crystal would dissolve</td></tr>
-<tr><td>Valid temperature range</td><td>0 °C – 100 °C</td><td>Out of range → "correlation not reliable"</td></tr>
+<tr><td>Undersaturated / saturation</td><td>y &lt; 1.00 · y ≈ 1.000</td><td>"undersaturated": crystals would dissolve · "saturation": equilibrium point</td></tr>
+<tr><td>Verified temperature range</td><td>0 °C – 90 °C</td><td>Out of range → "correlation not verified"</td></tr>
 </tbody>
 </table>
 
@@ -129,7 +129,7 @@
 <div class="faq-list">
 <div class="faq-item"><h3>What is the metastable zone and why is it the working zone?</h3><p>It is the supersaturation range (y between 1.00 and 1.20) where existing crystals grow by consuming dissolved sucrose without spontaneous new nuclei forming; that is why it is the target condition throughout boiling in the pan.</p></div>
 <div class="faq-item"><h3>What happens if the massecuite enters the labile zone (y > 1.30)?</h3><p>Uncontrolled spontaneous nucleation occurs, producing "false grain": unwanted new crystals that ruin the strike's grain size distribution and complicate later exhaustion in centrifugals.</p></div>
-<div class="faq-item"><h3>Why does purity affect the supersaturation coefficient?</h3><p>Non-sugars present in lower-purity syrups or molasses reduce the effective solubility of sucrose (solubility depression effect), so at the same Brix and temperature, a lower-purity massecuite has a higher y than a high-purity one.</p></div>
+<div class="faq-item"><h3>How does purity affect the supersaturation coefficient?</h3><p>At constant Brix, temperature and solubility coefficient, lower purity reduces calculated supersaturation, because there is less dissolved sucrose per unit of water. Non-sugars also change sucrose solubility; that effect enters through the solubility coefficient.</p></div>
 <div class="faq-item"><h3>What does an "undersaturated" result (y < 1.0) mean?</h3><p>It indicates the solution has not reached the saturation point at that temperature and concentration: if crystals were present, they would dissolve instead of growing, so it needs to be concentrated further or cooled to enter the working zone.</p></div>
 </div>
 
@@ -138,10 +138,14 @@
 </div>
 
 <script>
-var LBL = {"solPura": "Pure sucrose solubility", "solGagua": "Solubility (g/100 g water)", "relSacagua": "Actual sucrose/water ratio", "relSat": "Ratio at saturation", "avTemp": "The correlation is reliable only between 0 and 100 °C.", "avLabil": "Labile zone (y = {0}): spontaneous nucleation, risk of false grain.", "avIntermedia": "Intermediate zone (y = {0}): nuclei may appear on existing crystals.", "avMetaestable": "Metastable zone (y = {0}): crystals grow without forming new nuclei. This is the working zone.", "avInsaturada": "Undersaturated (y = {0}): the solution is not saturated, a crystal would dissolve."};
+var LBL = {"solPura": "Pure sucrose solubility", "solGagua": "Solubility (g/100 g water)", "relSacagua": "Actual sucrose/water ratio", "relSat": "Ratio at saturation", "avTemp": "The solubility correlation was verified between 0 and 90 °C: outside that range the result is an extrapolation.", "avLabil": "Labile zone (y = {0}): spontaneous nucleation, risk of false grain.", "avIntermedia": "Intermediate zone (y = {0}): nuclei may appear on existing crystals.", "avMetaestable": "Metastable zone (y = {0}): crystals grow without forming new nuclei. This is the working zone.", "avInsaturada": "Undersaturated (y = {0}): the liquid phase is not saturated and crystals may dissolve. Check the temperature and the liquid-phase composition.", "avSaturada": "Saturation (y = 1.000): the liquid phase is at saturation; crystals neither grow nor dissolve."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
@@ -149,23 +153,25 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 
 function solPuraPct(t){return 64.397+0.07251*t+0.0020569*t*t-9.035e-6*t*t*t}
 function calcSolub(brix,pureza,temp,coef){
-  if(brix<=0||brix>=100||pureza<=0)return{valida:false};
-  var c=coef>0?coef:1,satPura=solPuraPct(temp);
+  // Auditoria 02: pureza > 100 % o coeficiente 0 son datos invalidos; 1.0 es una hipotesis explicita.
+  if(!(brix>0)||brix>=100||!(pureza>0)||pureza>100||!ok(temp)||!(coef>0))return{valida:false};
+  var satPura=solPuraPct(temp);
   var gAgua=satPura<100?100*satPura/(100-satPura):0;
   var qSatPura=satPura<100?satPura/(100-satPura):0;
-  var qSat=qSatPura*c;
+  var qSat=qSatPura*coef;
   var sacarosa=brix*pureza/100,agua=100-brix;
-  var q=agua>0?sacarosa/agua:0,y=qSat>0?q/qSat:0;
-  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,tempOk:(temp>=0&&temp<=100)};
+  var q=sacarosa/agua,y=qSat>0?q/qSat:0;
+  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,temp:temp};
 }
 function avisoSolub(r){
-  if(!r.valida)return null;
-  if(!r.tempOk)return LBL.avTemp;
+  // Misma clasificacion que Calculos.avisoSobresaturacion (app).
+  if(!r.valida||!(r.y>0))return null;
+  if(r.temp<0||r.temp>90)return LBL.avTemp;
+  if(Math.abs(r.y-1)<0.0005)return LBL.avSaturada;
   if(r.y>1.3)return LBL.avLabil.replace('{0}',f(r.y,2));
   if(r.y>1.2)return LBL.avIntermedia.replace('{0}',f(r.y,2));
-  if(r.y>=1.0)return LBL.avMetaestable.replace('{0}',f(r.y,2));
-  if(r.y>0)return LBL.avInsaturada.replace('{0}',f(r.y,2));
-  return null;
+  if(r.y>1.0)return LBL.avMetaestable.replace('{0}',f(r.y,2));
+  return LBL.avInsaturada.replace('{0}',f(r.y,2));
 }
 function calcSolubilidad(){
   var r=calcSolub(n('sb_bx'),n('sb_pu'),n('sb_t'),n('sb_coef'));

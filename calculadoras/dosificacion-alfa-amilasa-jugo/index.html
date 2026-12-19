@@ -49,8 +49,8 @@
       "@id": "https://sugarplantcalc.com/calculadoras/dosificacion-alfa-amilasa-jugo/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "¿Qué nivel de almidón en el jugo se considera elevado?", "acceptedAnswer": { "@type": "Answer", "text": "Por encima de 500 ppm se considera almidón elevado, con riesgo de alta viscosidad en meladura y masas cocidas, y posible rechazo de calidad en el azúcar comercial por turbidez." } },
-        { "@type": "Question", "name": "¿Cuál es la temperatura óptima para dosificar alfa-amilasa?", "acceptedAnswer": { "@type": "Answer", "text": "El rango de trabajo típico es 75–98 °C; por debajo de 75 °C el almidón no gelatiniza por completo y la enzima no puede acceder a él, y por encima de 98 °C hay riesgo de inactivación térmica." } },
-        { "@type": "Question", "name": "¿Dónde se dosifica normalmente la alfa-amilasa en el proceso?", "acceptedAnswer": { "@type": "Answer", "text": "Se suele dosificar en el jugo encalado caliente o a la entrada de clarificación, donde la temperatura ya está en el rango óptimo de la enzima y hay tiempo de residencia suficiente antes de evaporación." } },
+        { "@type": "Question", "name": "¿Cuál es la temperatura óptima para dosificar alfa-amilasa?", "acceptedAnswer": { "@type": "Answer", "text": "Depende del producto. La calculadora usa 75–98 °C como perfil de trabajo de las alfa-amilasas termoestables: por debajo el almidón no gelatiniza por completo y por encima aumenta el riesgo de inactivación. Confirma la temperatura en la ficha técnica de la enzima que uses." } },
+        { "@type": "Question", "name": "¿Dónde se dosifica normalmente la alfa-amilasa en el proceso?", "acceptedAnswer": { "@type": "Answer", "text": "Con alfa-amilasas termoestables, la práctica que estudió Eggleston es agregarla en el último o el penúltimo cuerpo de evaporación, donde la temperatura y el tiempo de residencia favorecen la hidrólisis del almidón. El punto adecuado depende del producto: sigue la recomendación de su ficha técnica." } },
         { "@type": "Question", "name": "¿Qué pasa si el tiempo de residencia es muy bajo aunque la temperatura sea correcta?", "acceptedAnswer": { "@type": "Answer", "text": "Con menos de 5 minutos de contacto la hidrólisis del almidón es incompleta incluso a la temperatura óptima; la calculadora marca \"tiempo de residencia muy bajo\" en ese caso." } }
       ]
     },
@@ -117,7 +117,7 @@
 <div class="formula-block">\[Enzima_{g/h} = Caudal_{jugo}\,(t/h) \times Dosis_{objetivo}\,(ppm)\]</div>
 <h3>Caudal de bomba dosificadora (enzima diluida)</h3>
 <div class="formula-block">\[Q_{bomba}\,(L/h) = \frac{Enzima_{g/h}/\rho_{enzima}}{1000 \times (Dilución_{\%}/100)}\]</div>
-<p>La alfa-amilasa termoestable típica trabaja mejor entre 75 °C y 98 °C, coincidiendo con la temperatura de jugo encalado o clarificado; fuera de ese rango la gelatinización del almidón es incompleta o la enzima se desnaturaliza (Eggleston, ISSCT).</p>
+<p>La calculadora usa un perfil de trabajo de 75–98 °C, propio de las alfa-amilasas termoestables, para avisar de temperaturas fuera de rango. Es un perfil configurado, no un dato universal: cada producto tiene su propia curva de actividad, así que confirma la dosis, la temperatura y el tiempo de contacto con la ficha del producto y los ensayos de tu ingenio (Eggleston).</p>
 <p class="lit-ref"><strong>Literatura de referencia:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (almidón y su control enzimático); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (almidón y filtrabilidad).</p>
 
 <h2>Rangos operacionales típicos (KPIs)</h2>
@@ -125,7 +125,7 @@
 <thead><tr><th>KPI</th><th>Rango típico</th><th>Alerta</th></tr></thead>
 <tbody>
 <tr><td>Almidón en jugo</td><td>&lt; 500 ppm</td><td>&gt;500 ppm "almidón elevado"</td></tr>
-<tr><td>Temperatura de reacción</td><td>75 °C – 98 °C</td><td>&gt;98 °C "temperatura alta" · &lt;75 °C "temperatura baja"</td></tr>
+<tr><td>Temperatura de reacción</td><td>75 °C – 98 °C (perfil configurado)</td><td>&gt;98 °C "temperatura alta" · &lt;75 °C "temperatura baja"</td></tr>
 <tr><td>Tiempo de residencia</td><td>≥ 5 min</td><td>&lt;5 min "tiempo de residencia muy bajo"</td></tr>
 <tr><td>Temperatura fuera de rango + tiempo bajo</td><td>Ambas condiciones a la vez</td><td>"doble falla": la enzima probablemente no trabaja</td></tr>
 </tbody>
@@ -134,8 +134,8 @@
 <h2>Preguntas frecuentes</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>¿Qué nivel de almidón en el jugo se considera elevado?</h3><p>Por encima de 500 ppm se considera almidón elevado, con riesgo de alta viscosidad en meladura y masas cocidas, y posible rechazo de calidad en el azúcar comercial por turbidez.</p></div>
-<div class="faq-item"><h3>¿Cuál es la temperatura óptima para dosificar alfa-amilasa?</h3><p>El rango de trabajo típico es 75–98 °C; por debajo de 75 °C el almidón no gelatiniza por completo y la enzima no puede acceder a él, y por encima de 98 °C hay riesgo de inactivación térmica.</p></div>
-<div class="faq-item"><h3>¿Dónde se dosifica normalmente la alfa-amilasa en el proceso?</h3><p>Se suele dosificar en el jugo encalado caliente o a la entrada de clarificación, donde la temperatura ya está en el rango óptimo de la enzima y hay tiempo de residencia suficiente antes de evaporación.</p></div>
+<div class="faq-item"><h3>¿Cuál es la temperatura óptima para dosificar alfa-amilasa?</h3><p>Depende del producto. La calculadora usa 75–98 °C como perfil de trabajo de las alfa-amilasas termoestables: por debajo el almidón no gelatiniza por completo y por encima aumenta el riesgo de inactivación. Confirma la temperatura en la ficha técnica de la enzima que uses.</p></div>
+<div class="faq-item"><h3>¿Dónde se dosifica normalmente la alfa-amilasa en el proceso?</h3><p>Con alfa-amilasas termoestables, la práctica que estudió Eggleston es agregarla en el último o el penúltimo cuerpo de evaporación, donde la temperatura y el tiempo de residencia favorecen la hidrólisis del almidón. El punto adecuado depende del producto: sigue la recomendación de su ficha técnica.</p></div>
 <div class="faq-item"><h3>¿Qué pasa si el tiempo de residencia es muy bajo aunque la temperatura sea correcta?</h3><p>Con menos de 5 minutos de contacto la hidrólisis del almidón es incompleta incluso a la temperatura óptima; la calculadora marca "tiempo de residencia muy bajo" en ese caso.</p></div>
 </div>
 
@@ -147,14 +147,18 @@
 var LBL = {"almidonJugo": "Almidón en jugo", "mlMin": "mL/min", "avAlmidonAlto": "Almidón elevado ({0} ppm, > 500): riesgo de alta viscosidad y rechazo de calidad en el azúcar comercial.", "avDobleFalla": "Temperatura ({0} °C) fuera del óptimo Y tiempo de residencia bajo ({1} min) a la vez: la enzima probablemente no está trabajando. Revisa ambas condiciones.", "avTempAlta": "Temperatura alta ({0} °C, > 98): riesgo de inactivación térmica.", "avTempBaja": "Temperatura baja ({0} °C, < 75): el almidón no gelifica del todo.", "avResidenciaBaja": "Tiempo de residencia muy bajo ({0} min, < 5)."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
 function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
-  if(flujoTh<=0||densEnz<=0||dilucionPct<=0)return{valida:false};
+  if(!(flujoTh>0)||!ok(sustratoPpm)||sustratoPpm<0||!ok(dosisPpm)||dosisPpm<0||!(densEnz>0)||!pct(dilucionPct))return{valida:false};
   var sustratoKgH=(flujoTh*sustratoPpm)/1000;
   var enzGH=flujoTh*dosisPpm;
   var enzKgDia=(enzGH*24)/1000;

@@ -49,8 +49,8 @@
       "@id": "https://sugarplantcalc.com/en/calculadoras/alpha-amylase-dosing-calculator-juice/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "What starch level in juice is considered high?", "acceptedAnswer": { "@type": "Answer", "text": "Above 500 ppm is considered high starch, with risk of high viscosity in syrup and massecuites, and possible commercial sugar quality rejection due to turbidity." } },
-        { "@type": "Question", "name": "What is the optimal temperature for dosing alpha-amylase?", "acceptedAnswer": { "@type": "Answer", "text": "The typical working range is 75–98 °C; below 75 °C starch does not fully gelatinise so the enzyme cannot access it, and above 98 °C there is a risk of thermal inactivation." } },
-        { "@type": "Question", "name": "Where is alpha-amylase normally dosed in the process?", "acceptedAnswer": { "@type": "Answer", "text": "It is usually dosed into hot limed juice or at the entrance to clarification, where temperature is already in the enzyme's optimal range and there is enough residence time before evaporation." } },
+        { "@type": "Question", "name": "What is the optimal temperature for dosing alpha-amylase?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the product. The calculator uses 75–98 °C as the working profile of thermostable alpha-amylases: below it starch does not fully gelatinize and above it the risk of inactivation rises. Check the temperature on the data sheet of the enzyme you use." } },
+        { "@type": "Question", "name": "Where is alpha-amylase normally dosed in the process?", "acceptedAnswer": { "@type": "Answer", "text": "With thermostable alpha-amylases, the practice studied by Eggleston is to add it to the last or second-to-last evaporator body, where temperature and residence time favour starch hydrolysis. The right point depends on the product: follow its data sheet." } },
         { "@type": "Question", "name": "What happens if residence time is very low even at the correct temperature?", "acceptedAnswer": { "@type": "Answer", "text": "With less than 5 minutes of contact, starch hydrolysis is incomplete even at optimal temperature; the calculator flags \"very low residence time\" in that case." } }
       ]
     },
@@ -117,7 +117,7 @@
 <div class="formula-block">\[Enzyme_{g/h} = Juice_{flow}\,(t/h) \times Target_{dose}\,(ppm)\]</div>
 <h3>Dosing pump flow (diluted enzyme)</h3>
 <div class="formula-block">\[Q_{pump}\,(L/h) = \frac{Enzyme_{g/h}/\rho_{enzyme}}{1000 \times (Dilution_{\%}/100)}\]</div>
-<p>A typical thermostable alpha-amylase works best between 75 °C and 98 °C, matching limed or clarified juice temperature; outside that range starch gelatinization is incomplete or the enzyme denatures (Eggleston, ISSCT).</p>
+<p>The calculator uses a 75–98 °C working profile, typical of thermostable alpha-amylases, to flag out-of-range temperatures. It is a configured profile, not a universal value: each product has its own activity curve, so check dose, temperature and contact time against the product data sheet and trials at your mill (Eggleston).</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (starch and its enzymatic control); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (starch and filterability).</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
@@ -125,7 +125,7 @@
 <thead><tr><th>KPI</th><th>Typical range</th><th>Alert</th></tr></thead>
 <tbody>
 <tr><td>Starch in juice</td><td>&lt; 500 ppm</td><td>&gt;500 ppm "high starch"</td></tr>
-<tr><td>Reaction temperature</td><td>75 °C – 98 °C</td><td>&gt;98 °C "high temperature" · &lt;75 °C "low temperature"</td></tr>
+<tr><td>Reaction temperature</td><td>75 °C – 98 °C (configured profile)</td><td>&gt;98 °C "high temperature" · &lt;75 °C "low temperature"</td></tr>
 <tr><td>Residence time</td><td>≥ 5 min</td><td>&lt;5 min "very low residence time"</td></tr>
 <tr><td>Temperature out of range + low time</td><td>Both conditions at once</td><td>"double failure": the enzyme is likely not working</td></tr>
 </tbody>
@@ -134,8 +134,8 @@
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>What starch level in juice is considered high?</h3><p>Above 500 ppm is considered high starch, with risk of high viscosity in syrup and massecuites, and possible commercial sugar quality rejection due to turbidity.</p></div>
-<div class="faq-item"><h3>What is the optimal temperature for dosing alpha-amylase?</h3><p>The typical working range is 75–98 °C; below 75 °C starch does not fully gelatinise so the enzyme cannot access it, and above 98 °C there is a risk of thermal inactivation.</p></div>
-<div class="faq-item"><h3>Where is alpha-amylase normally dosed in the process?</h3><p>It is usually dosed into hot limed juice or at the entrance to clarification, where temperature is already in the enzyme's optimal range and there is enough residence time before evaporation.</p></div>
+<div class="faq-item"><h3>What is the optimal temperature for dosing alpha-amylase?</h3><p>It depends on the product. The calculator uses 75–98 °C as the working profile of thermostable alpha-amylases: below it starch does not fully gelatinize and above it the risk of inactivation rises. Check the temperature on the data sheet of the enzyme you use.</p></div>
+<div class="faq-item"><h3>Where is alpha-amylase normally dosed in the process?</h3><p>With thermostable alpha-amylases, the practice studied by Eggleston is to add it to the last or second-to-last evaporator body, where temperature and residence time favour starch hydrolysis. The right point depends on the product: follow its data sheet.</p></div>
 <div class="faq-item"><h3>What happens if residence time is very low even at the correct temperature?</h3><p>With less than 5 minutes of contact, starch hydrolysis is incomplete even at optimal temperature; the calculator flags "very low residence time" in that case.</p></div>
 </div>
 
@@ -147,14 +147,18 @@
 var LBL = {"almidonJugo": "Starch in juice", "mlMin": "mL/min", "avAlmidonAlto": "High starch ({0} ppm, > 500): risk of high viscosity and commercial sugar quality rejection.", "avDobleFalla": "Temperature ({0} °C) out of range AND low residence time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 98): risk of thermal inactivation.", "avTempBaja": "Low temperature ({0} °C, < 75): starch does not fully gelatinise.", "avResidenciaBaja": "Very low residence time ({0} min, < 5)."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
 function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
-  if(flujoTh<=0||densEnz<=0||dilucionPct<=0)return{valida:false};
+  if(!(flujoTh>0)||!ok(sustratoPpm)||sustratoPpm<0||!ok(dosisPpm)||dosisPpm<0||!(densEnz>0)||!pct(dilucionPct))return{valida:false};
   var sustratoKgH=(flujoTh*sustratoPpm)/1000;
   var enzGH=flujoTh*dosisPpm;
   var enzKgDia=(enzGH*24)/1000;

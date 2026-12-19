@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Calculadora de Teste de Jarros (Jar Test) para Clarificação</title>
-<meta name="description" content="Calcule a dose ótima de floculante com um teste de jarros: pontuação por turbidez, velocidade de sedimentação e volume de lodo.">
+<meta name="description" content="Calcule a dose ótima de floculante com um teste de jarros: critérios de velocidade de sedimentação e turbidez, e mL de solução por jarro.">
 <link rel="canonical" href="https://sugarplantcalc.com/pt/calculadoras/calculadora-teste-de-jarros-clarificacao/">
 <link rel="alternate" hreflang="es" href="https://sugarplantcalc.com/calculadoras/prueba-de-jarras-jar-test/">
 <link rel="alternate" hreflang="en" href="https://sugarplantcalc.com/en/calculadoras/jar-test-calculator-clarification/">
@@ -39,7 +39,7 @@
       "url": "https://sugarplantcalc.com/pt/calculadoras/calculadora-teste-de-jarros-clarificacao/",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Calcule a dose ótima de floculante com um teste de jarros: pontuação por turbidez, velocidade de sedimentação e volume de lodo.",
+      "description": "Calcule a dose ótima de floculante com um teste de jarros: critérios de velocidade de sedimentação e turbidez, e mL de solução por jarro.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "author": { "@type": "Person", "name": "Ing. Yeider Rodríguez Molina" },
       "inLanguage": "pt"
@@ -48,10 +48,10 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/pt/calculadoras/calculadora-teste-de-jarros-clarificacao/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Por que a turbidez tem o maior peso na pontuação?", "acceptedAnswer": { "@type": "Answer", "text": "Porque é o critério de aceitação direto do caldo clarificado rumo à evaporação: uma menor turbidez do sobrenadante indica melhor remoção de sólidos suspensos, por isso seu peso de 45% frente a 35% da velocidade e 20% do lodo." } },
+        { "@type": "Question", "name": "Como a calculadora escolhe a dose ótima?", "acceptedAnswer": { "@type": "Answer", "text": "Entre os jarros que atendem à velocidade mínima de sedimentação e à turbidez máxima, escolhe o de menor turbidez; em caso de empate, a menor dose. O volume de lodo é informativo. Se nenhum jarro atender aos critérios, não há dose recomendada." } },
         { "@type": "Question", "name": "O que significa a dose ótima ficar na borda da série testada?", "acceptedAnswer": { "@type": "Answer", "text": "Se o jarro vencedor for o de maior ou menor dose testada, o verdadeiro ótimo pode estar fora da faixa avaliada; a calculadora recomenda repetir o teste ampliando a faixa de doses nessa direção." } },
-        { "@type": "Question", "name": "Quando o volume de lodo deve ser lido: no minuto 1 ou aos 30 minutos?", "acceptedAnswer": { "@type": "Answer", "text": "O volume de lodo é lido aos 30 minutos, já com a sedimentação concluída, como dado de referência adicional; a velocidade de sedimentação (usada na pontuação) é medida no minuto 1, lendo a descida da interface." } },
-        { "@type": "Question", "name": "E se eu só tiver turbidez e dose, sem leitura de lodo?", "acceptedAnswer": { "@type": "Answer", "text": "A pontuação é recalculada usando apenas turbidez (45%) e velocidade (35%) normalizadas para 100%, sem penalizar a ausência do dado de lodo; o lodo é informação adicional, não obrigatória para obter uma recomendação." } }
+        { "@type": "Question", "name": "Quando se lê a velocidade e quando se lê o lodo?", "acceptedAnswer": { "@type": "Answer", "text": "Neste protocolo, o deslocamento da interface é medido após 1 minuto para calcular a velocidade de sedimentação, e o volume de lodo é lido aos 30 minutos como dado de referência. Se o seu laboratório usa outros tempos, informe-os nos campos de tempo." } },
+        { "@type": "Question", "name": "Posso registrar a turbidez em IU ou em NTU?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Use a unidade do método do laboratório e a meta da usina. IU e NTU são métodos diferentes e não se convertem entre si: cada unidade tem sua meta (20 IU e 45 NTU por padrão) e sua própria série de leituras. Ao alternar a unidade, registre as leituras obtidas pelo método selecionado." } }
       ]
     },
     {
@@ -85,17 +85,26 @@
 <article>
 <h1>Calculadora de Teste de Jarros (Jar Test) para Clarificação</h1>
 
-<div class="intro"><p>O <strong>teste de jarros</strong> é o método laboratorial padrão para determinar a dose ótima de floculante antes de ajustá-la no clarificador. Esta calculadora converte os dados de até 6 jarros (dose, velocidade de sedimentação, volume de lodo e turbidez do sobrenadante) em uma pontuação ponderada e recomenda a dose ótima em ppm de polímero.</p></div>
+<div class="intro"><p>O <strong>teste de jarros</strong> é o método laboratorial padrão para escolher a dose de floculante antes de ajustá-la no clarificador. Esta calculadora compara até 6 jarros com dois critérios de aceitação —velocidade mínima de sedimentação e turbidez máxima do sobrenadante—, recomenda a dose em ppm de polímero do jarro que atende aos dois com a menor turbidez e calcula os mL de solução de teste para cada jarro.</p></div>
 
-<h2>Calculadora: pontuação ponderada e dose ótima de floculante</h2>
+<h2>Calculadora: critérios de aceitação e dose ótima de floculante</h2>
 <div class="sec"><h3>Montagem do teste</h3>
     <div class="grid">
       <div><label for="j_v">Volume por jarro (mL)</label><input id="j_v" value="1000" inputmode="decimal"></div>
       <div><label for="j_cs">Solução de teste (g/L)</label><input id="j_cs" value="0.5" inputmode="decimal"></div>
       <div><label for="j_bx">Brix do caldo (°Bx)</label><input id="j_bx" value="15" inputmode="decimal"></div>
       <div><label for="j_t">Temperatura (°C)</label><input id="j_t" value="102" inputmode="decimal"></div>
-      <div class="full"><label for="j_tm">Tempo de leitura (min)</label><input id="j_tm" value="5" inputmode="decimal"></div>
+      <div><label for="j_tm">Velocidade aos (min)</label><input id="j_tm" value="1" inputmode="decimal"></div>
+      <div><label for="j_tl">Lodo aos (min)</label><input id="j_tl" value="30" inputmode="decimal"></div>
     </div>
+  </div>
+  <div class="sec"><h3>Critérios de aceitação</h3>
+    <div class="grid">
+      <div><label for="j_vmin">Velocidade mínima (cm/min)</label><input id="j_vmin" value="12" inputmode="decimal"></div>
+      <div><label for="j_tobj">Turbidez máxima</label><input id="j_tobj" value="20" inputmode="decimal"></div>
+      <div class="full"><label for="j_un">Unidade de turbidez</label><select id="j_un"><option value="IU" selected>IU (ICUMSA)</option><option value="NTU">NTU</option></select></div>
+    </div>
+    <p class="nota">Um jarro só serve se atender às duas condições. A velocidade avisa antes (depende de Brix, temperatura e pH); a turbidez avalia o resultado final, quando já não há correção possível. Use a unidade do método do laboratório e a meta da usina: cada unidade (IU ou NTU) guarda sua própria série de leituras.</p>
   </div>
   <div class="dose"><h3>Resultados por jarro</h3>
     <div id="j_tabla"></div>
@@ -104,16 +113,16 @@
     <div class="lb">Dose ótima</div>
     <div class="vl" id="j_opt">—</div>
     <div class="un">ppm de polímero</div>
-    <div class="cm" id="j_com">Registre pelo menos dois jarros com dose e turbidez para obter uma recomendação.</div>
+    <div class="cm" id="j_com">Registre dose, turbidez e descida da interface (com tempo de leitura positivo) em pelo menos dois jarros para obter uma recomendação.</div>
   </div>
   <div class="warn" id="j_w"></div>
   <div class="det"><h4>Como executar o teste</h4><div id="j_guia"></div></div>
 
 
 <h2>Fundamento teórico e fórmulas</h2>
-<h3>Pontuação ponderada por jarro</h3>
-<div class="formula-block">\[Score_i = 100\times\frac{0.45\,n_{turbidez,i} + 0.35\,n_{velocidade,i} + 0.20\,n_{lodo,i}}{0.45+0.35+0.20\,[lodo\,disponível]}\]</div>
-<p>Cada componente é normalizado em relação ao melhor valor da série: \(n_{turbidez}=NTU_{mín}/NTU_i\), \(n_{velocidade}=v_i/v_{máx}\), \(n_{lodo}=lodo_{mín}/lodo_i\) (somente se houver leituras de lodo &gt; 0). A turbidez tem o maior peso (45%) porque é o critério de aceitação do caldo clarificado; a velocidade de sedimentação (35%) determina a capacidade do clarificador; o lodo (20%) é um dado de referência adicional.</p>
+<h3>Seleção do jarro ótimo</h3>
+<div class="formula-block">\[v_i = \frac{\Delta h_{interface,i}\,(cm)}{t_{leitura}\,(min)} \qquad \text{candidato: } v_i \ge v_{mín} \ \text{e} \ T_i \le T_{máx}\]</div>
+<p>Um jarro só concorre se tiver registradas a dose, a turbidez e o deslocamento da interface, com tempo de leitura positivo; um 0 digitado conta como medição e um campo vazio como dado ausente. Entre os jarros que atendem à velocidade mínima e à turbidez máxima, escolhe-se o de menor turbidez e, em caso de empate, a menor dose. O volume de lodo, lido aos 30 minutos, é informativo e não decide. Se nenhum jarro atender, não há dose recomendada: a calculadora indica o mais próximo e o critério que falha. A turbidez é comparada na unidade do método do seu laboratório (IU ou NTU) com a meta da usina; cada unidade guarda sua própria série de leituras, porque são métodos diferentes que não se convertem entre si.</p>
 <h3>Volume de solução de teste por jarro</h3>
 <div class="formula-block">\[V_{solução}\,(mL) = \frac{Massa_{jarro}\,(g) \times Dose\,(ppm)/1000}{C_{solução\,teste}\,(g/L)}\]</div>
 <p class="lit-ref"><strong>Literatura de referência:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (teste de jarros e seleção de floculante); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
@@ -122,21 +131,21 @@
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Faixa típica</th><th>Alerta</th></tr></thead>
 <tbody>
-<tr><td>Jarros válidos mínimos</td><td>≥ 2 (dose e turbidez &gt; 0)</td><td>&lt;2 "registre pelo menos dois jarros" (sem recomendação)</td></tr>
-<tr><td>Peso da turbidez na pontuação</td><td>45%</td><td>Critério de aceitação do caldo clarificado</td></tr>
-<tr><td>Peso da velocidade de sedimentação</td><td>35%</td><td>Determina a capacidade do clarificador</td></tr>
-<tr><td>Peso do volume de lodo (se medido)</td><td>20%</td><td>Dado de referência adicional, não reprova jarros</td></tr>
+<tr><td>Jarros completos mínimos</td><td>≥ 2 (dose, turbidez e interface)</td><td>&lt;2: sem recomendação</td></tr>
+<tr><td>Velocidade mínima de sedimentação</td><td>12 cm/min (ajustável)</td><td>Abaixo: o jarro não atende</td></tr>
+<tr><td>Velocidade de sedimentação alta</td><td>&gt; 17 cm/min</td><td>Possível sobredosagem de floculante</td></tr>
+<tr><td>Volume de lodo (30 min)</td><td>Informativo</td><td>Não descarta jarros</td></tr>
 <tr><td>Dose ótima no extremo testado</td><td>—</td><td>Se for a dose mais alta ou mais baixa da série → "repita ampliando a faixa"</td></tr>
-<tr><td>Alvo de turbidez de referência</td><td>≈ 20 IU (ICUMSA)</td><td>Critério de planta, ajustável por usina</td></tr>
+<tr><td>Turbidez máxima de referência</td><td>20 IU (ICUMSA) ou 45 NTU</td><td>Critério da planta, ajustável por usina e método</td></tr>
 </tbody>
 </table>
 
 <h2>Perguntas frequentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>Por que a turbidez tem o maior peso na pontuação?</h3><p>Porque é o critério de aceitação direto do caldo clarificado rumo à evaporação: uma menor turbidez do sobrenadante indica melhor remoção de sólidos suspensos, por isso seu peso de 45% frente a 35% da velocidade e 20% do lodo.</p></div>
+<div class="faq-item"><h3>Como a calculadora escolhe a dose ótima?</h3><p>Entre os jarros que atendem à velocidade mínima de sedimentação e à turbidez máxima, escolhe o de menor turbidez; em caso de empate, a menor dose. O volume de lodo é informativo. Se nenhum jarro atender aos critérios, não há dose recomendada.</p></div>
 <div class="faq-item"><h3>O que significa a dose ótima ficar na borda da série testada?</h3><p>Se o jarro vencedor for o de maior ou menor dose testada, o verdadeiro ótimo pode estar fora da faixa avaliada; a calculadora recomenda repetir o teste ampliando a faixa de doses nessa direção.</p></div>
-<div class="faq-item"><h3>Quando o volume de lodo deve ser lido: no minuto 1 ou aos 30 minutos?</h3><p>O volume de lodo é lido aos 30 minutos, já com a sedimentação concluída, como dado de referência adicional; a velocidade de sedimentação (usada na pontuação) é medida no minuto 1, lendo a descida da interface.</p></div>
-<div class="faq-item"><h3>E se eu só tiver turbidez e dose, sem leitura de lodo?</h3><p>A pontuação é recalculada usando apenas turbidez (45%) e velocidade (35%) normalizadas para 100%, sem penalizar a ausência do dado de lodo; o lodo é informação adicional, não obrigatória para obter uma recomendação.</p></div>
+<div class="faq-item"><h3>Quando se lê a velocidade e quando se lê o lodo?</h3><p>Neste protocolo, o deslocamento da interface é medido após 1 minuto para calcular a velocidade de sedimentação, e o volume de lodo é lido aos 30 minutos como dado de referência. Se o seu laboratório usa outros tempos, informe-os nos campos de tempo.</p></div>
+<div class="faq-item"><h3>Posso registrar a turbidez em IU ou em NTU?</h3><p>Sim. Use a unidade do método do laboratório e a meta da usina. IU e NTU são métodos diferentes e não se convertem entre si: cada unidade tem sua meta (20 IU e 45 NTU por padrão) e sua própria série de leituras. Ao alternar a unidade, registre as leituras obtidas pelo método selecionado.</p></div>
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
@@ -144,23 +153,36 @@
 </div>
 
 <script>
-var LBL = {"jarra": "Jarro {0}", "ppm": "ppm", "interfaz": "Interface cm", "lodo": "Lodo %", "turbidez": "Turbidez", "pocasJarras": "Registre pelo menos dois jarros com dose e turbidez para obter uma recomendação.", "bordeSuperior": "O jarro escolhido é o de maior dose: o ótimo pode estar acima da faixa testada. Repita a série com doses maiores.", "bordeInferior": "O jarro escolhido é o de menor dose: o ótimo pode estar abaixo. Repita a série com doses menores.", "g1": "1. Solução", "g1v": "Prepare a solução de floculante e deixe-a amadurecer de 30 a 60 minutos antes de usá-la; sem esse descanso o polímero não flocula bem.", "g2": "2. Caldo", "g2v": "Colete a amostra de caldo caleado na entrada do clarificador, antes de dosar o floculante e à temperatura de processo (100–105 °C). Garanta que a vazão seja representativa, evitando zonas de baixa circulação ou sedimentação, e mantenha a amostra quente durante todo o teste: se esfriar, a velocidade de sedimentação muda.", "g3": "3. Dosar", "g3v": "Adicione o volume indicado em cada jarro com um dosador, sob agitação rápida (100 rpm) durante 10 s.", "g4": "4. Floculação", "g4v": "Reduza a 20–30 rpm por 1 min e pare a agitação.", "g5": "5. Velocidade", "g5v": "Meça a descida da interface no minuto 1.", "g6": "6. Lodo", "g6v": "Leia o volume de lodo aos 30 minutos, já com a sedimentação concluída. É um dado de referência, não um critério de aceitação: não reprova nem aprova um jarro. Outras referências leem a 1, 3 e 5 min, mas isso mede compactação, não volume final.", "g7": "7. Turbidez", "g7v": "Meça a turbidez do sobrenadante em unidades ICUMSA (IU). O alvo de 20 IU é critério de planta, não uma norma publicada: ajuste-o à sua usina.", "densidadUsada": "Densidade usada", "densidadUsadaV": "{0} kg/m³ · massa por jarro {1} g", "ejemplo3ppm": "Exemplo a 3 ppm", "ejemplo3ppmV": "{0} mL de solução de teste por jarro", "jEstSinDatos": "Sem dados", "jEstFaltaInt": "Falta interface", "jEstCumple": "Atende", "jEstLentaTurbia": "Lenta e turva", "jEstLenta": "Lenta", "jEstTurbAlta": "Turbidez alta", "cDetalleCercana": " O jarro {0} é o mais próximo: {1} {2} contra {3} de alvo e {4} cm/min contra {5} de mínimo. Repita a série em torno de {6} ppm.", "cNingunaAmbas": "Nenhum jarro atende: a melhor velocidade é {0} cm/min (mínimo {1}) e a melhor turbidez {2} {3} (alvo {4}).", "cNingunaVel": "Nenhum jarro atinge {0} cm/min; o mais rápido chega a {1} cm/min.", "cNingunaTurb": "Nenhum jarro fica abaixo de {0} {1}; o mais limpo fica em {2} {1}.", "cOptima": "Jarro {0}: {1} {2} · {3} cm/min de sedimentação", "cOptimaLodo": " · {0} % de lodo", "aSobredosisVel": "O jarro escolhido sedimenta a {0} cm/min, acima dos {1} cm/min da faixa. Costuma indicar sobredosagem: tente baixar a dose e verifique se a turbidez se mantém.", "aUnicaCandidata": "Apenas um jarro atende às duas condições. A escolha é frágil: repita a série com doses em torno de {0} ppm para confirmá-la.", "aAguasArriba": "Sedimentação lenta e caldo turvo ao mesmo tempo: a falha vem de montante. Verifique pH, temperatura, Brix do caldo misto, qualidade da cal e estabilidade da vazão antes de continuar mexendo na dose de floculante.", "aFlocInadecuado": "O flóculo sedimenta bem mas o sobrenadante fica leitoso: o polímero forma flóculo rápido e de mau resultado. Avalie trocar de produto e verifique sobredosagem, refloculação do lodo e extração da torta.", "aSubdosis": "O caldo sai limpo mas o flóculo sedimenta devagar: verifique a maturação do polímero (30–60 min) e tente aumentar a dose."};
+var LBL = {"jarra": "Jarro {0}", "ppm": "ppm", "interfaz": "Interface cm", "lodo": "Lodo %", "turbidez": "Turbidez", "pocasJarras": "Registre dose, turbidez e descida da interface (com tempo de leitura positivo) em pelo menos dois jarros para obter uma recomendação.", "bordeSuperior": "O jarro escolhido é o de maior dose: o ótimo pode estar acima da faixa testada. Repita a série com doses maiores.", "bordeInferior": "O jarro escolhido é o de menor dose: o ótimo pode estar abaixo. Repita a série com doses menores.", "g1": "1. Solução", "g1v": "Prepare a solução de floculante e deixe-a amadurecer de 30 a 60 minutos antes de usá-la; sem esse descanso o polímero não flocula bem.", "g2": "2. Caldo", "g2v": "Colete a amostra de caldo caleado na entrada do clarificador, antes de dosar o floculante e à temperatura de processo (100–105 °C). Garanta que a vazão seja representativa, evitando zonas de baixa circulação ou sedimentação, e mantenha a amostra quente durante todo o teste: se esfriar, a velocidade de sedimentação muda.", "g3": "3. Dosar", "g3v": "Adicione o volume indicado em cada jarro com um dosador, sob agitação rápida (100 rpm) durante 10 s.", "g4": "4. Floculação", "g4v": "Reduza a 20–30 rpm por 1 min e pare a agitação.", "g5": "5. Velocidade", "g5v": "Meça a descida da interface no minuto 1.", "g6": "6. Lodo", "g6v": "Leia o volume de lodo aos 30 minutos, já com a sedimentação concluída. É um dado de referência, não um critério de aceitação: não reprova nem aprova um jarro. Outras referências leem a 1, 3 e 5 min, mas isso mede compactação, não volume final.", "g7": "7. Turbidez", "g7v": "Meça a turbidez do sobrenadante em unidades ICUMSA (IU). O alvo de 20 IU é critério de planta, não uma norma publicada: ajuste-o à sua usina.", "densidadUsada": "Densidade usada", "densidadUsadaV": "{0} kg/m³ · massa por jarro {1} g", "ejemplo3ppm": "Exemplo a 3 ppm", "ejemplo3ppmV": "{0} mL de solução de teste por jarro", "jEstSinDatos": "Sem dados", "jEstFaltaInt": "Falta interface", "jEstCumple": "Atende", "jEstLentaTurbia": "Lenta e turva", "jEstLenta": "Lenta", "jEstTurbAlta": "Turbidez alta", "cDetalleCercana": " O jarro {0} é o mais próximo: {1} {2} contra {3} de alvo e {4} cm/min contra {5} de mínimo. Repita a série em torno de {6} ppm.", "cNingunaAmbas": "Nenhum jarro atende: a melhor velocidade é {0} cm/min (mínimo {1}) e a melhor turbidez {2} {3} (alvo {4}).", "cNingunaVel": "Nenhum jarro atinge {0} cm/min; o mais rápido chega a {1} cm/min.", "cNingunaTurb": "Nenhum jarro fica abaixo de {0} {1}; o mais limpo fica em {2} {1}.", "cOptima": "Jarro {0}: {1} {2} · {3} cm/min de sedimentação", "cOptimaLodo": " · {0} % de lodo", "aSobredosisVel": "O jarro escolhido sedimenta a {0} cm/min, acima dos {1} cm/min da faixa. Costuma indicar sobredosagem: tente baixar a dose e verifique se a turbidez se mantém.", "aUnicaCandidata": "Apenas um jarro atende às duas condições. A escolha é frágil: repita a série com doses em torno de {0} ppm para confirmá-la.", "aAguasArriba": "Sedimentação lenta e caldo turvo ao mesmo tempo: a falha vem de montante. Verifique pH, temperatura, Brix do caldo misto, qualidade da cal e estabilidade da vazão antes de continuar mexendo na dose de floculante.", "aFlocInadecuado": "O flóculo sedimenta bem mas o sobrenadante fica leitoso: o polímero forma flóculo rápido e de mau resultado. Avalie trocar de produto e verifique sobredosagem, refloculação do lodo e extração da torta.", "aSubdosis": "O caldo sai limpo mas o flóculo sedimenta devagar: verifique a maturação do polímero (30–60 min) e tente aumentar a dose.", "montajeInvalido": "Informe valores positivos para o volume da amostra e a concentração da solução de teste antes de comparar os jarros."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function rhoJugo(bx,tC){
-  var rho20=998.70+3.91679*bx+0.0135108*bx*bx+2.95998e-5*bx*bx*bx;
-  var dt=tC-20;
-  return rho20-(0.24707*dt+0.003169*dt*dt);
-}
+// Auditoria 02: densidad de sacarosa ajustada a la tabla Endress+Hauser (0-85 Bx, 10-80 C)
+// y al agua a 90-100 C; desviacion maxima 0.10 %. Igual que Calculos.densidadJugo.
+var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
+function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
 var NJ=6;
 function tf(s){var args=Array.prototype.slice.call(arguments,1);for(var i=0;i<args.length;i++){s=s.split("{"+i+"}").join(args[i]);}return s;}
 
+var SERIES={IU:["","","","","",""],NTU:["","","","","",""]},OBJ_UNI={IU:"20",NTU:"45"},UNI="IU";
+function cambiarUnidad(){
+  // Auditoria 02 (hallazgo 04): IU y NTU son metodos distintos. Cada unidad guarda su serie y su
+  // objetivo; al cambiar no se reinterpretan las cifras.
+  var nueva=g('j_un').value;if(nueva===UNI){calcJarras();return}
+  for(var i=1;i<=NJ;i++){SERIES[UNI][i-1]=g('j_n'+i).value}
+  OBJ_UNI[UNI]=g('j_tobj').value;UNI=nueva;
+  for(var k=1;k<=NJ;k++){g('j_n'+k).value=SERIES[UNI][k-1];set('j_nu'+k,UNI)}
+  g('j_tobj').value=OBJ_UNI[UNI];calcJarras();
+}
 function construirJarras(){
   var h="";
   for(var i=1;i<=NJ;i++){
@@ -171,7 +193,7 @@ function construirJarras(){
       +'<div><label>'+LBL.ppm+'</label><input id="j_p'+i+'" value="'+i+'" inputmode="decimal"></div>'
       +'<div><label>'+LBL.interfaz+'</label><input id="j_h'+i+'" value="" inputmode="decimal"></div>'
       +'<div><label>'+LBL.lodo+'</label><input id="j_l'+i+'" value="" inputmode="decimal"></div>'
-      +'<div><label>'+LBL.turbidez+' NTU</label><input id="j_n'+i+'" value="" inputmode="decimal"></div>'
+      +'<div><label>'+LBL.turbidez+' <span id="j_nu'+i+'">'+UNI+'</span></label><input id="j_n'+i+'" value="" inputmode="decimal"></div>'
       +'</div></div>';
   }
   g('j_tabla').innerHTML=h;
@@ -182,30 +204,35 @@ function construirJarras(){
 }
 
 function calcJarras(){
-  var V=n('j_v'),cs=n('j_cs'),bx=n('j_bx'),tC=n('j_t'),tm=n('j_tm');
+  var V=n('j_v'),cs=n('j_cs'),bx=n('j_bx'),tC=n('j_t'),tm=n('j_tm'),VEL_MIN=n('j_vmin'),TURB_OBJ=n('j_tobj');
+  var VEL_MAX=17,UNI_TXT=UNI;
   var rho=rhoJugo(bx,tC);
   var masaG=V*rho/1000;
-  var TURB_OBJ=45,VEL_MIN=12,VEL_MAX=17,UNI="NTU";
+  // Hallazgo 01: sin volumen, sin concentracion o sin criterios no hay base para comparar.
+  var montajeOk=V>0&&cs>0&&ok(bx)&&ok(tC)&&VEL_MIN>0&&TURB_OBJ>0;
   var base=[];
   for(var i=1;i<=NJ;i++){
     var ppm=n('j_p'+i),alt=n('j_h'+i),lodo=n('j_l'+i),ntu=n('j_n'+i);
     var mg=masaG*ppm/1000;
-    var ml=cs>0?mg/cs:0;
-    set('j_ml'+i, ppm>0? f(ml,2)+" mL":"—");
-    var vel=tm>0?alt/tm:0;
-    var valida=(ntu>0&&ppm>0);
-    var hayVel=(alt>0&&tm>0);
+    var ml=cs>0?mg/cs:NaN;
+    set('j_ml'+i, (montajeOk&&ppm>0)? f(ml,2)+" mL":"—");
+    // Hallazgo 02: un 0 escrito es una medicion; un campo vacio es una lectura que falta.
+    var hayVel=montajeOk&&ok(alt)&&alt>=0&&tm>0;
+    var vel=hayVel?alt/tm:0;
+    var valida=montajeOk&&ppm>0&&ok(ntu)&&ntu>=0;
     var okVel=hayVel&&vel>=VEL_MIN;
     var okTurb=valida&&ntu<=TURB_OBJ;
     var excesoTurb=TURB_OBJ>0?Math.max(ntu/TURB_OBJ-1,0):0;
     var deficitVel=VEL_MIN>0?Math.max(1-vel/VEL_MIN,0):0;
     var estLbl=!valida?LBL.jEstSinDatos:(!hayVel?LBL.jEstFaltaInt:(okVel&&okTurb?LBL.jEstCumple:(!okVel&&!okTurb?LBL.jEstLentaTurbia:(!okVel?LBL.jEstLenta:LBL.jEstTurbAlta))));
-    base.push({i:i,ppm:ppm,vel:vel,lodo:lodo,ntu:ntu,valida:valida,okVel:okVel,okTurb:okTurb,candidata:(valida&&okVel&&okTurb),desvio:excesoTurb+deficitVel,estLbl:estLbl});
+    base.push({i:i,ppm:ppm,vel:vel,lodo:ok(lodo)?lodo:0,ntu:ntu,valida:valida,hayVel:hayVel,okVel:okVel,okTurb:okTurb,candidata:(valida&&okVel&&okTurb),desvio:excesoTurb+deficitVel,estLbl:estLbl});
   }
   for(var k=1;k<=NJ;k++){g('j_row'+k).classList.remove("mejor")}
   base.forEach(function(d){set('j_sc'+d.i,d.estLbl)});
 
-  var validas=base.filter(function(d){return d.valida});
+  if(!montajeOk){set('j_opt',"—");g('j_com').textContent=LBL.montajeInvalido;aviso('j_w',null);guia(masaG,cs,rho);return}
+  // Solo se comparan jarras completas (dosis, turbidez e interfaz con tiempo positivo).
+  var validas=base.filter(function(d){return d.valida&&d.hayVel});
   if(validas.length<2){
     set('j_opt',"—");
     g('j_com').textContent=LBL.pocasJarras;
@@ -227,9 +254,9 @@ function calcJarras(){
       return a.ppm-b.ppm;
     })[0];
     g('j_row'+cercana.i).classList.add("mejor");
-    var detalle=tf(LBL.cDetalleCercana,cercana.i,f(cercana.ntu,0),UNI,f(TURB_OBJ,0),f(cercana.vel,1),f(VEL_MIN,0),f(cercana.ppm,1));
-    var encabezado=ningunaVel&&ningunaTurb?tf(LBL.cNingunaAmbas,f(mejorVel,1),f(VEL_MIN,0),f(mejorTurb,0),UNI,f(TURB_OBJ,0))
-      :(ningunaVel?tf(LBL.cNingunaVel,f(VEL_MIN,0),f(mejorVel,1)):tf(LBL.cNingunaTurb,f(TURB_OBJ,0),UNI,f(mejorTurb,0)));
+    var detalle=tf(LBL.cDetalleCercana,cercana.i,f(cercana.ntu,0),UNI_TXT,f(TURB_OBJ,0),f(cercana.vel,1),f(VEL_MIN,0),f(cercana.ppm,2));
+    var encabezado=ningunaVel&&ningunaTurb?tf(LBL.cNingunaAmbas,f(mejorVel,1),f(VEL_MIN,0),f(mejorTurb,0),UNI_TXT,f(TURB_OBJ,0))
+      :(ningunaVel?tf(LBL.cNingunaVel,f(VEL_MIN,0),f(mejorVel,1)):tf(LBL.cNingunaTurb,f(TURB_OBJ,0),UNI_TXT,f(mejorTurb,0)));
     var diagnostico=ningunaVel&&ningunaTurb?LBL.aAguasArriba:(ningunaTurb?LBL.aFlocInadecuado:LBL.aSubdosis);
     set('j_opt',"—");
     g('j_com').textContent=encabezado+detalle;
@@ -244,8 +271,8 @@ function calcJarras(){
   })[0];
   g('j_row'+mejor.i).classList.add("mejor");
 
-  set('j_opt',f(mejor.ppm,1));
-  var partes=[tf(LBL.cOptima,mejor.i,f(mejor.ntu,0),UNI,f(mejor.vel,1))];
+  set('j_opt',f(mejor.ppm,2));
+  var partes=[tf(LBL.cOptima,mejor.i,f(mejor.ntu,0),UNI_TXT,f(mejor.vel,1))];
   if(mejor.lodo>0)partes.push(tf(LBL.cOptimaLodo,f(mejor.lodo,0)));
   g('j_com').textContent=partes.join("")+".";
 
@@ -254,7 +281,7 @@ function calcJarras(){
   if(mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,f(mejor.vel,1),f(VEL_MAX,0));
   else if(mejor.ppm===ordenadas[ordenadas.length-1].ppm)msg=LBL.bordeSuperior;
   else if(mejor.ppm===ordenadas[0].ppm)msg=LBL.bordeInferior;
-  else if(candidatas.length===1)msg=tf(LBL.aUnicaCandidata,f(mejor.ppm,1));
+  else if(candidatas.length===1)msg=tf(LBL.aUnicaCandidata,f(mejor.ppm,2));
   aviso('j_w',msg);
   guia(masaG,cs,rho);
 }
@@ -270,8 +297,9 @@ function guia(masaG,cs,rho){
 }
 
 construirJarras();
-var CAMPOS=["j_v","j_cs","j_bx","j_t","j_tm"];
-document.querySelectorAll("#j_v,#j_cs,#j_bx,#j_t,#j_tm").forEach(function(e){
+var CAMPOS=["j_v","j_cs","j_bx","j_t","j_tm","j_tl","j_vmin","j_tobj"];
+g("j_un").addEventListener("change",cambiarUnidad);
+document.querySelectorAll("#j_v,#j_cs,#j_bx,#j_t,#j_tm,#j_tl,#j_vmin,#j_tobj").forEach(function(e){
   e.addEventListener("input",calcJarras);
   e.addEventListener("change",calcJarras);
 });

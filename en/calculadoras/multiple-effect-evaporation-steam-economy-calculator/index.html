@@ -125,7 +125,7 @@
 <div class="formula-block">\[Economy\,(kg/kg) = \frac{Water_{evaporated}}{Steam_{fed\,1st\,effect}}\]</div>
 <h3>Specific evaporation rate</h3>
 <div class="formula-block">\[Rate\,(kg/m^2\cdot h) = \frac{Water_{evaporated}\times1000}{Calandria_{area}}\]</div>
-<p>Steam economy depends on the number of effects and, above all, on how much vapour is bled to heaters and pans, as well as on the condition of the calandrias. Every mill has its own normal value, so the calculator reports it but does not compare it against a typical value or flag a fixed minimum: the useful check is to track it against your own plant's history.</p>
+<p>Steam economy depends on the number of effects and, above all, on how much vapour is bled to heaters and pans, as well as on the condition of the calandrias. Each mill has its own normal value, so the calculator reports it but does not compare it with a typical value or flag a fixed minimum: what matters is tracking it against your own plant’s history. The main evaporated water and economy are calculated at the target Brix; if you enter the measured syrup Brix, they are also reported with that value.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (multiple effect evaporation and steam economy); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
@@ -150,10 +150,14 @@
 </div>
 
 <script>
-var LBL = {"pctEvap": "% evaporation", "meladuraH": "Syrup produced", "tasa": "Specific evaporation rate", "bxTeorico": "Theoretical syrup Brix (from steam)", "avMeladuraLiviana": "Light syrup ({0} °Bx, < 60): increases pan boiling time and steam consumption.", "avMeladuraConc": "Very concentrated syrup ({0} °Bx, > 70): risk of uncontrolled crystallisation and plugging.", "avEconBaja4": "Low steam economy ({0} kg/kg, < 3.2 in quadruple effect): possible scaling or poor bleeding.", "avEconBaja5": "Low steam economy ({0} kg/kg, < 4.0 in quintuple effect): check scaling or bleeds.", "avVacioBajo": "Low condenser vacuum ({0} inHg, < 24): loss of evaporation capacity.", "avBrixDesv": "Actual syrup Brix ({0}) deviates from the steam-based theoretical value ({1}) by more than 2 points: check the refractometer or the measured steam flow."};
+var LBL = {"pctEvap": "% evaporation", "meladuraH": "Syrup produced", "tasa": "Specific evaporation rate", "bxTeorico": "Theoretical syrup Brix (from steam)", "avMeladuraLiviana": "Light syrup ({0} °Bx, < 60): increases pan boiling time and steam consumption.", "avMeladuraConc": "Very concentrated syrup ({0} °Bx, > 70): risk of uncontrolled crystallisation and plugging.", "avEconBaja4": "Low steam economy ({0} kg/kg, < 3.2 in quadruple effect): possible scaling or poor bleeding.", "avEconBaja5": "Low steam economy ({0} kg/kg, < 4.0 in quintuple effect): check scaling or bleeds.", "avVacioBajo": "Low condenser vacuum ({0} inHg, < 24): loss of evaporation capacity.", "avBrixDesv": "Actual syrup Brix ({0}) deviates from the steam-based theoretical value ({1}) by more than 2 points: check the refractometer or the measured steam flow.", "aguaMedida": "Water evaporated (measured Brix)", "econMedida": "Steam economy (measured Brix)"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
@@ -162,18 +166,22 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 function calcEvaporacion(){
   var flujo=n('ev_flujo'),bxc=n('ev_bxc'),bxt=n('ev_bxt'),bxr=n('ev_bxr'),vap=n('ev_vap'),
       numEf=parseInt(g('ev_efectos').value||"4",10),area=n('ev_area'),vac=n('ev_vac');
-  var invalido=flujo<=0||bxt<=0||vap<=0||area<=0||bxt<=bxc;
+  var invalido=!(flujo>0)||!(bxc>0)||!(bxt>0)||bxt>=100||!(vap>0)||!(area>0)||bxt<=bxc;
   if(invalido){["ev_agua","ev_econ"].forEach(function(id){set(id,'—')});tabla('ev_det',[]);aviso('ev_w',null);return}
   var pctEvap=(1-(bxc/bxt))*100;
   var aguaH=flujo*(pctEvap/100);
   var meladuraH=flujo-aguaH;
   var econ=aguaH/vap;
   var tasa=(aguaH*1000)/area;
+  // Proyeccion al objetivo y, si hay lectura coherente, estimacion con el Brix medido.
+  var hayMed=bxr>bxc&&bxr<100,aguaMed=hayMed?flujo*(1-bxc/bxr):NaN,econMed=aguaMed/vap;
   set('ev_agua',f(aguaH,2));set('ev_econ',f(econ,2));
   tabla('ev_det',[
     [LBL.pctEvap,f(pctEvap,2)+" %"],
     [LBL.meladuraH,f(meladuraH,2)+" t/h"],
-    [LBL.tasa,f(tasa,1)+" kg/m²·h"]
+    [LBL.tasa,f(tasa,1)+" kg/m²·h"],
+    [LBL.aguaMedida,hayMed?f(aguaMed,2)+" t/h":"—"],
+    [LBL.econMedida,hayMed?f(econMed,2)+" kg/kg":"—"]
   ]);
   var avisos=[];
   if(bxr>0&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));

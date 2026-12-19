@@ -48,7 +48,7 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/calculadoras/dosis-floculante-clarificador/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "¿Cuál es la dosis típica de floculante en clarificación de jugo de caña?", "acceptedAnswer": { "@type": "Answer", "text": "El rango usual es 1–6 ppm de polímero sobre el jugo; por debajo de 1 ppm rara vez se forma un flóculo estable, y por encima de 6 ppm es una sobredosis típica que puede refloculación el lodo y aumentar la turbiedad." } },
+        { "@type": "Question", "name": "¿Cuál es la dosis típica de floculante en clarificación de jugo de caña?", "acceptedAnswer": { "@type": "Answer", "text": "El rango usual es 1–5 ppm de polímero sobre el jugo. La calculadora avisa por debajo de 1 ppm, donde rara vez se forma un flóculo estable, y por encima de 6 ppm, una sobredosis típica que puede reflocular el lodo y aumentar la turbiedad." } },
         { "@type": "Question", "name": "¿Por qué la solución madre no debe prepararse muy concentrada?", "acceptedAnswer": { "@type": "Answer", "text": "Por encima de 2 g/L la viscosidad de la solución de poliacrilamida aumenta drásticamente, dificultando su disolución completa y la dosificación uniforme; el rango práctico recomendado es 0.5–1.5 g/L." } },
         { "@type": "Question", "name": "¿Qué pasa si el batch dura menos de 1.5 horas?", "acceptedAnswer": { "@type": "Answer", "text": "El polímero necesita un tiempo de maduración de 30–60 minutos después de disolverse para desarrollar toda su cadena y efectividad; un batch que se consume en menos de 1.5 horas no da tiempo suficiente y conviene usar un tanque mayor o alternar dos tanques." } },
         { "@type": "Question", "name": "¿Cómo se relaciona la dosis de floculante con la prueba de jarras?", "acceptedAnswer": { "@type": "Answer", "text": "La dosis óptima ppm obtenida en una prueba de jarras de laboratorio es el punto de partida ideal para esta calculadora, ya que valida en campo el rango de trabajo antes de ajustar la bomba dosificadora en planta." } }
@@ -128,14 +128,14 @@
 <thead><tr><th>KPI</th><th>Rango típico</th><th>Alerta</th></tr></thead>
 <tbody>
 <tr><td>Concentración de solución madre</td><td>0.5 – 1.5 g/L</td><td>&lt;0.3 g/L "solución muy diluida" · &gt;2 g/L "solución muy concentrada"</td></tr>
-<tr><td>Dosis de polímero</td><td>1 – 6 ppm</td><td>&lt;1 ppm "dosis baja" · &gt;6 ppm "sobredosis típica"</td></tr>
+<tr><td>Dosis de polímero</td><td>1 – 5 ppm (usual)</td><td>&lt;1 ppm "dosis baja" · &gt;6 ppm "sobredosis típica"</td></tr>
 <tr><td>Duración del batch</td><td>≥ 1.5 h</td><td>&lt;1.5 h "batch corto, no alcanza a madurar el polímero"</td></tr>
 </tbody>
 </table>
 
 <h2>Preguntas frecuentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>¿Cuál es la dosis típica de floculante en clarificación de jugo de caña?</h3><p>El rango usual es 1–6 ppm de polímero sobre el jugo; por debajo de 1 ppm rara vez se forma un flóculo estable, y por encima de 6 ppm es una sobredosis típica que puede refloculación el lodo y aumentar la turbiedad.</p></div>
+<div class="faq-item"><h3>¿Cuál es la dosis típica de floculante en clarificación de jugo de caña?</h3><p>El rango usual es 1–5 ppm de polímero sobre el jugo. La calculadora avisa por debajo de 1 ppm, donde rara vez se forma un flóculo estable, y por encima de 6 ppm, una sobredosis típica que puede reflocular el lodo y aumentar la turbiedad.</p></div>
 <div class="faq-item"><h3>¿Por qué la solución madre no debe prepararse muy concentrada?</h3><p>Por encima de 2 g/L la viscosidad de la solución de poliacrilamida aumenta drásticamente, dificultando su disolución completa y la dosificación uniforme; el rango práctico recomendado es 0.5–1.5 g/L.</p></div>
 <div class="faq-item"><h3>¿Qué pasa si el batch dura menos de 1.5 horas?</h3><p>El polímero necesita un tiempo de maduración de 30–60 minutos después de disolverse para desarrollar toda su cadena y efectividad; un batch que se consume en menos de 1.5 horas no da tiempo suficiente y conviene usar un tanque mayor o alternar dos tanques.</p></div>
 <div class="faq-item"><h3>¿Cómo se relaciona la dosis de floculante con la prueba de jarras?</h3><p>La dosis óptima ppm obtenida en una prueba de jarras de laboratorio es el punto de partida ideal para esta calculadora, ya que valida en campo el rango de trabajo antes de ajustar la bomba dosificadora en planta.</p></div>
@@ -146,33 +146,36 @@
 </div>
 
 <script>
-var LBL = {"densidadJugo": "Densidad del jugo", "flujoMasico": "Flujo másico de jugo", "polimeroReq": "Polímero requerido", "aguaDilucion": "Agua de dilución en línea", "concAplicada": "Concentración aplicada", "polvoBatch": "Polvo por batch", "batchesDia": "Batches por día", "avSolAlta": "Solución madre por encima de 2 g/L: la viscosidad dispara y el polímero no se disuelve bien. El rango práctico es 0.5–1.5 g/L.", "avSolBaja": "Solución madre por debajo de 0.3 g/L: obliga a tanques enormes y el polímero se degrada antes de usarse.", "avDosisBaja": "Menos de 1 ppm: rara vez se forma flóculo estable. Verifica con prueba de jarras.", "avDosisAlta": "Más de 6 ppm: sobredosis típica. Refloculación del lodo y mayor turbiedad del jugo claro.", "avBatch": "El batch dura menos de 1.5 h: no alcanza el tiempo de maduración del polímero (30–60 min). Considera un tanque mayor o dos tanques alternos.", "avDatosInsuficientes": "Datos insuficientes para calcular: revisa que el flujo y los datos del reactivo (concentración, densidad o grados) estén completos y sean mayores que cero."};
+var LBL = {"densidadJugo": "Densidad del jugo", "flujoMasico": "Flujo másico de jugo", "polimeroReq": "Polímero requerido", "aguaDilucion": "Agua de dilución en línea", "concAplicada": "Concentración aplicada", "polvoBatch": "Polvo por batch", "batchesDia": "Batches por día", "avSolAlta": "Solución madre por encima de 2 g/L: la viscosidad dispara y el polímero no se disuelve bien. El rango práctico es 0.5–1.5 g/L.", "avSolBaja": "Solución madre por debajo de 0.3 g/L: obliga a tanques enormes y el polímero se degrada antes de usarse.", "avDosisBaja": "Menos de 1 ppm: rara vez se forma flóculo estable. Verifica con prueba de jarras.", "avDosisAlta": "Más de 6 ppm: sobredosis típica. Refloculación del lodo y mayor turbiedad del jugo claro.", "avBatch": "El batch dura menos de 1.5 h: no alcanza el tiempo de maduración del polímero (30–60 min). Considera un tanque mayor o dos tanques alternos.", "avDatosInsuficientes": "Datos incompletos o fuera de rango: revisa que el flujo y los datos del reactivo estén completos y sean positivos, y que los porcentajes estén entre 0 y 100 %."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function rhoJugo(bx,tC){
-  var rho20=998.70+3.91679*bx+0.0135108*bx*bx+2.95998e-5*bx*bx*bx;
-  var dt=tC-20;
-  return rho20-(0.24707*dt+0.003169*dt*dt);
-}
+// Auditoria 02: densidad de sacarosa ajustada a la tabla Endress+Hauser (0-85 Bx, 10-80 C)
+// y al agua a 90-100 C; desviacion maxima 0.10 %. Igual que Calculos.densidadJugo.
+var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
+function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
 function calcFloc(){
   var q=n('f_q'),bx=n('f_bx'),tC=n('f_t'),ppm=n('f_ppm'),hd=n('f_hd'),cs=n('f_cs'),dil=n('f_dil'),vt=n('f_vt');
-  var invalido=q<=0||cs<=0;
+  var invalido=!(q>0)||!ok(bx)||bx<0||bx>=100||!ok(tC)||!ok(ppm)||ppm<0||!(cs>0)||!ok(dil)||dil<0;
   if(invalido){set('f_kd','—');set('f_lm','—');set('f_du','—');tabla('f_det',[]);aviso('f_w',LBL.avDatosInsuficientes);return}
   var rho=rhoJugo(bx,tC),m=q*rho,pol=m*ppm/1e6;
-  var lh=cs>0?pol*1000/cs:0,lm=lh/60,ap=lh*(1+dil),apm=ap/60;
-  var agua=lh*dil,capl=ap>0?pol*1000/ap:0,dur=lh>0?vt*1000/lh:0;
-  set('f_kd',f(pol*hd,1));set('f_lm',f(lm,1));set('f_du',f(dur,1));
+  var lh=pol*1000/cs,lm=lh/60,ap=lh*(1+dil);
+  var agua=lh*dil,capl=ap>0?pol*1000/ap:NaN,hayT=vt>0,dur=(hayT&&lh>0)?vt*1000/lh:NaN;
+  set('f_kd',horasOk(hd)?f(pol*hd,1):"—");set('f_lm',f(lm,1));set('f_du',f(dur,1));
   tabla('f_det',[[LBL.densidadJugo,f(rho,1)+" kg/m³"],[LBL.flujoMasico,f(m/1000,1)+" t/h"],
     [LBL.polimeroReq,f(pol,3)+" kg/h"],[LBL.aguaDilucion,f(agua/1000,2)+" m³/h"],
-    [LBL.concAplicada,f(capl,3)+" g/L"],[LBL.polvoBatch,f(vt*cs,1)+" kg"],
-    [LBL.batchesDia,dur>0?f(hd/dur,1):"—"]]);
+    [LBL.concAplicada,isFinite(capl)?f(capl,3)+" g/L":"—"],[LBL.polvoBatch,hayT?f(vt*cs,1)+" kg":"—"],
+    [LBL.batchesDia,(dur>0&&horasOk(hd))?f(hd/dur,1):"—"]]);
   aviso('f_w', cs>2?LBL.avSolAlta : (cs<0.3?LBL.avSolBaja : (ppm<1?LBL.avDosisBaja
     : (ppm>6?LBL.avDosisAlta : ((dur>0&&dur<1.5)?LBL.avBatch : null)))));
 }

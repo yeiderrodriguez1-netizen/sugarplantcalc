@@ -125,7 +125,7 @@
 <div class="formula-block">\[Economia\,(kg/kg) = \frac{Água_{evaporada}}{Vapor_{alimentado\,1º\,efeito}}\]</div>
 <h3>Taxa de evaporação específica</h3>
 <div class="formula-block">\[Taxa\,(kg/m^2\cdot h) = \frac{Água_{evaporada}\times1000}{Área_{calandras}}\]</div>
-<p>A economia de vapor depende do número de efeitos e, sobretudo, de quanto vapor vegetal é sangrado para aquecedores e cozedores, além do estado das calandras. Cada usina tem seu próprio valor normal, por isso a calculadora a informa mas não a compara com um valor típico nem marca um mínimo fixo: o útil é acompanhá-la frente ao histórico da sua própria usina.</p>
+<p>A economia de vapor depende do número de efeitos e, sobretudo, de quanto vapor vegetal é sangrado para aquecedores e cozedores, além do estado das calandras. Cada usina tem seu próprio valor normal, por isso a calculadora a informa, mas não a compara com um valor típico nem marca um mínimo fixo: o útil é acompanhá-la em relação ao histórico da sua planta. A água evaporada e a economia principais são calculadas para o Brix alvo; se você informar o Brix medido do xarope, elas também são informadas com esse valor.</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (evaporação de múltiplo efeito e economia de vapor); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
@@ -150,10 +150,14 @@
 </div>
 
 <script>
-var LBL = {"pctEvap": "% de evaporação", "meladuraH": "Xarope produzido", "tasa": "Taxa de evaporação específica", "bxTeorico": "Brix teórico do xarope (pelo vapor)", "avMeladuraLiviana": "Xarope leve ({0} °Bx, < 60): aumenta o tempo de cozimento nas tachas e o consumo de vapor.", "avMeladuraConc": "Xarope muito concentrado ({0} °Bx, > 70): risco de cristalização não controlada e entupimento.", "avEconBaja4": "Economia de vapor baixa ({0} kg/kg, < 3,2 em quádruplo efeito): possível incrustação ou sangria deficiente.", "avEconBaja5": "Economia de vapor baixa ({0} kg/kg, < 4,0 em quíntuplo efeito): revise incrustações ou sangrias.", "avVacioBajo": "Vácuo baixo no condensador ({0} inHg, < 24): perda de capacidade de evaporação.", "avBrixDesv": "Brix real do xarope ({0}) se desvia do teórico pelo vapor ({1}) em mais de 2 pontos: revise o refratômetro ou o fluxo de vapor medido."};
+var LBL = {"pctEvap": "% de evaporação", "meladuraH": "Xarope produzido", "tasa": "Taxa de evaporação específica", "bxTeorico": "Brix teórico do xarope (pelo vapor)", "avMeladuraLiviana": "Xarope leve ({0} °Bx, < 60): aumenta o tempo de cozimento nas tachas e o consumo de vapor.", "avMeladuraConc": "Xarope muito concentrado ({0} °Bx, > 70): risco de cristalização não controlada e entupimento.", "avEconBaja4": "Economia de vapor baixa ({0} kg/kg, < 3,2 em quádruplo efeito): possível incrustação ou sangria deficiente.", "avEconBaja5": "Economia de vapor baixa ({0} kg/kg, < 4,0 em quíntuplo efeito): revise incrustações ou sangrias.", "avVacioBajo": "Vácuo baixo no condensador ({0} inHg, < 24): perda de capacidade de evaporação.", "avBrixDesv": "Brix real do xarope ({0}) se desvia do teórico pelo vapor ({1}) em mais de 2 pontos: revise o refratômetro ou o fluxo de vapor medido.", "aguaMedida": "Água evaporada (Brix medido)", "econMedida": "Economia de vapor (Brix medido)"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
@@ -162,18 +166,22 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 function calcEvaporacion(){
   var flujo=n('ev_flujo'),bxc=n('ev_bxc'),bxt=n('ev_bxt'),bxr=n('ev_bxr'),vap=n('ev_vap'),
       numEf=parseInt(g('ev_efectos').value||"4",10),area=n('ev_area'),vac=n('ev_vac');
-  var invalido=flujo<=0||bxt<=0||vap<=0||area<=0||bxt<=bxc;
+  var invalido=!(flujo>0)||!(bxc>0)||!(bxt>0)||bxt>=100||!(vap>0)||!(area>0)||bxt<=bxc;
   if(invalido){["ev_agua","ev_econ"].forEach(function(id){set(id,'—')});tabla('ev_det',[]);aviso('ev_w',null);return}
   var pctEvap=(1-(bxc/bxt))*100;
   var aguaH=flujo*(pctEvap/100);
   var meladuraH=flujo-aguaH;
   var econ=aguaH/vap;
   var tasa=(aguaH*1000)/area;
+  // Proyeccion al objetivo y, si hay lectura coherente, estimacion con el Brix medido.
+  var hayMed=bxr>bxc&&bxr<100,aguaMed=hayMed?flujo*(1-bxc/bxr):NaN,econMed=aguaMed/vap;
   set('ev_agua',f(aguaH,2));set('ev_econ',f(econ,2));
   tabla('ev_det',[
     [LBL.pctEvap,f(pctEvap,2)+" %"],
     [LBL.meladuraH,f(meladuraH,2)+" t/h"],
-    [LBL.tasa,f(tasa,1)+" kg/m²·h"]
+    [LBL.tasa,f(tasa,1)+" kg/m²·h"],
+    [LBL.aguaMedida,hayMed?f(aguaMed,2)+" t/h":"—"],
+    [LBL.econMedida,hayMed?f(econMed,2)+" kg/kg":"—"]
   ]);
   var avisos=[];
   if(bxr>0&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));

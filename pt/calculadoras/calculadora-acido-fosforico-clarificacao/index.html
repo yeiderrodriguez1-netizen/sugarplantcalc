@@ -51,7 +51,7 @@
         { "@type": "Question", "name": "Qual é a faixa típica de P₂O₅ alvo para clarificar bem o caldo?", "acceptedAnswer": { "@type": "Answer", "text": "A faixa usual é 250–350 ppm de P₂O₅ no caldo; abaixo de 250 ppm a clarificação por defecação fosfatada costuma perder eficácia na formação do floco de fosfato de cálcio." } },
         { "@type": "Question", "name": "Por que dosar mais de 400 ppm de P₂O₅ não é recomendado?", "acceptedAnswer": { "@type": "Answer", "text": "Um excesso de fosfato acima de 400 ppm eleva desnecessariamente o consumo de cal para neutralizar o ácido e aumenta o volume de torta gerado no filtro, sem ganho proporcional de clarificação." } },
         { "@type": "Question", "name": "O que significa o caldo \"já cobrir o alvo\"?", "acceptedAnswer": { "@type": "Answer", "text": "Algumas canas têm naturalmente P₂O₅ alto; se o P₂O₅ natural medido já iguala ou supera o alvo de processo, não é necessário dosar ácido fosfórico adicional." } },
-        { "@type": "Question", "name": "Por que se usa o fator 0,7243 no cálculo?", "acceptedAnswer": { "@type": "Answer", "text": "É a relação de massas molares entre P₂O₅ (141,94 g/mol) e H₃PO₄ (2 × 97,99 g/mol); converte a massa de P₂O₅ elementar necessária na massa equivalente de ácido fosfórico puro." } }
+        { "@type": "Question", "name": "Por que se usa o fator 0,7243 no cálculo?", "acceptedAnswer": { "@type": "Answer", "text": "É a relação de massas molares entre P₂O₅ (141,94 g/mol) e H₃PO₄ (2 × 97,99 g/mol): permite converter a massa de P₂O₅ requerida na massa equivalente de ácido fosfórico puro." } }
       ]
     },
     {
@@ -102,6 +102,7 @@
   <div class="sec"><h3>Ácido comercial</h3>
     <div class="grid">
       <div><label for="a_c">H₃PO₄ (% p/p)</label><input id="a_c" value="85" inputmode="decimal"></div>
+      <div><label for="a_pu">Pureza (%)</label><input id="a_pu" value="100" inputmode="decimal"></div>
       <div><label for="a_d">Densidade (kg/L)</label><input id="a_d" value="1.685" inputmode="decimal"></div>
     </div>
   </div>
@@ -120,8 +121,8 @@
 <h3>Equivalência a H₃PO₄ puro</h3>
 <div class="formula-block">\[H_3PO_{4\,puro} = \frac{P_2O_{5\,adicionar}}{0.7243}\]</div>
 <h3>Ácido comercial e vazão da bomba</h3>
-<div class="formula-block">\[\dot{m}_{ácido\,comercial} = \frac{H_3PO_{4\,puro}}{\%H_3PO_4/100} \qquad Q_{L/h} = \frac{\dot{m}_{ácido\,comercial}}{\rho_{ácido}}\]</div>
-<p>O fator 0,7243 é a relação estequiométrica de massa molar entre P₂O₅ (141,94 g/mol) e H₃PO₄ (2 × 98 g/mol), usada para converter o P₂O₅ elementar no ácido puro equivalente (Hugot).</p>
+<div class="formula-block">\[\dot{m}_{ácido\,comercial} = \frac{H_3PO_{4\,puro}}{(\%H_3PO_4/100)\times(Pureza/100)} \qquad Q_{L/h} = \frac{\dot{m}_{ácido\,comercial}}{\rho_{ácido}}\]</div>
+<p>O fator 0,7243 é a relação de massas molares entre P₂O₅ (141,94 g/mol) e H₃PO₄ (2 × 97,99 g/mol), e serve para passar do P₂O₅ requerido ao ácido puro equivalente (Hugot). Informe o P₂O₅ natural medido e a meta; digite 0 somente se a leitura for zero. A eficiência deve ser maior que 0 % e no máximo 100 %. A pureza do ácido multiplica a sua concentração: 85 % p/p com 95 % de pureza fornece 80,75 % de H₃PO₄ ativo.</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (fosfatação e clarificação); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
@@ -139,7 +140,7 @@
 <div class="faq-item"><h3>Qual é a faixa típica de P₂O₅ alvo para clarificar bem o caldo?</h3><p>A faixa usual é 250–350 ppm de P₂O₅ no caldo; abaixo de 250 ppm a clarificação por defecação fosfatada costuma perder eficácia na formação do floco de fosfato de cálcio.</p></div>
 <div class="faq-item"><h3>Por que dosar mais de 400 ppm de P₂O₅ não é recomendado?</h3><p>Um excesso de fosfato acima de 400 ppm eleva desnecessariamente o consumo de cal para neutralizar o ácido e aumenta o volume de torta gerado no filtro, sem ganho proporcional de clarificação.</p></div>
 <div class="faq-item"><h3>O que significa o caldo "já cobrir o alvo"?</h3><p>Algumas canas têm naturalmente P₂O₅ alto; se o P₂O₅ natural medido já iguala ou supera o alvo de processo, não é necessário dosar ácido fosfórico adicional.</p></div>
-<div class="faq-item"><h3>Por que se usa o fator 0,7243 no cálculo?</h3><p>É a relação de massas molares entre P₂O₅ (141,94 g/mol) e H₃PO₄ (2 × 97,99 g/mol); converte a massa de P₂O₅ elementar necessária na massa equivalente de ácido fosfórico puro.</p></div>
+<div class="faq-item"><h3>Por que se usa o fator 0,7243 no cálculo?</h3><p>É a relação de massas molares entre P₂O₅ (141,94 g/mol) e H₃PO₄ (2 × 97,99 g/mol): permite converter a massa de P₂O₅ requerida na massa equivalente de ácido fosfórico puro.</p></div>
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
@@ -147,37 +148,40 @@
 </div>
 
 <script>
-var LBL = {"densidadJugo": "Densidade do caldo", "flujoMasico": "Vazão mássica de caldo", "deficit": "Déficit de P₂O₅", "p2o5Adic": "P₂O₅ a adicionar", "h3po4Puro": "H₃PO₄ puro equivalente", "acidoMasa": "Ácido comercial (massa)", "avCubierto": "O caldo já atinge o alvo de P₂O₅. Não é necessário dosar.", "avBajo": "Alvo abaixo de 250 ppm: a clarificação costuma perder eficácia. A faixa usual é 250–350 ppm.", "avAlto": "Alvo acima de 400 ppm: o excesso de fosfato eleva o consumo de cal e o volume de torta.", "avDatosInsuficientes": "Dados insuficientes para calcular: verifique se o fluxo e os dados do reagente (concentração, densidade ou graus) estão completos e maiores que zero."};
+var LBL = {"densidadJugo": "Densidade do caldo", "flujoMasico": "Vazão mássica de caldo", "deficit": "Déficit de P₂O₅", "p2o5Adic": "P₂O₅ a adicionar", "h3po4Puro": "H₃PO₄ puro equivalente", "acidoMasa": "Ácido comercial (massa)", "avCubierto": "O caldo já atinge o alvo de P₂O₅. Não é necessário dosar.", "avBajo": "Alvo abaixo de 250 ppm: a clarificação costuma perder eficácia. A faixa usual é 250–350 ppm.", "avAlto": "Alvo acima de 400 ppm: o excesso de fosfato eleva o consumo de cal e o volume de torta.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %.", "ingActivo": "Ingrediente ativo real"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function rhoJugo(bx,tC){
-  var rho20=998.70+3.91679*bx+0.0135108*bx*bx+2.95998e-5*bx*bx*bx;
-  var dt=tC-20;
-  return rho20-(0.24707*dt+0.003169*dt*dt);
-}
+// Auditoria 02: densidad de sacarosa ajustada a la tabla Endress+Hauser (0-85 Bx, 10-80 C)
+// y al agua a 90-100 C; desviacion maxima 0.10 %. Igual que Calculos.densidadJugo.
+var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
+function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 var F_P=0.7243;
 
 function calcAcido(){
-  var q=n('a_q'),bx=n('a_bx'),tC=n('a_t'),pn=n('a_pn'),po=n('a_po'),ef=n('a_ef'),c=n('a_c'),d=n('a_d'),hd=n('a_hd');
-  var invalido=q<=0||c<=0||d<=0;
+  var q=n('a_q'),bx=n('a_bx'),tC=n('a_t'),pn=n('a_pn'),po=n('a_po'),ef=n('a_ef'),c=n('a_c'),pu=n('a_pu'),d=n('a_d'),hd=n('a_hd');
+  var invalido=!(q>0)||!ok(bx)||bx<0||bx>=100||!ok(tC)||!ok(pn)||pn<0||!ok(po)||po<0||!pct(ef)||!pct(c)||!pct(pu)||!(d>0);
   if(invalido){set('a_lh','—');set('a_lm','—');set('a_ld','—');tabla('a_det',[]);aviso('a_w',LBL.avDatosInsuficientes);return}
-  var rho=rhoJugo(bx,tC),m=q*rho,def=Math.max(po-pn,0),e=ef>0?ef/100:1;
-  var p=m*def/1e6/e,h=p/F_P,com=c>0?h/(c/100):0,lh=d>0?com/d:0,lm=lh/60;
-  set('a_lh',f(lh,1));set('a_lm',f(lm,3));set('a_ld',f(lh*hd,0));
+  var rho=rhoJugo(bx,tC),m=q*rho,def=Math.max(po-pn,0),e=ef/100;
+  var p=m*def/1e6/e,h=p/F_P,act=(c/100)*(pu/100),com=h/act,lh=com/d,lm=lh/60;
+  set('a_lh',f(lh,1));set('a_lm',f(lm,3));set('a_ld',horasOk(hd)?f(lh*hd,0):"—");
   tabla('a_det',[[LBL.densidadJugo,f(rho,1)+" kg/m³"],[LBL.flujoMasico,f(m/1000,1)+" t/h"],
     [LBL.deficit,f(def,0)+" ppm"],[LBL.p2o5Adic,f(p,2)+" kg/h"],
-    [LBL.h3po4Puro,f(h,2)+" kg/h"],[LBL.acidoMasa,f(com,2)+" kg/h"]]);
+    [LBL.h3po4Puro,f(h,2)+" kg/h"],[LBL.ingActivo,f(act*100,2)+" %"],[LBL.acidoMasa,f(com,2)+" kg/h"]]);
   aviso('a_w', po-pn<=0?LBL.avCubierto : (po<250?LBL.avBajo : (po>400?LBL.avAlto : null)));
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#a_q,#a_bx,#a_t,#a_hd,#a_pn,#a_po,#a_ef,#a_c,#a_d").forEach(function(e){
+document.querySelectorAll("#a_q,#a_bx,#a_t,#a_hd,#a_pn,#a_po,#a_ef,#a_c,#a_pu,#a_d").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcAcido);
   e.addEventListener("change",calcAcido);

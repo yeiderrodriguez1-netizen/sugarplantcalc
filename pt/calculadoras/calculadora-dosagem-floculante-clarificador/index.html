@@ -48,7 +48,7 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/pt/calculadoras/calculadora-dosagem-floculante-clarificador/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Qual é a dose típica de floculante na clarificação do caldo de cana?", "acceptedAnswer": { "@type": "Answer", "text": "A faixa usual é 1–6 ppm de polímero sobre o caldo; abaixo de 1 ppm raramente se forma um floco estável, e acima de 6 ppm é uma sobredosagem típica que pode refloculação o lodo e aumentar a turbidez." } },
+        { "@type": "Question", "name": "Qual é a dose típica de floculante na clarificação do caldo de cana?", "acceptedAnswer": { "@type": "Answer", "text": "A faixa usual é 1–5 ppm de polímero sobre o caldo. A calculadora alerta abaixo de 1 ppm, onde raramente se forma um floco estável, e acima de 6 ppm, uma sobredosagem típica que pode reflocular o lodo e aumentar a turbidez." } },
         { "@type": "Question", "name": "Por que a solução mãe não deve ser preparada muito concentrada?", "acceptedAnswer": { "@type": "Answer", "text": "Acima de 2 g/L a viscosidade da solução de poliacrilamida aumenta drasticamente, dificultando sua dissolução completa e a dosagem uniforme; a faixa prática recomendada é 0,5–1,5 g/L." } },
         { "@type": "Question", "name": "O que acontece se o batch durar menos de 1,5 hora?", "acceptedAnswer": { "@type": "Answer", "text": "O polímero precisa de um tempo de maturação de 30–60 minutos após se dissolver para desenvolver toda sua cadeia e efetividade; um batch consumido em menos de 1,5 hora não dá tempo suficiente, sendo melhor usar um tanque maior ou alternar dois tanques." } },
         { "@type": "Question", "name": "Como a dose de floculante se relaciona com o teste de jarros?", "acceptedAnswer": { "@type": "Answer", "text": "A dose ótima em ppm obtida em um teste de jarros de laboratório é o ponto de partida ideal para esta calculadora, pois valida em campo a faixa de trabalho antes de ajustar a bomba dosadora na planta." } }
@@ -128,14 +128,14 @@
 <thead><tr><th>KPI</th><th>Faixa típica</th><th>Alerta</th></tr></thead>
 <tbody>
 <tr><td>Concentração da solução mãe</td><td>0,5 – 1,5 g/L</td><td>&lt;0,3 g/L "solução muito diluída" · &gt;2 g/L "solução muito concentrada"</td></tr>
-<tr><td>Dose de polímero</td><td>1 – 6 ppm</td><td>&lt;1 ppm "dose baixa" · &gt;6 ppm "sobredosagem típica"</td></tr>
+<tr><td>Dose de polímero</td><td>1 – 5 ppm (usual)</td><td>&lt;1 ppm "dose baixa" · &gt;6 ppm "sobredosagem típica"</td></tr>
 <tr><td>Duração do batch</td><td>≥ 1,5 h</td><td>&lt;1,5 h "batch curto, não dá tempo de o polímero maturar"</td></tr>
 </tbody>
 </table>
 
 <h2>Perguntas frequentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>Qual é a dose típica de floculante na clarificação do caldo de cana?</h3><p>A faixa usual é 1–6 ppm de polímero sobre o caldo; abaixo de 1 ppm raramente se forma um floco estável, e acima de 6 ppm é uma sobredosagem típica que pode refloculação o lodo e aumentar a turbidez.</p></div>
+<div class="faq-item"><h3>Qual é a dose típica de floculante na clarificação do caldo de cana?</h3><p>A faixa usual é 1–5 ppm de polímero sobre o caldo. A calculadora alerta abaixo de 1 ppm, onde raramente se forma um floco estável, e acima de 6 ppm, uma sobredosagem típica que pode reflocular o lodo e aumentar a turbidez.</p></div>
 <div class="faq-item"><h3>Por que a solução mãe não deve ser preparada muito concentrada?</h3><p>Acima de 2 g/L a viscosidade da solução de poliacrilamida aumenta drasticamente, dificultando sua dissolução completa e a dosagem uniforme; a faixa prática recomendada é 0,5–1,5 g/L.</p></div>
 <div class="faq-item"><h3>O que acontece se o batch durar menos de 1,5 hora?</h3><p>O polímero precisa de um tempo de maturação de 30–60 minutos após se dissolver para desenvolver toda sua cadeia e efetividade; um batch consumido em menos de 1,5 hora não dá tempo suficiente, sendo melhor usar um tanque maior ou alternar dois tanques.</p></div>
 <div class="faq-item"><h3>Como a dose de floculante se relaciona com o teste de jarros?</h3><p>A dose ótima em ppm obtida em um teste de jarros de laboratório é o ponto de partida ideal para esta calculadora, pois valida em campo a faixa de trabalho antes de ajustar a bomba dosadora na planta.</p></div>
@@ -146,33 +146,36 @@
 </div>
 
 <script>
-var LBL = {"densidadJugo": "Densidade do caldo", "flujoMasico": "Vazão mássica de caldo", "polimeroReq": "Polímero requerido", "aguaDilucion": "Água de diluição em linha", "concAplicada": "Concentração aplicada", "polvoBatch": "Pó por batch", "batchesDia": "Batches por dia", "avSolAlta": "Solução mãe acima de 2 g/L: a viscosidade dispara e o polímero não se dissolve bem. A faixa prática é 0,5–1,5 g/L.", "avSolBaja": "Solução mãe abaixo de 0,3 g/L: exige tanques enormes e o polímero se degrada antes de ser usado.", "avDosisBaja": "Menos de 1 ppm: raramente se forma flóculo estável. Verifique com teste de jarros.", "avDosisAlta": "Mais de 6 ppm: sobredosagem típica. Refloculação do lodo e maior turbidez do caldo clarificado.", "avBatch": "O batch dura menos de 1,5 h: não alcança o tempo de maturação do polímero (30–60 min). Considere um tanque maior ou dois tanques alternados.", "avDatosInsuficientes": "Dados insuficientes para calcular: verifique se o fluxo e os dados do reagente (concentração, densidade ou graus) estão completos e maiores que zero."};
+var LBL = {"densidadJugo": "Densidade do caldo", "flujoMasico": "Vazão mássica de caldo", "polimeroReq": "Polímero requerido", "aguaDilucion": "Água de diluição em linha", "concAplicada": "Concentração aplicada", "polvoBatch": "Pó por batch", "batchesDia": "Batches por dia", "avSolAlta": "Solução mãe acima de 2 g/L: a viscosidade dispara e o polímero não se dissolve bem. A faixa prática é 0,5–1,5 g/L.", "avSolBaja": "Solução mãe abaixo de 0,3 g/L: exige tanques enormes e o polímero se degrada antes de ser usado.", "avDosisBaja": "Menos de 1 ppm: raramente se forma flóculo estável. Verifique com teste de jarros.", "avDosisAlta": "Mais de 6 ppm: sobredosagem típica. Refloculação do lodo e maior turbidez do caldo clarificado.", "avBatch": "O batch dura menos de 1,5 h: não alcança o tempo de maturação do polímero (30–60 min). Considere um tanque maior ou dois tanques alternados.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function rhoJugo(bx,tC){
-  var rho20=998.70+3.91679*bx+0.0135108*bx*bx+2.95998e-5*bx*bx*bx;
-  var dt=tC-20;
-  return rho20-(0.24707*dt+0.003169*dt*dt);
-}
+// Auditoria 02: densidad de sacarosa ajustada a la tabla Endress+Hauser (0-85 Bx, 10-80 C)
+// y al agua a 90-100 C; desviacion maxima 0.10 %. Igual que Calculos.densidadJugo.
+var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
+function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
 function calcFloc(){
   var q=n('f_q'),bx=n('f_bx'),tC=n('f_t'),ppm=n('f_ppm'),hd=n('f_hd'),cs=n('f_cs'),dil=n('f_dil'),vt=n('f_vt');
-  var invalido=q<=0||cs<=0;
+  var invalido=!(q>0)||!ok(bx)||bx<0||bx>=100||!ok(tC)||!ok(ppm)||ppm<0||!(cs>0)||!ok(dil)||dil<0;
   if(invalido){set('f_kd','—');set('f_lm','—');set('f_du','—');tabla('f_det',[]);aviso('f_w',LBL.avDatosInsuficientes);return}
   var rho=rhoJugo(bx,tC),m=q*rho,pol=m*ppm/1e6;
-  var lh=cs>0?pol*1000/cs:0,lm=lh/60,ap=lh*(1+dil),apm=ap/60;
-  var agua=lh*dil,capl=ap>0?pol*1000/ap:0,dur=lh>0?vt*1000/lh:0;
-  set('f_kd',f(pol*hd,1));set('f_lm',f(lm,1));set('f_du',f(dur,1));
+  var lh=pol*1000/cs,lm=lh/60,ap=lh*(1+dil);
+  var agua=lh*dil,capl=ap>0?pol*1000/ap:NaN,hayT=vt>0,dur=(hayT&&lh>0)?vt*1000/lh:NaN;
+  set('f_kd',horasOk(hd)?f(pol*hd,1):"—");set('f_lm',f(lm,1));set('f_du',f(dur,1));
   tabla('f_det',[[LBL.densidadJugo,f(rho,1)+" kg/m³"],[LBL.flujoMasico,f(m/1000,1)+" t/h"],
     [LBL.polimeroReq,f(pol,3)+" kg/h"],[LBL.aguaDilucion,f(agua/1000,2)+" m³/h"],
-    [LBL.concAplicada,f(capl,3)+" g/L"],[LBL.polvoBatch,f(vt*cs,1)+" kg"],
-    [LBL.batchesDia,dur>0?f(hd/dur,1):"—"]]);
+    [LBL.concAplicada,isFinite(capl)?f(capl,3)+" g/L":"—"],[LBL.polvoBatch,hayT?f(vt*cs,1)+" kg":"—"],
+    [LBL.batchesDia,(dur>0&&horasOk(hd))?f(hd/dur,1):"—"]]);
   aviso('f_w', cs>2?LBL.avSolAlta : (cs<0.3?LBL.avSolBaja : (ppm<1?LBL.avDosisBaja
     : (ppm>6?LBL.avDosisAlta : ((dur>0&&dur<1.5)?LBL.avBatch : null)))));
 }

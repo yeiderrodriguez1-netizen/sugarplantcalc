@@ -48,9 +48,9 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/en/calculadoras/sugar-factory-yield-calculator/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "What is a good industrial yield in a sugar mill?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on variety and region, but values between 10% and 13% are typical; below 10% usually points to low-pol cane or high process losses." } },
-        { "@type": "Question", "name": "Why does the calculator say the result is impossible?", "acceptedAnswer": { "@type": "Answer", "text": "If the calculated industrial yield exceeds the cane's Pol %, it would mean recovering more sugar than the sucrose the cane actually carried, which cannot happen: check the units of sugar produced and cane milled." } },
-        { "@type": "Question", "name": "What is the difference between industrial yield and overall recovery?", "acceptedAnswer": { "@type": "Answer", "text": "Industrial yield is sugar produced over cane milled; overall recovery normalises it by dividing by the cane's Pol %, allowing comparison of seasons or mills with cane of different quality." } },
+        { "@type": "Question", "name": "What is a good industrial yield for a sugar mill?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on cane variety, region and maturity; values between 9 % and 13 % are common. Compare it with your own mill’s history and the season’s cane Pol %." } },
+        { "@type": "Question", "name": "Why does the calculator say the result is impossible?", "acceptedAnswer": { "@type": "Answer", "text": "If calculated Pol recovery exceeds 100 %, more sucrose would be leaving than the cane brought in, which cannot happen: check the units of production and cane milled, and that cane Pol % refers to the same period." } },
+        { "@type": "Question", "name": "What is the difference between industrial yield and Pol recovery?", "acceptedAnswer": { "@type": "Answer", "text": "Industrial yield is sugar produced over cane milled; Pol recovery relates it to the Pol the cane brought in (and, if given, to the sugar Pol), which allows comparing seasons or mills with cane of different quality." } },
         { "@type": "Question", "name": "What factors lower industrial yield the most?", "acceptedAnswer": { "@type": "Answer", "text": "The main ones are low milling extraction, sucrose losses in filter mud and molasses, and sucrose inversion from prolonged process times or inadequate pH." } }
       ]
     },
@@ -85,14 +85,15 @@
 <article>
 <h1>Sugar Industrial Yield Calculator</h1>
 
-<div class="intro"><p><strong>Industrial yield</strong> is a sugar mill's central financial KPI: how much commercial sugar is obtained per tonne of cane milled. This calculator computes industrial yield, sugar per tonne of cane (kg/t) and, if cane Pol % is known, the mill's overall recovery.</p></div>
+<div class="intro"><p><strong>Industrial yield</strong> is a sugar mill's central financial KPI: how much commercial sugar is obtained per tonne of cane milled. This calculator computes industrial yield, sugar per tonne of cane (kg/t) and, if cane Pol % is known, the mill's Pol recovery.</p></div>
 
 <h2>Calculator: industrial yield, sugar per cane and overall recovery</h2>
 <div class="sec"><h3>Period production</h3>
     <div class="grid">
       <div><label for="rf_az">Sugar produced (t)</label><input id="rf_az" value="120" inputmode="decimal"></div>
       <div><label for="rf_cana">Cane milled (t)</label><input id="rf_cana" value="1500" inputmode="decimal"></div>
-      <div class="full"><label for="rf_pol">Pol % cane (optional)</label><input id="rf_pol" value="13.5" inputmode="decimal"></div>
+      <div><label for="rf_pol">Pol % cane (optional)</label><input id="rf_pol" value="13.5" inputmode="decimal"></div>
+      <div><label for="rf_paz">Sugar Pol (°Z) — optional</label><input id="rf_paz" value="" inputmode="decimal"></div>
     </div>
   </div>
   <div class="res">
@@ -108,27 +109,27 @@
 <div class="formula-block">\[Yield(\%) = \frac{Sugar_{produced}}{Cane_{milled}} \times 100\]</div>
 <h3>Sugar per cane</h3>
 <div class="formula-block">\[kg_{sugar}/t_{cane} = \frac{Sugar_{produced}\,(t) \times 1000}{Cane_{milled}\,(t)}\]</div>
-<h3>Overall recovery</h3>
-<div class="formula-block">\[Recovery(\%) = \frac{Factory_{yield}}{Pol_{\%cane}} \times 100\]</div>
-<p>Overall recovery expresses what fraction of the sucrose that entered with the cane was actually converted into commercial sugar, combining milling, clarification, evaporation and crystallization losses into a single number (Meade–Chen).</p>
+<h3>Pol recovery</h3>
+<div class="formula-block">\[Recovery(\%) = \frac{Industrial\ yield\times Pol_{sugar}/100}{Pol_{\%cane}} \times 100\]</div>
+<p>Pol recovery expresses what fraction of the sucrose that came in with the cane left in commercial sugar, and sums up milling, clarification, evaporation and crystallization losses in one number (Meade–Chen). It is approximate: if you leave sugar Pol empty it assumes sugar at 100 % Pol, and it always assumes unchanged in-process stocks.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Meade–Chen, <em>Cane Sugar Handbook</em> (industrial yield and overall recovery); Peter Rein, <em>Cane Sugar Engineering</em>; E. Hugot, <em>Handbook of Cane Sugar Engineering</em>.</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Typical range</th><th>Alert</th></tr></thead>
 <tbody>
-<tr><td>Industrial yield</td><td>10% – 13%</td><td>Informative (varies by variety, maturity and factory efficiency)</td></tr>
+<tr><td>Industrial yield</td><td>9% – 13%</td><td>For reference (varies with variety, maturity and factory efficiency)</td></tr>
 <tr><td>Sugar per cane</td><td>100 – 130 kg/t</td><td>Informative</td></tr>
-<tr><td>Overall recovery</td><td>85% – 92%</td><td>Informative (efficient factories)</td></tr>
-<tr><td>Yield vs. cane Pol relationship</td><td>Yield ≤ cane Pol %</td><td>Yield &gt; cane Pol % → "impossible result"</td></tr>
+<tr><td>Pol recovery</td><td>85% – 92%</td><td>For reference (efficient factories)</td></tr>
+<tr><td>Physical limit</td><td>Recovery ≤ 100 %</td><td>&gt; 100 % → "impossible result"</td></tr>
 </tbody>
 </table>
 
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>What is a good industrial yield in a sugar mill?</h3><p>It depends on variety and region, but values between 10% and 13% are typical; below 10% usually points to low-pol cane or high process losses.</p></div>
-<div class="faq-item"><h3>Why does the calculator say the result is impossible?</h3><p>If the calculated industrial yield exceeds the cane's Pol %, it would mean recovering more sugar than the sucrose the cane actually carried, which cannot happen: check the units of sugar produced and cane milled.</p></div>
-<div class="faq-item"><h3>What is the difference between industrial yield and overall recovery?</h3><p>Industrial yield is sugar produced over cane milled; overall recovery normalises it by dividing by the cane's Pol %, allowing comparison of seasons or mills with cane of different quality.</p></div>
+<div class="faq-item"><h3>What is a good industrial yield for a sugar mill?</h3><p>It depends on cane variety, region and maturity; values between 9 % and 13 % are common. Compare it with your own mill’s history and the season’s cane Pol %.</p></div>
+<div class="faq-item"><h3>Why does the calculator say the result is impossible?</h3><p>If calculated Pol recovery exceeds 100 %, more sucrose would be leaving than the cane brought in, which cannot happen: check the units of production and cane milled, and that cane Pol % refers to the same period.</p></div>
+<div class="faq-item"><h3>What is the difference between industrial yield and Pol recovery?</h3><p>Industrial yield is sugar produced over cane milled; Pol recovery relates it to the Pol the cane brought in (and, if given, to the sugar Pol), which allows comparing seasons or mills with cane of different quality.</p></div>
 <div class="faq-item"><h3>What factors lower industrial yield the most?</h3><p>The main ones are low milling extraction, sucrose losses in filter mud and molasses, and sucrose inversion from prolonged process times or inadequate pH.</p></div>
 </div>
 
@@ -137,26 +138,30 @@
 </div>
 
 <script>
-var LBL = {"recobrado": "Overall recovery (yield / cane Pol)", "avImposible": "Industrial yield exceeds the cane's Pol: it is physically impossible to recover more sugar than the cane carried. Check the units of sugar produced and cane milled."};
+var LBL = {"recobrado": "Pol recovery", "avImposible": "Industrial yield exceeds the cane's Pol: it is physically impossible to recover more sugar than the cane carried. Check the units of sugar produced and cane milled."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
 function calcRendimiento(){
-  var az=n('rf_az'),cana=n('rf_cana'),pol=n('rf_pol');
-  if(az<0||cana<=0){set('rf_rend','—');set('rf_kg','—');tabla('rf_det',[]);aviso('rf_w',null);return}
-  var rend=az/cana*100,kg=az*1000/cana,hayPol=pol>0,recobrado=hayPol?rend/pol*100:0;
+  var az=n('rf_az'),cana=n('rf_cana'),pol=n('rf_pol'),paz=n('rf_paz');
+  if(!ok(az)||az<0||!(cana>0)){set('rf_rend','—');set('rf_kg','—');tabla('rf_det',[]);aviso('rf_w',null);return}
+  var rend=az/cana*100,kg=az*1000/cana,hayPol=pol>0&&pol<=100,fp=pct(paz)?paz/100:1,rec=hayPol?rend*fp/pol*100:0;
   set('rf_rend',f(rend,2));set('rf_kg',f(kg,1));
-  tabla('rf_det', hayPol?[[LBL.recobrado,f(recobrado,1)+" %"]]:[]);
-  aviso('rf_w', (hayPol&&rend>pol)?LBL.avImposible:null);
+  tabla('rf_det', hayPol?[[LBL.recobrado,f(rec,1)+" %"]]:[]);
+  aviso('rf_w', (hayPol&&rec>100)?LBL.avImposible:null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#rf_az,#rf_cana,#rf_pol").forEach(function(e){
+document.querySelectorAll("#rf_az,#rf_cana,#rf_pol,#rf_paz").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcRendimiento);
   e.addEventListener("change",calcRendimiento);

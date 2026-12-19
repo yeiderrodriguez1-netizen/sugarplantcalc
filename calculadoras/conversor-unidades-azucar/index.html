@@ -148,21 +148,25 @@
 </div>
 
 <script>
-var LBL = {"u_kpa": "kPa", "u_bar": "bar", "u_psi": "psi", "u_kgcm2": "kg/cm²", "u_mmhg": "mmHg", "u_ls": "L/s", "u_m3h": "m³/h", "u_gpm": "gpm", "u_kg": "kg", "u_t": "t", "u_lb": "lb", "u_l": "L", "u_m3": "m³", "u_gal": "gal (US)", "u_pct": "%", "u_ppm": "ppm", "u_mgl": "mg/L", "u_kj": "kJ", "u_kcal": "kcal", "u_btu": "BTU", "u_kw": "kW", "u_hp": "HP", "u_uscm": "µS/cm", "u_mscm": "mS/cm", "u_cp": "cP", "u_pas": "Pa·s"};
+var LBL = {"u_kpa": "kPa", "u_bar": "bar", "u_psi": "psi", "u_kgcm2": "kg/cm²", "u_mmhg": "mmHg", "u_ls": "L/s", "u_m3h": "m³/h", "u_gpm": "gpm", "u_kg": "kg", "u_t": "t", "u_lb": "lb", "u_l": "L", "u_m3": "m³", "u_gal": "gal (US)", "u_pct": "%", "u_ppm": "ppm", "u_mgl": "mg/L", "u_kj": "kJ", "u_kcal": "kcal", "u_btu": "BTU", "u_kw": "kW", "u_hp": "HP", "u_uscm": "µS/cm", "u_mscm": "mS/cm", "u_cp": "cP", "u_pas": "Pa·s", "u_inhg": "inHg"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 
 var CATEGORIAS_CONV={
   temp:{esp:"temp",unidades:[{c:"°C"},{c:"°F"}]},
-  pres:{unidades:[{k:LBL.u_kpa,fa:1},{k:LBL.u_bar,fa:100},{k:LBL.u_psi,fa:6.894757},{k:LBL.u_kgcm2,fa:98.0665},{k:LBL.u_mmhg,fa:0.1333224}]},
+  pres:{unidades:[{k:LBL.u_kpa,fa:1},{k:LBL.u_bar,fa:100},{k:LBL.u_psi,fa:6.894757},{k:LBL.u_kgcm2,fa:98.0665},{k:LBL.u_mmhg,fa:0.1333224},{k:LBL.u_inhg,fa:3.386389}]},
   caudal:{unidades:[{k:LBL.u_ls,fa:1},{k:LBL.u_m3h,fa:1/3.6},{k:LBL.u_gpm,fa:0.0630902}]},
   masa:{unidades:[{k:LBL.u_kg,fa:1},{k:LBL.u_t,fa:1000},{k:LBL.u_lb,fa:0.4535924}]},
   vol:{unidades:[{k:LBL.u_l,fa:1},{k:LBL.u_m3,fa:1000},{k:LBL.u_gal,fa:3.785412}]},
   conc:{esp:"conc",unidades:[{k:LBL.u_pct},{k:LBL.u_ppm},{k:LBL.u_mgl}]},
-  energia:{unidades:[{k:LBL.u_kj,fa:1},{k:LBL.u_kcal,fa:4.184},{k:LBL.u_btu,fa:1.055056}]},
+  energia:{unidades:[{k:LBL.u_kj,fa:1},{k:LBL.u_kcal,fa:4.1868},{k:LBL.u_btu,fa:1.055056}]},
   potencia:{unidades:[{k:LBL.u_kw,fa:1},{k:LBL.u_hp,fa:0.7456999}]},
   cond:{unidades:[{k:LBL.u_uscm,fa:1},{k:LBL.u_mscm,fa:1000}]},
   visc:{unidades:[{k:LBL.u_cp,fa:1},{k:LBL.u_pas,fa:1000}]}
@@ -177,6 +181,11 @@ function cambiarCategoriaConversion(){
   g('cv_dens_wrap').hidden=(cat.esp!=='conc');
   calcConversion();
 }
+function fA(x,d){
+  // Auditoria 02: un valor pequeno no se muestra como 0 (1 ppm = 0.0001 %).
+  if(!isFinite(x))return "—";if(x===0)return x.toFixed(d);var a=Math.abs(x);
+  if(a>=Math.pow(10,-d)*10)return x.toFixed(d);return x.toFixed(Math.min(Math.ceil(-Math.log10(a))+3,12));
+}
 function calcConversion(){
   var cat=CATEGORIAS_CONV[g('cv_cat').value];
   var idx=parseInt(g('cv_unidad').value||"0",10),val=n('cv_val'),dens=n('cv_dens');
@@ -185,18 +194,19 @@ function calcConversion(){
     var c=cat.unidades[idx].c==='°F'?(val-32)*5/9:val;
     filas=cat.unidades.map(function(u){var v=u.c==='°F'?c*9/5+32:c;return[u.c,f(v,2)]});
   } else if(cat.esp==='conc'){
-    var d=dens>0?dens:1;
+    // Sin densidad valida no se inventa 1.0: mg/L queda sin valor.
+    var d=dens>0?dens:NaN;
     var ppm;
     if(cat.unidades[idx].k===LBL.u_pct)ppm=val*10000;
     else if(cat.unidades[idx].k===LBL.u_mgl)ppm=val/d;
     else ppm=val;
     filas=cat.unidades.map(function(u){
       var v=u.k===LBL.u_pct?ppm/10000:(u.k===LBL.u_mgl?ppm*d:ppm);
-      return[u.k,f(v,2)];
+      return[u.k,fA(v,2)];
     });
   } else {
     var base=val*cat.unidades[idx].fa;
-    filas=cat.unidades.map(function(u){return[u.k,f(base/u.fa,4)]});
+    filas=cat.unidades.map(function(u){return[u.k,fA(base/u.fa,4)]});
   }
   tabla('cv_det',filas);
 }

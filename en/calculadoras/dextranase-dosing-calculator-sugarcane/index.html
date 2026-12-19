@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/en/calculadoras/dextranase-dosing-calculator-sugarcane/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "What level of dextran in juice is considered severe?", "acceptedAnswer": { "@type": "Answer", "text": "Above 500 ppm is considered severe dextran, with high risk of increased viscosity, needle-like crystal elongation and false grain in the pans." } },
-        { "@type": "Question", "name": "What is the optimal temperature for dosing dextranase?", "acceptedAnswer": { "@type": "Answer", "text": "The typical working range is 45–65 °C; above 65 °C the enzyme becomes thermally inactivated, and below 45 °C its kinetics are too slow to hydrolyse the dextran in time." } },
+        { "@type": "Question", "name": "What is the optimal temperature for dosing dextranase?", "acceptedAnswer": { "@type": "Answer", "text": "The calculator uses 45–65 °C as its working profile; Eggleston reports an optimum near 55 °C and pH 5.5. Above the profile the enzyme is thermally inactivated and below it acts too slowly. Check the values on the product data sheet." } },
         { "@type": "Question", "name": "Why does retention time matter in addition to dose?", "acceptedAnswer": { "@type": "Answer", "text": "The enzyme needs at least 10 minutes of contact with the juice to effectively hydrolyse the dextran; a correct dose with insufficient retention time will not achieve the expected effect." } },
         { "@type": "Question", "name": "What does the \"double failure\" alert mean?", "acceptedAnswer": { "@type": "Answer", "text": "It appears when temperature is out of the optimal range AND retention time is low at the same time, indicating the enzyme is likely not effective at all, not just partially." } }
       ]
@@ -117,7 +117,7 @@
 <div class="formula-block">\[Enzyme_{g/h} = Juice_{flow}\,(t/h) \times Target_{dose}\,(ppm)\]</div>
 <h3>Dosing pump flow (diluted enzyme)</h3>
 <div class="formula-block">\[Q_{pump}\,(L/h) = \frac{Enzyme_{g/h}/\rho_{enzyme}}{1000 \times (Dilution_{\%}/100)}\]</div>
-<p>Effective dextranase dosing depends critically on temperature and retention time in the reaction tank: outside its optimum window, the enzyme becomes inactive or fails to hydrolyse the dextran before the juice moves further in the process (Eggleston, ISSCT).</p>
+<p>The effective dextranase dose depends on temperature and retention time: outside its window the enzyme is inactivated or does not manage to hydrolyse the dextran. The calculator uses a 45–65 °C profile; Eggleston reports an optimum near 55 °C and pH 5.5. Activity varies widely between products (up to 14–20 times between concentrated and non-concentrated dextranases), so adjust the dose to the data sheet of the product you use.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (dextran and its enzymatic control); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (cane deterioration and dextran).</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
@@ -134,7 +134,7 @@
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>What level of dextran in juice is considered severe?</h3><p>Above 500 ppm is considered severe dextran, with high risk of increased viscosity, needle-like crystal elongation and false grain in the pans.</p></div>
-<div class="faq-item"><h3>What is the optimal temperature for dosing dextranase?</h3><p>The typical working range is 45–65 °C; above 65 °C the enzyme becomes thermally inactivated, and below 45 °C its kinetics are too slow to hydrolyse the dextran in time.</p></div>
+<div class="faq-item"><h3>What is the optimal temperature for dosing dextranase?</h3><p>The calculator uses 45–65 °C as its working profile; Eggleston reports an optimum near 55 °C and pH 5.5. Above the profile the enzyme is thermally inactivated and below it acts too slowly. Check the values on the product data sheet.</p></div>
 <div class="faq-item"><h3>Why does retention time matter in addition to dose?</h3><p>The enzyme needs at least 10 minutes of contact with the juice to effectively hydrolyse the dextran; a correct dose with insufficient retention time will not achieve the expected effect.</p></div>
 <div class="faq-item"><h3>What does the "double failure" alert mean?</h3><p>It appears when temperature is out of the optimal range AND retention time is low at the same time, indicating the enzyme is likely not effective at all, not just partially.</p></div>
 </div>
@@ -147,14 +147,18 @@
 var LBL = {"dextranoJugo": "Dextran in juice", "mlMin": "mL/min", "avDextranoSevero": "Severe dextran ({0} ppm, > 500): risk of high viscosity, crystal elongation and false grain.", "avDobleFalla": "Temperature ({0} °C) out of range AND low retention time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 65): risk of enzyme inactivation.", "avTempBaja": "Low temperature ({0} °C, < 45): slow enzyme kinetics.", "avResidenciaBaja": "Low retention time ({0} min, < 10)."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
 function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
-  if(flujoTh<=0||densEnz<=0||dilucionPct<=0)return{valida:false};
+  if(!(flujoTh>0)||!ok(sustratoPpm)||sustratoPpm<0||!ok(dosisPpm)||dosisPpm<0||!(densEnz>0)||!pct(dilucionPct))return{valida:false};
   var sustratoKgH=(flujoTh*sustratoPpm)/1000;
   var enzGH=flujoTh*dosisPpm;
   var enzKgDia=(enzGH*24)/1000;

@@ -48,7 +48,7 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/pt/calculadoras/calculadora-densidade-caldo-xarope-mel/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Por que a densidade do mel usa um fator diferente do caldo?", "acceptedAnswer": { "@type": "Answer", "text": "O mel tem maior concentração de não-açúcares (cinzas, gomas) que aumentam sua densidade além do previsto pela correlação pura sacarose-água do caldo; por isso se aplica um fator de correção de 1,010." } },
+        { "@type": "Question", "name": "Por que a densidade do mel usa um fator diferente do caldo?", "acceptedAnswer": { "@type": "Answer", "text": "O mel tem maior concentração de não-açúcares (cinzas, gomas) que o tornam um pouco mais denso que uma solução de sacarose pura com o mesmo Brix; por isso se aplica um fator de 1,010. É uma aproximação não validada: se precisar de precisão, use uma densidade medida." } },
         { "@type": "Question", "name": "O que são os graus Baumé e para que servem na fábrica?", "acceptedAnswer": { "@type": "Answer", "text": "É uma escala de gravidade específica muito usada em campo porque pode ser lida diretamente com um densímetro, sem calcular o Brix; útil para o controle rápido do leite de cal e dos xaropes." } },
         { "@type": "Question", "name": "Por que a calculadora avisa que o Brix está fora da faixa típica?", "acceptedAnswer": { "@type": "Answer", "text": "Cada produto (caldo, xarope, mel) tem uma janela de concentração normal no processo; um valor fora dessa faixa costuma indicar que o produto errado foi selecionado ou que há um problema real de processo." } },
         { "@type": "Question", "name": "Como a temperatura afeta a densidade medida?", "acceptedAnswer": { "@type": "Answer", "text": "Quanto maior a temperatura, menor a densidade de uma solução açucarada devido à expansão térmica; por isso todo densímetro e refratômetro de campo deve ser corrigido ou lido na temperatura de referência (geralmente 20 °C)." } }
@@ -99,7 +99,7 @@
         </select>
       </div>
       <div><label for="dn_bx">Brix (°Bx)</label><input id="dn_bx" value="15" inputmode="decimal"></div>
-      <div><label for="dn_t">Temperatura (°C)</label><input id="dn_t" value="30" inputmode="decimal"></div>
+      <div><label for="dn_t">Temperatura (°C)</label><input id="dn_t" value="20" inputmode="decimal"></div>
     </div>
   </div>
   <div class="res">
@@ -111,13 +111,13 @@
 
 
 <h2>Fundamento teórico e fórmulas</h2>
-<h3>Densidade do caldo a 20 °C (correlação polinomial)</h3>
-<div class="formula-block">\[\rho_{20} = 998.70 + 3.91679\,Bx + 0.0135108\,Bx^2 + 2.95998\times10^{-5}\,Bx^3\]</div>
-<h3>Correção por temperatura</h3>
-<div class="formula-block">\[\rho(t) = \rho_{20} - \left(0.24707\,\Delta t + 0.003169\,\Delta t^2\right), \quad \Delta t = t - 20\]</div>
+<h3>Densidade de solução de sacarose (Brix e temperatura)</h3>
+<div class="formula-block">\[\rho\,(kg/m^3) = \sum_{i=0}^{3}\sum_{j=0}^{2} c_{ij}\,Bx^{\,i}\,(t-20)^{\,j}\]</div>
+<h3>Origem dos coeficientes</h3>
+<p>Os 12 coeficientes \(c_{ij}\) foram ajustados à tabela de densidade de soluções de sacarose da Endress+Hauser (BA036D, dados atribuídos à TU Braunschweig; 0–85 °Bx e 10–80 °C) e à densidade da água a 90 e 100 °C. O desvio máximo em relação à tabela é 0,10 %, e a 20 °C coincide com os valores de Landolt-Börnstein dentro de 0,02 % entre 0 e 60 °Bx. Fora de 0–85 °Bx ou de 10–105 °C a calculadora avisa que o resultado é uma extrapolação.</p>
 <h3>Graus Baumé</h3>
 <div class="formula-block">\[°B\acute{e} = 145 - \frac{145}{SG}\]</div>
-<p>Para xarope e mel aplica-se o mesmo modelo de densidade do caldo com um fator de correção próprio de cada produto, já que seus não-açúcares e viscosidade diferem do caldo diluído (Hugot).</p>
+<p>Caldo e xarope usam a densidade de solução de sacarose sem correção. Somente o mel leva um fator de 1,010 pelos seus não-açúcares; é uma aproximação que não foi validada com medições, por isso, para mel, confirme com uma densidade medida.</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (correlações de densidade de soluções açucaradas); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (escala Baumé).</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
@@ -127,12 +127,13 @@
 <tr><td>Brix típico do caldo</td><td>10 – 20 °Bx</td><td>&lt;10 ou &gt;20 °Bx "fora da faixa típica"</td></tr>
 <tr><td>Brix típico do xarope</td><td>55 – 70 °Bx</td><td>&lt;55 ou &gt;70 °Bx "fora da faixa típica"</td></tr>
 <tr><td>Brix típico do mel</td><td>80 – 95 °Bx</td><td>&lt;80 ou &gt;95 °Bx "fora da faixa típica"</td></tr>
+<tr><td>Faixa verificada do modelo</td><td>0 – 85 °Bx · 10 – 80 °C (água até 100 °C)</td><td>Fora de 0–85 °Bx ou 10–105 °C: "fora da faixa verificada"</td></tr>
 </tbody>
 </table>
 
 <h2>Perguntas frequentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>Por que a densidade do mel usa um fator diferente do caldo?</h3><p>O mel tem maior concentração de não-açúcares (cinzas, gomas) que aumentam sua densidade além do previsto pela correlação pura sacarose-água do caldo; por isso se aplica um fator de correção de 1,010.</p></div>
+<div class="faq-item"><h3>Por que a densidade do mel usa um fator diferente do caldo?</h3><p>O mel tem maior concentração de não-açúcares (cinzas, gomas) que o tornam um pouco mais denso que uma solução de sacarose pura com o mesmo Brix; por isso se aplica um fator de 1,010. É uma aproximação não validada: se precisar de precisão, use uma densidade medida.</p></div>
 <div class="faq-item"><h3>O que são os graus Baumé e para que servem na fábrica?</h3><p>É uma escala de gravidade específica muito usada em campo porque pode ser lida diretamente com um densímetro, sem calcular o Brix; útil para o controle rápido do leite de cal e dos xaropes.</p></div>
 <div class="faq-item"><h3>Por que a calculadora avisa que o Brix está fora da faixa típica?</h3><p>Cada produto (caldo, xarope, mel) tem uma janela de concentração normal no processo; um valor fora dessa faixa costuma indicar que o produto errado foi selecionado ou que há um problema real de processo.</p></div>
 <div class="faq-item"><h3>Como a temperatura afeta a densidade medida?</h3><p>Quanto maior a temperatura, menor a densidade de uma solução açucarada devido à expansão térmica; por isso todo densímetro e refratômetro de campo deve ser corrigido ou lido na temperatura de referência (geralmente 20 °C).</p></div>
@@ -143,30 +144,33 @@
 </div>
 
 <script>
-var LBL = {"sg": "Gravidade específica (20 °C)", "avBajo": "O Brix está abaixo da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avAlto": "O Brix está acima da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo."};
+var LBL = {"sg": "Gravidade específica (20 °C)", "avBajo": "O Brix está abaixo da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avAlto": "O Brix está acima da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avModelo": "Fora da faixa verificada do modelo (0–85 °Bx e 10–80 °C; até 105 °C extrapolado com a água): meça a densidade se precisar de exatidão."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function rhoJugo(bx,tC){
-  var rho20=998.70+3.91679*bx+0.0135108*bx*bx+2.95998e-5*bx*bx*bx;
-  var dt=tC-20;
-  return rho20-(0.24707*dt+0.003169*dt*dt);
-}
+// Auditoria 02: densidad de sacarosa ajustada a la tabla Endress+Hauser (0-85 Bx, 10-80 C)
+// y al agua a 90-100 C; desviacion maxima 0.10 %. Igual que Calculos.densidadJugo.
+var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
+function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
 var PRODUCTOS_DENS={jugo:{min:10,max:20,factor:1.0},meladura:{min:55,max:70,factor:1.0},miel:{min:80,max:95,factor:1.010}};
 function calcDensidad(){
   var prod=PRODUCTOS_DENS[g('dn_prod').value],bx=n('dn_bx'),tC=n('dn_t');
-  if(bx<=0){set('dn_kgl','—');set('dn_be','—');tabla('dn_det',[]);aviso('dn_w',null);return}
+  if(!(bx>0)||bx>=100||!ok(tC)){set('dn_kgl','—');set('dn_be','—');tabla('dn_det',[]);aviso('dn_w',null);return}
   var rho=rhoJugo(bx,tC)*prod.factor;
   var kgl=rho/1000,sg=kgl/0.998203,be=sg>0?145-145/sg:0;
   set('dn_kgl',f(kgl,4));set('dn_be',f(be,1));
   tabla('dn_det',[[LBL.sg,f(sg,4)]]);
-  aviso('dn_w', bx<prod.min?LBL.avBajo.replace('{0}',prod.min).replace('{1}',prod.max) : (bx>prod.max?LBL.avAlto.replace('{0}',prod.min).replace('{1}',prod.max):null));
+  aviso('dn_w', bx<prod.min?LBL.avBajo.replace('{0}',prod.min).replace('{1}',prod.max) : (bx>prod.max?LBL.avAlto.replace('{0}',prod.min).replace('{1}',prod.max) : ((bx>85||tC<10||tC>105)?LBL.avModelo:null)));
 }
 
 var CAMPOS=[];

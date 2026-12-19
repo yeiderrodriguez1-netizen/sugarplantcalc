@@ -91,7 +91,7 @@
 <div class="sec"><h3>Lectura de laboratorio</h3>
     <div class="grid">
       <div><label for="pz_bx">Brix (°Bx)</label><input id="pz_bx" value="15.0" inputmode="decimal"></div>
-      <div><label for="pz_pol">Pol (%)</label><input id="pz_pol" value="12.5" inputmode="decimal"></div>
+      <div><label for="pz_pol">Pol (%)</label><input id="pz_pol" value="13.5" inputmode="decimal"></div>
     </div>
   </div>
   <div class="res">
@@ -113,7 +113,7 @@
 <tr><td>Pureza jugo mezclado</td><td>78% – 88%</td><td>Informativo (típico jugo mezclado)</td></tr>
 <tr><td>Pureza jugo clarificado</td><td>78% – 88%</td><td>Informativo (similar al jugo mezclado)</td></tr>
 <tr><td>Pureza meladura</td><td>80% – 88%</td><td>Informativo (algo más alta por concentración)</td></tr>
-<tr><td>Pureza calculada</td><td>≥ 70%</td><td>&lt;70% "pureza baja"</td></tr>
+<tr><td>Pureza calculada (jugos y meladura)</td><td>≥ 70%</td><td>&lt;70% "pureza baja" (en mieles una pureza menor es normal)</td></tr>
 <tr><td>Relación Pol vs. Brix</td><td>Pol ≤ Brix siempre</td><td>Pol &gt; Brix → "pureza imposible" (&gt;100%)</td></tr>
 </tbody>
 </table>
@@ -134,17 +134,22 @@
 var LBL = {"avImposible": "Pol mayor que Brix: la pureza pasaría de 100 %, lo cual es imposible. Revisa las lecturas: la sacarosa no puede superar los sólidos totales.", "avBaja": "Pureza de {0} %: es baja. Típico: jugo mezclado 78–88 %, jugo claro similar, meladura más alta. Verifica si el valor tiene sentido para tu corriente."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
 function calcPureza(){
   var bx=n('pz_bx'),pol=n('pz_pol');
-  if(bx<=0||pol<=0){set('pz_r','—');aviso('pz_w',null);return}
+  if(!(bx>0)||bx>=100||!(pol>0)){set('pz_r','—');aviso('pz_w',null);return}
   var p=pol/bx*100;
+  if(pol>bx){set('pz_r','—');aviso('pz_w',LBL.avImposible);return}
   set('pz_r',f(p,1));
-  aviso('pz_w', pol>bx?LBL.avImposible : (p<70?LBL.avBaja.replace('{0}',f(p,1)):null));
+  aviso('pz_w', p<70?LBL.avBaja.replace('{0}',f(p,1)):null);
 }
 
 var CAMPOS=[];

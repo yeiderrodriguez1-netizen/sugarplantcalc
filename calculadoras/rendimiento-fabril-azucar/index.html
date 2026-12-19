@@ -48,9 +48,9 @@
       "@type": "FAQPage",
       "@id": "https://sugarplantcalc.com/calculadoras/rendimiento-fabril-azucar/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "¿Cuál es un buen rendimiento industrial en un ingenio azucarero?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de la variedad y la región, pero valores entre 10% y 13% son típicos; por debajo de 10% suele señalar caña de baja pol o pérdidas elevadas en el proceso." } },
-        { "@type": "Question", "name": "¿Por qué la calculadora dice que el resultado es imposible?", "acceptedAnswer": { "@type": "Answer", "text": "Si el rendimiento industrial calculado supera el Pol % de la caña, significa que se estaría recuperando más azúcar de la sacarosa que realmente traía la caña, lo cual no puede ocurrir: revisa las unidades de azúcar producida y caña molida." } },
-        { "@type": "Question", "name": "¿Qué diferencia hay entre rendimiento industrial y recobrado global?", "acceptedAnswer": { "@type": "Answer", "text": "El rendimiento industrial es azúcar producida sobre caña molida; el recobrado global lo normaliza dividiendo por el Pol % de la caña, permitiendo comparar zafras o ingenios con caña de distinta calidad." } },
+        { "@type": "Question", "name": "¿Cuál es un buen rendimiento industrial en un ingenio azucarero?", "acceptedAnswer": { "@type": "Answer", "text": "Depende de la variedad, la región y la madurez de la caña; valores entre 9 % y 13 % son habituales. Compáralo con el histórico de tu propio ingenio y con la Pol % caña de la zafra." } },
+        { "@type": "Question", "name": "¿Por qué la calculadora dice que el resultado es imposible?", "acceptedAnswer": { "@type": "Answer", "text": "Si la recuperación de Pol calculada supera el 100 %, se estaría sacando más sacarosa de la que traía la caña, lo cual no puede ocurrir: revisa las unidades de producción y de caña molida, y que la Pol % caña corresponda al mismo periodo." } },
+        { "@type": "Question", "name": "¿Qué diferencia hay entre rendimiento industrial y recuperación de Pol?", "acceptedAnswer": { "@type": "Answer", "text": "El rendimiento industrial es azúcar producida sobre caña molida; la recuperación de Pol lo relaciona con la Pol que traía la caña (y, si la indicas, con la Pol del azúcar), lo que permite comparar zafras o ingenios con caña de distinta calidad." } },
         { "@type": "Question", "name": "¿Qué factores bajan más el rendimiento industrial?", "acceptedAnswer": { "@type": "Answer", "text": "Los principales son baja extracción en molienda, pérdidas de sacarosa en cachaza y meladura, e inversión de sacarosa por tiempos de proceso prolongados o pH inadecuado." } }
       ]
     },
@@ -85,14 +85,15 @@
 <article>
 <h1>Calculadora de Rendimiento Industrial de Azúcar</h1>
 
-<div class="intro"><p>El <strong>rendimiento industrial</strong> es el KPI financiero central de un ingenio: cuánta azúcar comercial se obtiene por cada tonelada de caña molida. Esta calculadora obtiene el rendimiento industrial, el azúcar por tonelada de caña (kg/t) y, si se conoce el Pol % caña, el recobrado global de la fábrica.</p></div>
+<div class="intro"><p>El <strong>rendimiento industrial</strong> es el KPI financiero central de un ingenio: cuánta azúcar comercial se obtiene por cada tonelada de caña molida. Esta calculadora obtiene el rendimiento industrial, el azúcar por tonelada de caña (kg/t) y, si se conoce el Pol % caña, la recuperación de Pol de la fábrica.</p></div>
 
 <h2>Calculadora: rendimiento industrial, azúcar por caña y recobrado</h2>
 <div class="sec"><h3>Producción del periodo</h3>
     <div class="grid">
       <div><label for="rf_az">Azúcar producida (t)</label><input id="rf_az" value="120" inputmode="decimal"></div>
       <div><label for="rf_cana">Caña molida (t)</label><input id="rf_cana" value="1500" inputmode="decimal"></div>
-      <div class="full"><label for="rf_pol">Pol % caña (opcional)</label><input id="rf_pol" value="13.5" inputmode="decimal"></div>
+      <div><label for="rf_pol">Pol % caña (opcional)</label><input id="rf_pol" value="13.5" inputmode="decimal"></div>
+      <div><label for="rf_paz">Pol del azúcar (°Z) — opcional</label><input id="rf_paz" value="" inputmode="decimal"></div>
     </div>
   </div>
   <div class="res">
@@ -108,27 +109,27 @@
 <div class="formula-block">\[Rendimiento(\%) = \frac{Azúcar_{producida}}{Caña_{molida}} \times 100\]</div>
 <h3>Azúcar por caña</h3>
 <div class="formula-block">\[kg_{azúcar}/t_{caña} = \frac{Azúcar_{producida}\,(t) \times 1000}{Caña_{molida}\,(t)}\]</div>
-<h3>Recobrado global</h3>
-<div class="formula-block">\[Recobrado(\%) = \frac{Rendimiento_{industrial}}{Pol_{\%caña}} \times 100\]</div>
-<p>El recobrado global expresa qué fracción de la sacarosa que entró con la caña efectivamente se convirtió en azúcar comercial, combinando en un solo número las pérdidas de molienda, clarificación, evaporación y cristalización (Meade–Chen).</p>
+<h3>Recuperación de Pol</h3>
+<div class="formula-block">\[Recuperación(\%) = \frac{Rendimiento_{industrial}\times Pol_{azúcar}/100}{Pol_{\%caña}} \times 100\]</div>
+<p>La recuperación de Pol expresa qué fracción de la sacarosa que entró con la caña salió en el azúcar comercial, y resume en un solo número las pérdidas de molienda, clarificación, evaporación y cristalización (Meade–Chen). Es aproximada: si no escribes la Pol del azúcar supone azúcar con 100 % de Pol, y en todos los casos supone que las existencias en proceso no cambiaron.</p>
 <p class="lit-ref"><strong>Literatura de referencia:</strong> Meade–Chen, <em>Cane Sugar Handbook</em> (rendimiento industrial y recobrado global); Peter Rein, <em>Cane Sugar Engineering</em>; E. Hugot, <em>Handbook of Cane Sugar Engineering</em>.</p>
 
 <h2>Rangos operacionales típicos (KPIs)</h2>
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Rango típico</th><th>Alerta</th></tr></thead>
 <tbody>
-<tr><td>Rendimiento industrial</td><td>10% – 13%</td><td>Informativo (varía por variedad, madurez y eficiencia de fábrica)</td></tr>
+<tr><td>Rendimiento industrial</td><td>9% – 13%</td><td>Informativo (varía por variedad, madurez y eficiencia de fábrica)</td></tr>
 <tr><td>Azúcar por caña</td><td>100 – 130 kg/t</td><td>Informativo</td></tr>
-<tr><td>Recobrado global</td><td>85% – 92%</td><td>Informativo (fábricas eficientes)</td></tr>
-<tr><td>Relación rendimiento vs. Pol caña</td><td>Rendimiento ≤ Pol % caña</td><td>Rendimiento &gt; Pol % caña → "resultado imposible"</td></tr>
+<tr><td>Recuperación de Pol</td><td>85% – 92%</td><td>Informativo (fábricas eficientes)</td></tr>
+<tr><td>Límite físico</td><td>Recuperación ≤ 100 %</td><td>&gt; 100 % → "resultado imposible"</td></tr>
 </tbody>
 </table>
 
 <h2>Preguntas frecuentes</h2>
 <div class="faq-list">
-<div class="faq-item"><h3>¿Cuál es un buen rendimiento industrial en un ingenio azucarero?</h3><p>Depende de la variedad y la región, pero valores entre 10% y 13% son típicos; por debajo de 10% suele señalar caña de baja pol o pérdidas elevadas en el proceso.</p></div>
-<div class="faq-item"><h3>¿Por qué la calculadora dice que el resultado es imposible?</h3><p>Si el rendimiento industrial calculado supera el Pol % de la caña, significa que se estaría recuperando más azúcar de la sacarosa que realmente traía la caña, lo cual no puede ocurrir: revisa las unidades de azúcar producida y caña molida.</p></div>
-<div class="faq-item"><h3>¿Qué diferencia hay entre rendimiento industrial y recobrado global?</h3><p>El rendimiento industrial es azúcar producida sobre caña molida; el recobrado global lo normaliza dividiendo por el Pol % de la caña, permitiendo comparar zafras o ingenios con caña de distinta calidad.</p></div>
+<div class="faq-item"><h3>¿Cuál es un buen rendimiento industrial en un ingenio azucarero?</h3><p>Depende de la variedad, la región y la madurez de la caña; valores entre 9 % y 13 % son habituales. Compáralo con el histórico de tu propio ingenio y con la Pol % caña de la zafra.</p></div>
+<div class="faq-item"><h3>¿Por qué la calculadora dice que el resultado es imposible?</h3><p>Si la recuperación de Pol calculada supera el 100 %, se estaría sacando más sacarosa de la que traía la caña, lo cual no puede ocurrir: revisa las unidades de producción y de caña molida, y que la Pol % caña corresponda al mismo periodo.</p></div>
+<div class="faq-item"><h3>¿Qué diferencia hay entre rendimiento industrial y recuperación de Pol?</h3><p>El rendimiento industrial es azúcar producida sobre caña molida; la recuperación de Pol lo relaciona con la Pol que traía la caña (y, si la indicas, con la Pol del azúcar), lo que permite comparar zafras o ingenios con caña de distinta calidad.</p></div>
 <div class="faq-item"><h3>¿Qué factores bajan más el rendimiento industrial?</h3><p>Los principales son baja extracción en molienda, pérdidas de sacarosa en cachaza y meladura, e inversión de sacarosa por tiempos de proceso prolongados o pH inadecuado.</p></div>
 </div>
 
@@ -137,26 +138,30 @@
 </div>
 
 <script>
-var LBL = {"recobrado": "Recobrado global (rendimiento / Pol caña)", "avImposible": "El rendimiento industrial supera el Pol de la caña: es físicamente imposible recuperar más azúcar del que traía la caña. Revisa las unidades de azúcar producida y caña molida."};
+var LBL = {"recobrado": "Recuperación de Pol", "avImposible": "El rendimiento industrial supera el Pol de la caña: es físicamente imposible recuperar más azúcar del que traía la caña. Revisa las unidades de azúcar producida y caña molida."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
 function calcRendimiento(){
-  var az=n('rf_az'),cana=n('rf_cana'),pol=n('rf_pol');
-  if(az<0||cana<=0){set('rf_rend','—');set('rf_kg','—');tabla('rf_det',[]);aviso('rf_w',null);return}
-  var rend=az/cana*100,kg=az*1000/cana,hayPol=pol>0,recobrado=hayPol?rend/pol*100:0;
+  var az=n('rf_az'),cana=n('rf_cana'),pol=n('rf_pol'),paz=n('rf_paz');
+  if(!ok(az)||az<0||!(cana>0)){set('rf_rend','—');set('rf_kg','—');tabla('rf_det',[]);aviso('rf_w',null);return}
+  var rend=az/cana*100,kg=az*1000/cana,hayPol=pol>0&&pol<=100,fp=pct(paz)?paz/100:1,rec=hayPol?rend*fp/pol*100:0;
   set('rf_rend',f(rend,2));set('rf_kg',f(kg,1));
-  tabla('rf_det', hayPol?[[LBL.recobrado,f(recobrado,1)+" %"]]:[]);
-  aviso('rf_w', (hayPol&&rend>pol)?LBL.avImposible:null);
+  tabla('rf_det', hayPol?[[LBL.recobrado,f(rec,1)+" %"]]:[]);
+  aviso('rf_w', (hayPol&&rec>100)?LBL.avImposible:null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#rf_az,#rf_cana,#rf_pol").forEach(function(e){
+document.querySelectorAll("#rf_az,#rf_cana,#rf_pol,#rf_paz").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcRendimiento);
   e.addEventListener("change",calcRendimiento);

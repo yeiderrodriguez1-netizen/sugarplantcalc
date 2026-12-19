@@ -50,7 +50,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "O que é a zona metaestável e por que é a zona de trabalho?", "acceptedAnswer": { "@type": "Answer", "text": "É a faixa de supersaturação (y entre 1,00 e 1,20) onde os cristais existentes crescem consumindo a sacarose dissolvida sem que se formem novos núcleos espontaneamente; por isso é a condição alvo durante todo o cozimento na tacha." } },
         { "@type": "Question", "name": "O que acontece se a massa entrar na zona lábil (y > 1,30)?", "acceptedAnswer": { "@type": "Answer", "text": "Ocorre nucleação espontânea descontrolada, gerando \"grão falso\": cristais novos indesejados que arruínam a distribuição de tamanho de grão da batelada e complicam o esgotamento posterior nas centrífugas." } },
-        { "@type": "Question", "name": "Por que a pureza afeta o coeficiente de supersaturação?", "acceptedAnswer": { "@type": "Answer", "text": "Os não-açúcares presentes em xaropes ou méis de menor pureza reduzem a solubilidade efetiva da sacarose (efeito de depressão da solubilidade), então, no mesmo Brix e temperatura, uma massa de menor pureza tem y maior que uma de alta pureza." } },
+        { "@type": "Question", "name": "Como a pureza afeta o coeficiente de supersaturação?", "acceptedAnswer": { "@type": "Answer", "text": "Com Brix, temperatura e coeficiente de solubilidade constantes, uma pureza menor reduz a supersaturação calculada, porque há menos sacarose dissolvida por unidade de água. Os não-açúcares também alteram a solubilidade da sacarose; esse efeito entra pelo coeficiente de solubilidade." } },
         { "@type": "Question", "name": "O que significa um resultado \"insaturado\" (y < 1,0)?", "acceptedAnswer": { "@type": "Answer", "text": "Indica que a solução não atingiu o ponto de saturação naquela temperatura e concentração: se houvesse cristais presentes, eles se dissolveriam em vez de crescer, sendo necessário concentrar mais ou reduzir a temperatura para entrar na zona de trabalho." } }
       ]
     },
@@ -85,13 +85,13 @@
 <article>
 <h1>Calculadora de Supersaturação e Solubilidade da Sacarose</h1>
 
-<div class="intro"><p>O <strong>coeficiente de supersaturação (y)</strong> é a variável que governa toda a cristalização nas tachas: determina se um cristal cresce, se dissolve ou se surgem núcleos espontâneos indesejados. Esta calculadora obtém y a partir do Brix, da pureza e da temperatura de uma massa ou xarope, usando a correlação de solubilidade da sacarose pura em água, e identifica em qual zona de trabalho ele se encontra.</p></div>
+<div class="intro"><p>O <strong>coeficiente de supersaturação (y)</strong> é a variável que governa toda a cristalização no cozimento: determina se um cristal cresce, se dissolve ou se surgem núcleos espontâneos indesejados. Esta calculadora obtém y a partir do Brix, da pureza e da temperatura da fase líquida (xarope ou mel-mãe), usando a correlação de solubilidade da sacarose pura em água e um coeficiente de solubilidade, e identifica em que zona de trabalho se encontra.</p></div>
 
 <h2>Calculadora: coeficiente de supersaturação (y) e zona de trabalho</h2>
-<div class="sec"><h3>Dados da massa</h3>
+<div class="sec"><h3>Dados da fase líquida (xarope ou mel-mãe)</h3>
     <div class="grid">
-      <div><label for="sb_bx">Brix (°Bx)</label><input id="sb_bx" value="92" inputmode="decimal"></div>
-      <div><label for="sb_pu">Pureza (%)</label><input id="sb_pu" value="80" inputmode="decimal"></div>
+      <div><label for="sb_bx">Brix (°Bx)</label><input id="sb_bx" value="78" inputmode="decimal"></div>
+      <div><label for="sb_pu">Pureza (%)</label><input id="sb_pu" value="85" inputmode="decimal"></div>
       <div><label for="sb_t">Temperatura (°C)</label><input id="sb_t" value="65" inputmode="decimal"></div>
       <div><label for="sb_coef">Coef. de solubilidade</label><input id="sb_coef" value="1.0" inputmode="decimal"></div>
     </div>
@@ -110,18 +110,18 @@
 <div class="formula-block">\[Q_{real} = \frac{Brix\times Pureza/100}{100-Brix} \qquad Q_{sat} = \frac{S_{pura}}{100-S_{pura}}\times C_{sol}\]</div>
 <h3>Coeficiente de supersaturação</h3>
 <div class="formula-block">\[y = \frac{Q_{real}}{Q_{sat}}\]</div>
-<p>O coeficiente de solubilidade (\(C_{sol}\)) corrige a solubilidade da sacarose pura pelo efeito dos não-açúcares presentes (menor pureza reduz a solubilidade efetiva), seguindo a abordagem descrita por Rein e usada na fórmula clássica de supersaturação de tachas.</p>
+<p>Use o Brix e a pureza da fase líquida: se a amostra contiver cristais, calcule primeiro o mel-mãe na calculadora de cozimento. O coeficiente de solubilidade (\(C_{sol}\)) corrige a solubilidade da sacarose pura pelo efeito dos não-açúcares; 1,0 equivale a supor solubilidade de sacarose pura. Para méis de cana de baixa pureza a correção é real (por exemplo, a curva de Thieme dá \(C_{sol} \approx 0.86\) na pureza 60 e a 65 °C), então use o coeficiente determinado pela sua fábrica.</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (supersaturação e zonas de cristalização); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (correlação de solubilidade de Charles).</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Faixa típica</th><th>Alerta</th></tr></thead>
 <tbody>
-<tr><td>Zona metaestável (zona de trabalho)</td><td>1,00 ≤ y ≤ 1,20</td><td>"zona metaestável": os cristais crescem sem nuclear</td></tr>
+<tr><td>Zona metaestável (zona de trabalho)</td><td>1.00 &lt; y ≤ 1.20</td><td>"zona metaestável": o cristal cresce sem nuclear</td></tr>
 <tr><td>Zona intermediária</td><td>1,20 &lt; y ≤ 1,30</td><td>"zona intermediária": podem surgir novos núcleos</td></tr>
 <tr><td>Zona lábil</td><td>y &gt; 1,30</td><td>"zona lábil": nucleação espontânea, risco de grão falso</td></tr>
-<tr><td>Insaturada</td><td>0 &lt; y &lt; 1,00</td><td>"insaturada": um cristal se dissolveria</td></tr>
-<tr><td>Faixa de temperatura válida</td><td>0 °C – 100 °C</td><td>Fora da faixa → "correlação não confiável"</td></tr>
+<tr><td>Insaturada / saturação</td><td>y &lt; 1.00 · y ≈ 1.000</td><td>"insaturada": os cristais se dissolveriam · "saturação": ponto de equilíbrio</td></tr>
+<tr><td>Faixa de temperatura verificada</td><td>0 °C – 90 °C</td><td>Fora da faixa → "correlação não verificada"</td></tr>
 </tbody>
 </table>
 
@@ -129,7 +129,7 @@
 <div class="faq-list">
 <div class="faq-item"><h3>O que é a zona metaestável e por que é a zona de trabalho?</h3><p>É a faixa de supersaturação (y entre 1,00 e 1,20) onde os cristais existentes crescem consumindo a sacarose dissolvida sem que se formem novos núcleos espontaneamente; por isso é a condição alvo durante todo o cozimento na tacha.</p></div>
 <div class="faq-item"><h3>O que acontece se a massa entrar na zona lábil (y > 1,30)?</h3><p>Ocorre nucleação espontânea descontrolada, gerando "grão falso": cristais novos indesejados que arruínam a distribuição de tamanho de grão da batelada e complicam o esgotamento posterior nas centrífugas.</p></div>
-<div class="faq-item"><h3>Por que a pureza afeta o coeficiente de supersaturação?</h3><p>Os não-açúcares presentes em xaropes ou méis de menor pureza reduzem a solubilidade efetiva da sacarose (efeito de depressão da solubilidade), então, no mesmo Brix e temperatura, uma massa de menor pureza tem y maior que uma de alta pureza.</p></div>
+<div class="faq-item"><h3>Como a pureza afeta o coeficiente de supersaturação?</h3><p>Com Brix, temperatura e coeficiente de solubilidade constantes, uma pureza menor reduz a supersaturação calculada, porque há menos sacarose dissolvida por unidade de água. Os não-açúcares também alteram a solubilidade da sacarose; esse efeito entra pelo coeficiente de solubilidade.</p></div>
 <div class="faq-item"><h3>O que significa um resultado "insaturado" (y < 1,0)?</h3><p>Indica que a solução não atingiu o ponto de saturação naquela temperatura e concentração: se houvesse cristais presentes, eles se dissolveriam em vez de crescer, sendo necessário concentrar mais ou reduzir a temperatura para entrar na zona de trabalho.</p></div>
 </div>
 
@@ -138,10 +138,14 @@
 </div>
 
 <script>
-var LBL = {"solPura": "Solubilidade sacarose pura", "solGagua": "Solubilidade (g/100 g água)", "relSacagua": "Relação sacarose/água real", "relSat": "Relação na saturação", "avTemp": "A correlação é confiável apenas entre 0 e 100 °C.", "avLabil": "Zona lábil (y = {0}): nucleação espontânea, risco de grão falso.", "avIntermedia": "Zona intermediária (y = {0}): podem surgir núcleos sobre os cristais existentes.", "avMetaestable": "Zona metaestável (y = {0}): os cristais crescem sem formar novos núcleos. É a zona de trabalho.", "avInsaturada": "Insaturada (y = {0}): a solução não está saturada, um cristal se dissolveria."};
+var LBL = {"solPura": "Solubilidade sacarose pura", "solGagua": "Solubilidade (g/100 g água)", "relSacagua": "Relação sacarose/água real", "relSat": "Relação na saturação", "avTemp": "A correlação de solubilidade foi verificada entre 0 e 90 °C: fora dessa faixa o resultado é uma extrapolação.", "avLabil": "Zona lábil (y = {0}): nucleação espontânea, risco de grão falso.", "avIntermedia": "Zona intermediária (y = {0}): podem surgir núcleos sobre os cristais existentes.", "avMetaestable": "Zona metaestável (y = {0}): os cristais crescem sem formar novos núcleos. É a zona de trabalho.", "avInsaturada": "Insaturada (y = {0}): a fase líquida não está saturada e os cristais podem se dissolver. Verifique a temperatura e a composição da fase líquida.", "avSaturada": "Saturação (y = 1,000): a fase líquida está no ponto de saturação; o cristal não cresce nem se dissolve."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
@@ -149,23 +153,25 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 
 function solPuraPct(t){return 64.397+0.07251*t+0.0020569*t*t-9.035e-6*t*t*t}
 function calcSolub(brix,pureza,temp,coef){
-  if(brix<=0||brix>=100||pureza<=0)return{valida:false};
-  var c=coef>0?coef:1,satPura=solPuraPct(temp);
+  // Auditoria 02: pureza > 100 % o coeficiente 0 son datos invalidos; 1.0 es una hipotesis explicita.
+  if(!(brix>0)||brix>=100||!(pureza>0)||pureza>100||!ok(temp)||!(coef>0))return{valida:false};
+  var satPura=solPuraPct(temp);
   var gAgua=satPura<100?100*satPura/(100-satPura):0;
   var qSatPura=satPura<100?satPura/(100-satPura):0;
-  var qSat=qSatPura*c;
+  var qSat=qSatPura*coef;
   var sacarosa=brix*pureza/100,agua=100-brix;
-  var q=agua>0?sacarosa/agua:0,y=qSat>0?q/qSat:0;
-  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,tempOk:(temp>=0&&temp<=100)};
+  var q=sacarosa/agua,y=qSat>0?q/qSat:0;
+  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,temp:temp};
 }
 function avisoSolub(r){
-  if(!r.valida)return null;
-  if(!r.tempOk)return LBL.avTemp;
+  // Misma clasificacion que Calculos.avisoSobresaturacion (app).
+  if(!r.valida||!(r.y>0))return null;
+  if(r.temp<0||r.temp>90)return LBL.avTemp;
+  if(Math.abs(r.y-1)<0.0005)return LBL.avSaturada;
   if(r.y>1.3)return LBL.avLabil.replace('{0}',f(r.y,2));
   if(r.y>1.2)return LBL.avIntermedia.replace('{0}',f(r.y,2));
-  if(r.y>=1.0)return LBL.avMetaestable.replace('{0}',f(r.y,2));
-  if(r.y>0)return LBL.avInsaturada.replace('{0}',f(r.y,2));
-  return null;
+  if(r.y>1.0)return LBL.avMetaestable.replace('{0}',f(r.y,2));
+  return LBL.avInsaturada.replace('{0}',f(r.y,2));
 }
 function calcSolubilidad(){
   var r=calcSolub(n('sb_bx'),n('sb_pu'),n('sb_t'),n('sb_coef'));

@@ -130,13 +130,14 @@
 <p>Supersaturation is evaluated in the mother liquor, the liquid phase surrounding the crystal, not in the whole massecuite: crystal already formed does not count as dissolved sucrose. q<sub>sat</sub> is the saturation sucrose/water ratio at pan temperature, corrected by the solubility coefficient. The % crystal assumes pure crystal (100 %).</p>
 <h3>Pan mass balance</h3>
 <div class="formula-block">\[m_{massecuite} = V \times \rho \qquad m_{liquor} = m_{massecuite}\times\frac{Bx_{massecuite}}{Bx_{liquor}} \qquad m_{water\,evap} = m_{liquor}-m_{massecuite}\]</div>
+<p>This is a solids balance: it assumes all massecuite solids come in with the feed liquor, with no other streams or losses.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (crystallization and pan mass balance); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (purity drop methods).</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
 <table class="kpi-table">
 <thead><tr><th>KPI</th><th>Typical range</th><th>Alert</th></tr></thead>
 <tbody>
-<tr><td>Mother liquor supersaturation</td><td>1.0 – 1.2 (metastable)</td><td>&gt;1.2 "intermediate zone" · &gt;1.3 "labile zone"</td></tr>
+<tr><td>Mother liquor supersaturation</td><td>1.0 – 1.2 (metastable)</td><td>&lt;1.0 "undersaturated" · &gt;1.2 "intermediate zone" · &gt;1.3 "labile zone"</td></tr>
 <tr><td>S-J-M yield</td><td>55% – 70%</td><td>Outside 0–100% "invalid data"</td></tr>
 <tr><td>% Crystal in massecuite</td><td>50% – 55%</td><td>&lt;30% "low crystal content"</td></tr>
 <tr><td>Purity relationship (mother &lt; massecuite &lt; liquor)</td><td>Must always hold</td><td>If not met → "inconsistent purity"</td></tr>
@@ -157,10 +158,14 @@
 </div>
 
 <script>
-var LBL = {"bxMiel": "Mother liquor Brix", "tonMasa": "Massecuite per strike", "tonLicor": "Liquor required", "aguaEvap": "Water to evaporate in the pan", "avTemp": "Temperature is outside the 0-100°C range: check the sensor reading.", "avLabil": "Labile zone (Y={0}, > 1.3): high risk of spontaneous nucleation (false grain).", "avInterm": "Intermediate zone (Y={0}, 1.2–1.3): monitor closely to avoid nucleation.", "avBajoCristal": "Low crystal content ({0} %, < 30): adjust seeding density or boiling time.", "avVacioBajo": "Low pan vacuum ({0} inHg, < 25): raises boiling temperature and may caramelise the sucrose.", "avPurezaInc": "Massecuite purity ({0} %) should fall between the mother liquor M ({1} %) and the feed liquor J ({2} %). Check the lab readings.", "avInvalido": "The S-J-M yield or the crystal % came out outside 0-100 %: these are inconsistent lab readings, not a real result."};
+var LBL = {"bxMiel": "Mother liquor Brix", "tonMasa": "Massecuite per strike", "tonLicor": "Liquor required", "aguaEvap": "Water to evaporate in the pan", "avTemp": "The solubility correlation was verified between 0 and 90 °C: outside that range the result is an extrapolation.", "avLabil": "Labile zone (y = {0}): spontaneous nucleation, risk of false grain.", "avInterm": "Intermediate zone (Y={0}, 1.2–1.3): monitor closely to avoid nucleation.", "avBajoCristal": "Low crystal content ({0} %, < 30): adjust seeding density or boiling time.", "avVacioBajo": "Low pan vacuum ({0} inHg, < 25): raises boiling temperature and may caramelise the sucrose.", "avPurezaInc": "Massecuite purity ({0} %) should fall between the mother liquor M ({1} %) and the feed liquor J ({2} %). Check the lab readings.", "avInvalido": "The S-J-M yield or the crystal % came out outside 0-100 %: these are inconsistent lab readings, not a real result.", "avIntermedia": "Intermediate zone (y = {0}): nuclei may appear on existing crystals.", "avMetaestable": "Metastable zone (y = {0}): crystals grow without forming new nuclei. This is the working zone.", "avInsaturada": "Undersaturated (y = {0}): the liquid phase is not saturated and crystals may dissolve. Check the temperature and the liquid-phase composition.", "avSaturada": "Saturation (y = 1.000): the liquid phase is at saturation; crystals neither grow nor dissolve."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return 0;var x=parseFloat((e.value||"").replace(",","."));return isFinite(x)?x:0}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+// Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
+function ok(x){return isFinite(x)}
+function pct(x){return isFinite(x)&&x>0&&x<=100}
+function horasOk(h){return isFinite(h)&&h>=0&&h<=24}
 function f(x,d){return (!isFinite(x))?"—":x.toFixed(d)}
 function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
@@ -168,30 +173,43 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 
 function solPuraPct(t){return 64.397+0.07251*t+0.0020569*t*t-9.035e-6*t*t*t}
 function calcSolub(brix,pureza,temp,coef){
-  if(brix<=0||brix>=100||pureza<=0)return{valida:false};
-  var c=coef>0?coef:1,satPura=solPuraPct(temp);
+  // Auditoria 02: pureza > 100 % o coeficiente 0 son datos invalidos; 1.0 es una hipotesis explicita.
+  if(!(brix>0)||brix>=100||!(pureza>0)||pureza>100||!ok(temp)||!(coef>0))return{valida:false};
+  var satPura=solPuraPct(temp);
+  var gAgua=satPura<100?100*satPura/(100-satPura):0;
   var qSatPura=satPura<100?satPura/(100-satPura):0;
-  var qSat=qSatPura*c;
+  var qSat=qSatPura*coef;
   var sacarosa=brix*pureza/100,agua=100-brix;
-  var q=agua>0?sacarosa/agua:0,y=qSat>0?q/qSat:0;
-  return{valida:true,satPura:satPura,q:q,qSat:qSat,y:y,tempOk:(temp>=0&&temp<=100)};
+  var q=sacarosa/agua,y=qSat>0?q/qSat:0;
+  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,temp:temp};
+}
+function avisoSolub(r){
+  // Misma clasificacion que Calculos.avisoSobresaturacion (app).
+  if(!r.valida||!(r.y>0))return null;
+  if(r.temp<0||r.temp>90)return LBL.avTemp;
+  if(Math.abs(r.y-1)<0.0005)return LBL.avSaturada;
+  if(r.y>1.3)return LBL.avLabil.replace('{0}',f(r.y,2));
+  if(r.y>1.2)return LBL.avIntermedia.replace('{0}',f(r.y,2));
+  if(r.y>1.0)return LBL.avMetaestable.replace('{0}',f(r.y,2));
+  return LBL.avInsaturada.replace('{0}',f(r.y,2));
 }
 
 function calcTachos(){
   var bxl=n('tc_bxl'),pul=n('tc_pul'),bxm=n('tc_bxm'),pum=n('tc_pum'),pumm=n('tc_pumm'),puc=n('tc_puc'),
       temp=n('tc_temp'),vac=n('tc_vac'),vol=n('tc_vol'),dens=n('tc_dens'),coef=n('tc_coef');
-  var invalido=bxl<=0||pul<=0||bxm<=0||pum<=0||pumm<=0||pumm>=100||puc<=pumm||vol<=0||dens<=0||bxm<=bxl;
+  var invalido=!(bxl>0)||!(pul>0)||pul>100||!(bxm>0)||bxm>=100||!(pum>0)||pum>100||!(pumm>0)||pumm>=100||
+      !(puc>pumm)||puc>100||!(vol>0)||!(dens>0)||!ok(temp)||!(coef>0)||!(bxm>bxl);
   if(invalido){set('tc_y','—');set('tc_pc','—');set('tc_sjm','—');tabla('tc_det',[]);aviso('tc_w',null);return}
   var sjm=(puc*(pul-pumm))/(pul*(puc-pumm))*100;
-  var pctCristal=(bxm*(pum-pumm))/(100-pumm);
-  // Sobresaturacion de la miel madre (fase liquida), no de la masa cocida completa:
-  // el cristal ya formado no es sacarosa disuelta (auditoria 01, 2026-12-19).
-  var bxMiel=(pctCristal>0&&pctCristal<bxm)?(bxm-pctCristal)/(100-pctCristal)*100:0;
+  // Masa menos pura que su miel madre: el cristal saldria negativo y no se presenta.
+  var crCalc=(bxm*(pum-pumm))/(100-pumm),crNeg=crCalc<0,pctCristal=crNeg?NaN:crCalc;
+  // Sobresaturacion de la miel madre (fase liquida); con 0 % de cristal es la masa completa.
+  var bxMiel=(!crNeg&&pctCristal<bxm)?(bxm-pctCristal)/(100-pctCristal)*100:0;
   var sol=calcSolub(bxMiel,pumm,temp,coef);
   var tonMasa=vol*dens;
   var tonLicor=tonMasa*(bxm/bxl);
   var aguaEvap=tonLicor-tonMasa;
-  set('tc_y', sol.valida?f(sol.y,3):"—");
+  set('tc_y', (sol.valida&&bxMiel>0)?f(sol.y,3):"—");
   set('tc_pc',f(pctCristal,1));
   set('tc_sjm',f(sjm,1));
   tabla('tc_det',[
@@ -201,15 +219,11 @@ function calcTachos(){
     [LBL.aguaEvap,f(aguaEvap,2)+" t"]
   ]);
   var avisos=[];
-  if(sol.valida && sol.tempOk===false) avisos.push(LBL.avTemp);
-  else if(sol.valida){
-    if(sol.y>1.3)avisos.push(LBL.avLabil.replace('{0}',f(sol.y,2)));
-    else if(sol.y>1.2)avisos.push(LBL.avInterm.replace('{0}',f(sol.y,2)));
-  }
-  if(pctCristal<30)avisos.push(LBL.avBajoCristal.replace('{0}',f(pctCristal,1)));
-  if(vac>0&&vac<25)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   if(pum<pumm||pum>pul)avisos.push(LBL.avPurezaInc.replace('{0}',f(pum,1)).replace('{1}',f(pumm,1)).replace('{2}',f(pul,1)));
-  if(sjm<0||sjm>100||pctCristal<0||pctCristal>100)avisos.push(LBL.avInvalido);
+  if(sjm<0||sjm>100||crNeg||pctCristal>100)avisos.push(LBL.avInvalido);
+  if(!crNeg){var az=avisoSolub(sol);if(az)avisos.push(az);}
+  if(!crNeg&&pctCristal<30)avisos.push(LBL.avBajoCristal.replace('{0}',f(pctCristal,1)));
+  if(vac>0&&vac<25)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   aviso('tc_w', avisos.length?avisos.join("\n\n"):null);
 }
 
