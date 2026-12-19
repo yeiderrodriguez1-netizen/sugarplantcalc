@@ -1359,5 +1359,67 @@ pintar();arrancar();})();</script>
     if (btn) btn.addEventListener('click', function () { setTimeout(function () { box.focus({ preventScroll: true }); }, 450); });
 })();
 </script>
+<!-- CARRUSEL-PORTADA:INICIO -->
+<style>
+@media (max-width: 1024px) {
+  .benefits-grid, .features-grid { position: relative; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-x: contain; padding-bottom: .2rem; }
+  .benefits-grid::-webkit-scrollbar, .features-grid::-webkit-scrollbar { display: none; }
+  .car-dots { display: flex; justify-content: center; gap: 2px; margin-top: .9rem; }
+  .car-dot { width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .car-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--border-color); transition: all .25s; }
+  .car-dot[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--accent-gold); }
+}
+@media (min-width: 1025px) { .car-dots { display: none; } }
+</style>
+<script>
+(function () {
+  var mq = window.matchMedia('(max-width: 1024px)');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = (document.documentElement.lang || 'es').slice(0, 2);
+  var ir = { es: 'Ir a la tarjeta', en: 'Go to card', pt: 'Ir para o cartão' }[lang] || 'Ir a la tarjeta';
+  function montar(t, auto) {
+    if (!t) return;
+    var dots = document.createElement('div'); dots.className = 'car-dots';
+    t.parentNode.insertBefore(dots, t.nextSibling);
+    var pausa = false, espera = null, visible = true, pos = [];
+    function calc() {
+      var max = t.scrollWidth - t.clientWidth; pos = [];
+      Array.prototype.forEach.call(t.children, function (c) {
+        var x = Math.max(0, Math.min(max, c.offsetLeft - (t.clientWidth - c.offsetWidth) / 2));
+        if (!pos.length || Math.abs(x - pos[pos.length - 1]) > 4) pos.push(x);
+      });
+    }
+    function actual() { var b = 0; for (var k = 1; k < pos.length; k++) if (Math.abs(pos[k] - t.scrollLeft) < Math.abs(pos[b] - t.scrollLeft)) b = k; return b; }
+    function pintar() {
+      calc(); var activo = mq.matches && pos.length > 1; dots.hidden = !activo;
+      if (!activo) return;
+      if (dots.children.length !== pos.length) {
+        dots.innerHTML = '';
+        pos.forEach(function (_, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'car-dot'; b.setAttribute('aria-label', ir + ' ' + (k + 1)); b.onclick = function () { ir_a(k); detener(9000); }; dots.appendChild(b); });
+      }
+      var a = actual(); for (var k = 0; k < dots.children.length; k++) dots.children[k].setAttribute('aria-current', k === a ? 'true' : 'false');
+    }
+    function ir_a(k) { calc(); k = ((k % pos.length) + pos.length) % pos.length; t.scrollTo({ left: pos[k], behavior: quieto ? 'auto' : 'smooth' }); }
+    function detener(ms) { pausa = true; clearTimeout(espera); if (ms) espera = setTimeout(function () { pausa = false; }, ms); }
+    var r; t.addEventListener('scroll', function () { cancelAnimationFrame(r); r = requestAnimationFrame(pintar); }, { passive: true });
+    window.addEventListener('resize', pintar);
+    if (auto && !quieto) {
+      t.addEventListener('touchstart', function () { detener(9000); }, { passive: true });
+      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') detener(); });
+      t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') pausa = false; });
+      t.addEventListener('focusin', function () { detener(); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(t);
+      setInterval(function () {
+        if (pausa || !visible || document.hidden || !mq.matches) return; calc(); if (pos.length < 2) return;
+        var a = actual(); ir_a(a >= pos.length - 1 ? 0 : a + 1);
+      }, 4500);
+    }
+    pintar(); setTimeout(pintar, 800);
+  }
+  montar(document.querySelector('.benefits-grid'), false);
+  montar(document.querySelector('.features-grid'), true);
+})();
+</script>
+<!-- CARRUSEL-PORTADA:FIN -->
 </body>
 </html>
