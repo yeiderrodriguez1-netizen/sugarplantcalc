@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/calc-theme.css">
 <link rel="stylesheet" href="/assets/css/calc-page.css">
+<link rel="stylesheet" href="/assets/css/spc-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <script type="application/ld+json">
 {
@@ -77,6 +78,7 @@
 </div>
 </div>
 
+<header class="site-h"><div class="site-hi"><a class="site-l" href="/pt/"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>SugarPlantCalc</span></a><nav class="site-n" aria-label="Menu"><a href="/pt/calculadoras/">Calculadoras</a><a class="site-nw" href="/pt/noticias/">Notícias</a></nav><div class="site-lg"><a href="/calculadoras/tandem-molinos-extraccion-pol/" hreflang="es" lang="es">ES</a><a href="/en/calculadoras/mill-tandem-pol-extraction-calculator/" hreflang="en" lang="en">EN</a><a href="/pt/calculadoras/tandem-moendas-calculadora-extracao-pol/" hreflang="pt" lang="pt" aria-current=true>PT</a></div><a class="site-app" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dml_pt" rel="noopener" target="_blank">Baixar app</a></div></header>
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="https://sugarplantcalc.com/pt/">Início</a> &rsaquo; <a href="https://sugarplantcalc.com/pt/calculadoras/">Calculadoras</a> &rsaquo; <span>Calculadora de Extração de Pol e Tandem de Moendas</span>
@@ -114,8 +116,8 @@
   <div class="res">
     <div class="rc"><div class="lb">Extração de Pol</div><div class="vl" id="ml_ext">—</div><div class="un">%</div></div>
     <div class="rc"><div class="lb">Extração reduzida</div><div class="vl" id="ml_extr">—</div><div class="un">%</div></div>
+    <div class="rc"><div class="lb">Embebição % fibra</div><div class="vl" id="ml_imbf">—</div><div class="un">% fibra</div></div>
   </div>
-  <div class="rc wide" style="margin-bottom:10px"><div class="lb">Embebição % fibra</div><div class="vl" id="ml_imbf">—</div><div class="un">% fibra</div></div>
   <div class="warn" id="ml_w"></div>
   <div class="det"><h4>Detalhe</h4><div id="ml_det"></div></div>
 
@@ -159,10 +161,12 @@
 <div class="faq-item"><h3>Por que meu brix de caldo misto real difere do esperado?</h3><p>Um desvio maior que 0,8 °Bx em relação ao valor calculado por diluição costuma indicar vazamentos, má distribuição de água de embebição ou erro de amostragem.</p></div>
 </div>
 
+<section class="rel"><h2>Calculadoras relacionadas</h2><p>Outros cálculos próximos no processo.</p><div class="fila"><a class="ctile a-lab" href="/pt/calculadoras/calculadora-pureza-brix-pol/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.3 14.5h9.4l2.4 4.4A1.5 1.5 0 0 1 17.8 21H6.2a1.5 1.5 0 0 1-1.3-2.1z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M9 3h6M10 3v6l-5 9.4A1.7 1.7 0 0 0 6.5 21h11a1.7 1.7 0 0 0 1.5-2.6L14 9V3M7.3 14.5h9.4M10 6h1.5M10 8.5h1.5"/></svg></span><span class="cx"><span class="tt">Pureza</span><span class="ds">A partir de Brix e Pol</span></span></a><a class="ctile a-lab" href="/pt/calculadoras/calculadora-rendimento-fabril-acucar/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21c-2.2 0-3-1.4-2.6-3.5l1.2-6C6 9.6 7.2 8.8 9 8.3h6c1.8.5 3 1.3 3.4 3.2l1.2 6c.4 2.1-.4 3.5-2.6 3.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M9 8.3 7.6 5.5h8.8L15 8.3M7 21c-2.2 0-3-1.4-2.6-3.5l1.2-6C6 9.6 7.2 8.8 9 8.3h6c1.8.5 3 1.3 3.4 3.2l1.2 6c.4 2.1-.4 3.5-2.6 3.5zM9 17l2-2.2 1.8 1.4L15.5 13M13.7 13h1.8v1.8"/></svg></span><span class="cx"><span class="tt">Rendimento</span><span class="ds">Rendimento industrial a partir da produção do turno</span></span></a><a class="ctile a-cla" href="/pt/calculadoras/calculadora-acido-fosforico-clarificacao/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5l7.3-7.3 1 1-7.3 7.3-2 1z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M15 3.5l5.5 5.5M16.8 5.3l-8.3 8.3-1.6 3.4 3.4-1.6 8.3-8.3M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z"/></svg></span><span class="cx"><span class="tt">Ácido fosfórico</span><span class="ds">Ajuste de P₂O₅ no caldo caleado</span></span></a></div></section>
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
-<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></p>
 </article>
 </div>
+<footer class="site-f"><div class="site-fi"><div><strong>SugarPlantCalc</strong><span>Calculadoras de processo para usinas de açúcar</span></div><nav aria-label="Rodapé"><a href="/pt/">Início</a><a href="/pt/calculadoras/">Calculadoras</a><a href="/pt/noticias/">Notícias</a><a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacidade</a><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></nav></div></footer>
+
 
 <script>
 var LBL = {"fibra": "Fibra", "agua": "Água de embebição", "bagazo": "Bagaço % cana", "jugoPerdido": "Caldo perdido % fibra", "brixEsperado": "Brix misto esperado", "tchPie": "Carga por pé de rolo", "uTchPie": "t/h·pé", "avImbBaja": "Embebição baixa ({0} % fibra, < 200 %): risco de perda de extração.", "avImbAlta": "Embebição alta ({0} % fibra, > 350 %): pouco ganho de extração e mais carga nos evaporadores.", "avBrixDesv": "O Brix misto ({0}) se afasta mais de 0.8 da estimativa por diluição ({1}). A estimativa é aproximada: confirme primeiro as leituras de Brix e a água de embebição.", "avJugoAlto": "Caldo perdido % fibra elevado ({0}, > 40): revise o trabalho mecânico ou o preparo da cana.", "avBagazoImposible": "Bagaço/cana de {0} % é impossível (o bagaço sempre pesa menos que a cana): revise os dados de fibra na cana e no bagaço, podem estar invertidos.", "avExtraccionBaja": "Extração de Pol baixa ({0} %, < 90): revise o preparo da cana, o trabalho das moendas ou os dados de fibra/Pol carregados.", "avDatosIncompatibles": "A extração calculada é {0} %, fora de 0–100 %: revise o Pol e a fibra da cana e do bagaço; podem estar trocados ou digitados errado.", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_pol": "Verifique a Pol: {0} % não é possível, o máximo é 100 %.", "av_pol_fibra": "Verifique os dados: os sólidos dissolvidos e a fibra somam {0} % e não podem passar de 100 %.", "base_brix": "(base Brix)", "base_pol": "(base Pol)", "av_molinos_bagazo_pol_brix": "O Brix do bagaço ({0}) é menor que o seu Pol ({1}), e isso não é possível na mesma amostra: verifique as duas leituras. O caldo perdido não foi calculado.", "av_molinos_primario": "Verifique o caldo primário: o Brix deve ser maior que 0 e menor que 100, e o Pol não pode ser maior que o Brix. Se não o mediu, deixe o Brix vazio. O caldo perdido não foi calculado.", "av_molinos_brix_bagazo_dato": "Para usar o Brix do bagaço são necessários um valor maior que 0 e o Brix do caldo primário. Preencha-os, ou deixe vazio o Brix do bagaço para calcular com o Pol.", "av_molinos_reducida": "A extração reduzida sai negativa ({0} %): com esta fibra e esta extração a fórmula de Deerr não se aplica."};

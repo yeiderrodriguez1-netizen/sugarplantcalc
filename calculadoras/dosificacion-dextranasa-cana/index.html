@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/calc-theme.css">
 <link rel="stylesheet" href="/assets/css/calc-page.css">
+<link rel="stylesheet" href="/assets/css/spc-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <script type="application/ld+json">
 {
@@ -77,6 +78,7 @@
 </div>
 </div>
 
+<header class="site-h"><div class="site-hi"><a class="site-l" href="/"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>SugarPlantCalc</span></a><nav class="site-n" aria-label="Menú"><a href="/calculadoras/">Calculadoras</a><a class="site-nw" href="/noticias/">Noticias</a></nav><div class="site-lg"><a href="/calculadoras/dosificacion-dextranasa-cana/" hreflang="es" lang="es" aria-current=true>ES</a><a href="/en/calculadoras/dextranase-dosing-calculator-sugarcane/" hreflang="en" lang="en">EN</a><a href="/pt/calculadoras/calculadora-dosagem-dextranase-cana/" hreflang="pt" lang="pt">PT</a></div><a class="site-app" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Ddx_es" rel="noopener" target="_blank">Descargar app</a></div></header>
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="https://sugarplantcalc.com/">Inicio</a> &rsaquo; <a href="https://sugarplantcalc.com/calculadoras/">Calculadoras</a> &rsaquo; <span>Calculadora de Dosificación de Dextranasa para Jugo de Caña</span>
@@ -104,8 +106,8 @@
       <div><label for="dx_tr">Tiempo de residencia (min)</label><input id="dx_tr" value="15" inputmode="decimal"></div>
     </div>
   </div>
-  <div class="rc wide" style="margin-bottom:10px"><div class="lb">Caudal de bomba dosificadora</div><div class="vl" id="dx_bomba">—</div><div class="un">L/h</div></div>
   <div class="res">
+    <div class="rc"><div class="lb">Caudal de bomba dosificadora</div><div class="vl" id="dx_bomba">—</div><div class="un">L/h</div></div>
     <div class="rc"><div class="lb">Consumo de dextranasa</div><div class="vl" id="dx_gh">—</div><div class="un">g/h</div></div>
     <div class="rc"><div class="lb">Consumo diario</div><div class="vl" id="dx_kgd">—</div><div class="un">kg/día</div></div>
   </div>
@@ -148,10 +150,12 @@
 <div class="faq-item"><h3>¿Qué significa la alerta de "doble falla"?</h3><p>Aparece cuando la temperatura está fuera del rango óptimo Y el tiempo de retención es bajo al mismo tiempo, lo que indica que la enzima probablemente no está siendo efectiva en absoluto, no solo parcialmente.</p></div>
 </div>
 
+<section class="rel"><h2>Calculadoras relacionadas</h2><p>Otros cálculos cercanos en el proceso.</p><div class="fila"><a class="ctile a-enz" href="/calculadoras/dosificacion-alfa-amilasa-jugo/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M2.5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M5.3 12a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0 -8.4 0M9.5 10.6v2.8M18.5 6.5l3 1M18 11.5l3.5.5M18.5 16.5l3-1"/></svg></span><span class="cx"><span class="tt">Alfa-amilasa</span><span class="ds">Dosificación de enzima contra el almidón</span></span></a><a class="ctile a-mol" href="/calculadoras/tandem-molinos-extraccion-pol/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M3.2 15a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M13.6 15a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M8.4 7a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M3.2 15a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M13.6 15a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M12 6.4v1.2M6.8 14.4v1.2M17.2 14.4v1.2M2 20.5h20"/></svg></span><span class="cx"><span class="tt">Tándem de molinos</span><span class="ds">Extracción, imbibición y balance de fibra</span></span></a><a class="ctile a-cla" href="/calculadoras/acido-fosforico-clarificacion/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5l7.3-7.3 1 1-7.3 7.3-2 1z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M15 3.5l5.5 5.5M16.8 5.3l-8.3 8.3-1.6 3.4 3.4-1.6 8.3-8.3M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z"/></svg></span><span class="cx"><span class="tt">Ácido fosfórico</span><span class="ds">Ajuste de P₂O₅ en el jugo alcalizado</span></span></a></div></section>
 <p class="back-link"><a href="https://sugarplantcalc.com/calculadoras/">&lsaquo; Volver a todas las calculadoras</a></p>
-<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></p>
 </article>
 </div>
+<footer class="site-f"><div class="site-fi"><div><strong>SugarPlantCalc</strong><span>Calculadoras de proceso para ingenios azucareros</span></div><nav aria-label="Pie de página"><a href="/">Inicio</a><a href="/calculadoras/">Calculadoras</a><a href="/noticias/">Noticias</a><a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacidad</a><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></nav></div></footer>
+
 
 <script>
 var LBL = {"dextranoJugo": "Dextrano en jugo", "mlMin": "mL/min", "avDextranoSevero": "Dextrano severo ({0} ppm, > 500): riesgo de alta viscosidad, elongación de cristales y falsos granos.", "avDobleFalla": "Temperatura ({0} °C) fuera del óptimo Y tiempo de retención bajo ({1} min) a la vez: la enzima probablemente no está trabajando. Revisa ambas condiciones.", "avTempAlta": "Temperatura alta ({0} °C, > 60): la enzima puede inactivarse. Confirma el límite en la ficha de tu producto.", "avTempBaja": "Temperatura baja ({0} °C, < 45): cinética enzimática lenta.", "avResidenciaBaja": "Tiempo de retención bajo ({0} min, < 10).", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_densidad": "Revisa la densidad: {0} está fuera de lo posible ({1}–{2} kg/L).", "av_enzima_sin_condiciones": "Falta la temperatura del jugo o el tiempo de residencia: la dosis se calcula, pero no se puede saber si la enzima trabaja en su rango."};

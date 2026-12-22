@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/calc-theme.css">
 <link rel="stylesheet" href="/assets/css/calc-page.css">
+<link rel="stylesheet" href="/assets/css/spc-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <script type="application/ld+json">
 {
@@ -77,6 +78,7 @@
 </div>
 </div>
 
+<header class="site-h"><div class="site-hi"><a class="site-l" href="/en/"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>SugarPlantCalc</span></a><nav class="site-n" aria-label="Menu"><a href="/en/calculadoras/">Calculators</a><a class="site-nw" href="/en/news/">News</a></nav><div class="site-lg"><a href="/calculadoras/dosificacion-alfa-amilasa-jugo/" hreflang="es" lang="es">ES</a><a href="/en/calculadoras/alpha-amylase-dosing-calculator-juice/" hreflang="en" lang="en" aria-current=true>EN</a><a href="/pt/calculadoras/calculadora-dosagem-alfa-amilase-caldo/" hreflang="pt" lang="pt">PT</a></div><a class="site-app" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dam_en" rel="noopener" target="_blank">Get the app</a></div></header>
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="https://sugarplantcalc.com/en/">Home</a> &rsaquo; <a href="https://sugarplantcalc.com/en/calculadoras/">Calculators</a> &rsaquo; <span>Alpha-amylase Dosing Calculator for Sugarcane Juice</span>
@@ -104,8 +106,8 @@
       <div><label for="am_tr">Residence time (min)</label><input id="am_tr" value="10" inputmode="decimal"></div>
     </div>
   </div>
-  <div class="rc wide" style="margin-bottom:10px"><div class="lb">Dosing pump flow</div><div class="vl" id="am_bomba">—</div><div class="un">L/h</div></div>
   <div class="res">
+    <div class="rc"><div class="lb">Dosing pump flow</div><div class="vl" id="am_bomba">—</div><div class="un">L/h</div></div>
     <div class="rc"><div class="lb">Amylase consumption</div><div class="vl" id="am_gh">—</div><div class="un">g/h</div></div>
     <div class="rc"><div class="lb">Daily consumption</div><div class="vl" id="am_kgd">—</div><div class="un">kg/day</div></div>
   </div>
@@ -148,10 +150,12 @@
 <div class="faq-item"><h3>What happens if residence time is very low even at the correct temperature?</h3><p>With less than 5 minutes of contact, starch hydrolysis is incomplete even at optimal temperature; the calculator flags "very low residence time" in that case.</p></div>
 </div>
 
+<section class="rel"><h2>Related calculators</h2><p>Other calculations close by in the process.</p><div class="fila"><a class="ctile a-enz" href="/en/calculadoras/dextranase-dosing-calculator-sugarcane/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a5 5 0 1 1 0-8l-3 4z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M2.5 9l1.6-2.8h3.2L8.9 9 7.3 11.8H4.1zM8.9 9h2.6M11.5 9l1.6-2.8h3.2L17.9 9M17.5 19a5 5 0 1 1 0-8l-3 4z"/></svg></span><span class="cx"><span class="tt">Dextranase</span><span class="ds">Enzyme dosing against dextran</span></span></a><a class="ctile a-eva" href="/en/calculadoras/multiple-effect-evaporation-steam-economy-calculator/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 13h11v4h-11z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M6.5 17h11v4h-11z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M6.5 21V10a5.5 5.5 0 0 1 11 0v11M4.5 21h15M6.5 13h11M6.5 17h11M9.2 13v4M12 13v4M14.8 13v4M10 3.6c-.9-.9.9-1.3 0-2.2M14 3.6c-.9-.9.9-1.3 0-2.2"/></svg></span><span class="cx"><span class="tt">Evaporation and thermal economy</span><span class="ds">Multiple effect: steam economy and syrup</span></span></a><a class="ctile a-cri" href="/en/calculadoras/sjm-formula-massecuite-crystallization/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5h12v5.5l-6 5-6-5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M6 8.5C6 6.3 8.7 5 12 5s6 1.3 6 3.5V15l-6 5-6-5zM6 11.5h12M6 9.5h12M9 9.5v2M12 9.5v2M15 9.5v2M12 5V2.5h5v2.5M12 20v2"/></svg></span><span class="cx"><span class="tt">Crystallization and pans</span><span class="ds">Supersaturation, S-J-M yield and strike</span></span></a></div></section>
 <p class="back-link"><a href="https://sugarplantcalc.com/en/calculadoras/">&lsaquo; Back to all calculators</a></p>
-<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Cookie preferences</a></p>
 </article>
 </div>
+<footer class="site-f"><div class="site-fi"><div><strong>SugarPlantCalc</strong><span>Process calculators for sugar mills</span></div><nav aria-label="Footer"><a href="/en/">Home</a><a href="/en/calculadoras/">Calculators</a><a href="/en/news/">News</a><a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacy</a><a class="js-cookie-prefs" href="#" role="button">Cookie preferences</a></nav></div></footer>
+
 
 <script>
 var LBL = {"almidonJugo": "Starch in juice", "mlMin": "mL/min", "avAlmidonAlto": "High starch ({0} ppm, > 500): risk of high viscosity and commercial sugar quality rejection.", "avDobleFalla": "Temperature ({0} °C) out of range AND low residence time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 90): the enzyme may be inactivated. Confirm the limit in your product data sheet.", "avTempBaja": "Low temperature ({0} °C, < 75): starch does not fully gelatinise.", "avResidenciaBaja": "Very low residence time ({0} min, < 5).", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_densidad": "Check the density: {0} is outside the possible range ({1}–{2} kg/L).", "av_enzima_sin_condiciones": "Juice temperature or residence time is missing: the dose is calculated, but there is no way to tell whether the enzyme works in its range."};

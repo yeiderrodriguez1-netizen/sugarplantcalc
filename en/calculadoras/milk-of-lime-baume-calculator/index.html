@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/calc-theme.css">
 <link rel="stylesheet" href="/assets/css/calc-page.css">
+<link rel="stylesheet" href="/assets/css/spc-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <script type="application/ld+json">
 {
@@ -77,6 +78,7 @@
 </div>
 </div>
 
+<header class="site-h"><div class="site-hi"><a class="site-l" href="/en/"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>SugarPlantCalc</span></a><nav class="site-n" aria-label="Menu"><a href="/en/calculadoras/">Calculators</a><a class="site-nw" href="/en/news/">News</a></nav><div class="site-lg"><a href="/calculadoras/lechada-de-cal-grados-baume/" hreflang="es" lang="es">ES</a><a href="/en/calculadoras/milk-of-lime-baume-calculator/" hreflang="en" lang="en" aria-current=true>EN</a><a href="/pt/calculadoras/calculadora-leite-de-cal-graus-baume/" hreflang="pt" lang="pt">PT</a></div><a class="site-app" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dcal_en" rel="noopener" target="_blank">Get the app</a></div></header>
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="https://sugarplantcalc.com/en/">Home</a> &rsaquo; <a href="https://sugarplantcalc.com/en/calculadoras/">Calculators</a> &rsaquo; <span>Milk of Lime and Baumé Degrees Calculator</span>
@@ -109,7 +111,7 @@
   <div class="res">
     <div class="rc"><div class="lb">Milk of lime to juice</div><div class="vl" id="c_lh">—</div><div class="un">L/h</div></div>
     <div class="rc"><div class="lb">Valve setting</div><div class="vl" id="c_lm">—</div><div class="un">L/min</div></div>
-    <div class="rc wide"><div class="lb">Quicklime per day</div><div class="vl" id="c_td">—</div><div class="un">t/day</div></div>
+    <div class="rc"><div class="lb">Quicklime per day</div><div class="vl" id="c_td">—</div><div class="un">t/day</div></div>
   </div>
   <div class="warn" id="c_w"></div>
   <div class="det"><h4>Calculation detail</h4><div id="c_det"></div></div>
@@ -154,10 +156,12 @@
 <div class="faq-item"><h3>Why is the factor 0.7569 used in the quicklime calculation?</h3><p>It is the molar mass ratio between CaO (56.08 g/mol) and Ca(OH)₂ (74.09 g/mol); it converts the equivalent Ca(OH)₂ present in the milk of lime into the amount of CaO (quicklime) needed to produce it.</p></div>
 </div>
 
+<section class="rel"><h2>Related calculators</h2><p>Other calculations close by in the process.</p><div class="fila"><a class="ctile a-cla" href="/en/calculadoras/phosphoric-acid-clarification-calculator/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5l7.3-7.3 1 1-7.3 7.3-2 1z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M15 3.5l5.5 5.5M16.8 5.3l-8.3 8.3-1.6 3.4 3.4-1.6 8.3-8.3M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z"/></svg></span><span class="cx"><span class="tt">Phosphoric acid</span><span class="ds">P₂O₅ adjustment in limed juice</span></span></a><a class="ctile a-cla" href="/en/calculadoras/flocculant-dosing-calculator-clarifier/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 8.5h15.2L18 15l-6 5.5L6 15z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M3 4.5h18L18 15l-6 5.5L6 15zM4.4 8.5h15.2M12 2v8M7.6 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M13.7 11.5a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M10.5 15a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0"/></svg></span><span class="cx"><span class="tt">Flocculant</span><span class="ds">Polymer to the clarifier and make-up</span></span></a><a class="ctile a-cla" href="/en/calculadoras/jar-test-calculator-clarification/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 11h9v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M4 3.5h16M7.5 7v11a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2V7M12 3.5v12M10 15.5h4M7.5 11h9"/></svg></span><span class="cx"><span class="tt">Jar test</span><span class="ds">Optimum flocculant dose in the lab</span></span></a></div></section>
 <p class="back-link"><a href="https://sugarplantcalc.com/en/calculadoras/">&lsaquo; Back to all calculators</a></p>
-<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Cookie preferences</a></p>
 </article>
 </div>
+<footer class="site-f"><div class="site-fi"><div><strong>SugarPlantCalc</strong><span>Process calculators for sugar mills</span></div><nav aria-label="Footer"><a href="/en/">Home</a><a href="/en/calculadoras/">Calculators</a><a href="/en/news/">News</a><a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacy</a><a class="js-cookie-prefs" href="#" role="button">Cookie preferences</a></nav></div></footer>
+
 
 <script>
 var LBL = {"densidadJugo": "Juice density", "densidadLechada": "Milk of lime density", "solidos": "Solids in milk of lime", "caoReq": "CaO required", "caoh2Eq": "Ca(OH)₂ equivalent", "calVivaCom": "Commercial quicklime", "aguaApagado": "Slaking water (approx.)", "avBaja": "Milk of lime below 5 °Bé: very high flow rates and juice dilution. The usual operating range is 6–12 °Bé.", "avAlta": "Milk of lime above 15 °Bé: risk of settling and plugging in lines and valves.", "avPoco": "Less than 0.5 kg CaO per tonne of cane: check the demand, the juice could end up unneutralised.", "avMucho": "More than 1.5 kg CaO per tonne of cane: high consumption, it raises filter mud volume and colour formation.", "avDatosInsuficientes": "Incomplete or out-of-range data: check that the flow and reagent data are complete and positive, and that percentages are between 0 and 100 %.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_temp": "Check the temperature: {0} °C is outside 0–110 °C.", "av_cal_baume_rango": "Check the Baumé degrees: {0} °Bé exceeds 30, the limit of the milk of lime tables.", "av_cal_titulacion": "Check the measured g CaO/L: that value is not possible with the Baumé degrees given. If you do not have it, leave the field empty.", "av_cal_balance": "The lime data do not balance: {0} kg/h of lime would be needed to prepare {1} kg/h of milk of lime. Check the measured g CaO/L, the Baumé degrees and the lime purity.", "av_cal_extrapolado": "Above 22 °Bé the g CaO/L are estimated outside the range of the equation: confirm them with a titration.", "av_cal_agua": "The lime data do not balance: only {0} kg/h of water would remain and slaking that lime needs at least {1} kg/h. Check the measured g CaO/L, the Baumé degrees and the lime purity."};

@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/calc-theme.css">
 <link rel="stylesheet" href="/assets/css/calc-page.css">
+<link rel="stylesheet" href="/assets/css/spc-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <script type="application/ld+json">
 {
@@ -77,6 +78,7 @@
 </div>
 </div>
 
+<header class="site-h"><div class="site-hi"><a class="site-l" href="/pt/"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>SugarPlantCalc</span></a><nav class="site-n" aria-label="Menu"><a href="/pt/calculadoras/">Calculadoras</a><a class="site-nw" href="/pt/noticias/">Notícias</a></nav><div class="site-lg"><a href="/calculadoras/dosis-floculante-clarificador/" hreflang="es" lang="es">ES</a><a href="/en/calculadoras/flocculant-dosing-calculator-clarifier/" hreflang="en" lang="en">EN</a><a href="/pt/calculadoras/calculadora-dosagem-floculante-clarificador/" hreflang="pt" lang="pt" aria-current=true>PT</a></div><a class="site-app" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dfloc_pt" rel="noopener" target="_blank">Baixar app</a></div></header>
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="https://sugarplantcalc.com/pt/">Início</a> &rsaquo; <a href="https://sugarplantcalc.com/pt/calculadoras/">Calculadoras</a> &rsaquo; <span>Calculadora de Dosagem de Floculante para o Clarificador</span>
@@ -107,7 +109,7 @@
   <div class="res">
     <div class="rc"><div class="lb">Polímero</div><div class="vl" id="f_kd">—</div><div class="un">kg/dia</div></div>
     <div class="rc"><div class="lb">Bomba de solução</div><div class="vl" id="f_lm">—</div><div class="un">L/min</div></div>
-    <div class="rc wide"><div class="lb">Duração do batch</div><div class="vl" id="f_du">—</div><div class="un">horas</div></div>
+    <div class="rc"><div class="lb">Duração do batch</div><div class="vl" id="f_du">—</div><div class="un">horas</div></div>
   </div>
   <div class="warn" id="f_w"></div>
   <div class="det"><h4>Detalhe do cálculo</h4><div id="f_det"></div></div>
@@ -149,10 +151,12 @@
 <div class="faq-item"><h3>Como a dose de floculante se relaciona com o teste de jarros?</h3><p>A dose ótima em ppm obtida em um teste de jarros de laboratório é o ponto de partida ideal para esta calculadora, pois valida em campo a faixa de trabalho antes de ajustar a bomba dosadora na planta.</p></div>
 </div>
 
+<section class="rel"><h2>Calculadoras relacionadas</h2><p>Outros cálculos próximos no processo.</p><div class="fila"><a class="ctile a-cla" href="/pt/calculadoras/calculadora-teste-de-jarros-clarificacao/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 11h9v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M4 3.5h16M7.5 7v11a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2V7M12 3.5v12M10 15.5h4M7.5 11h9"/></svg></span><span class="cx"><span class="tt">Teste de jarros</span><span class="ds">Dose ótima de floculante no laboratório</span></span></a><a class="ctile a-cla" href="/pt/calculadoras/calculadora-leite-de-cal-graus-baume/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11h15v7.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M4.5 7h15v11.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5zM4.5 11h15M12 2.5v14M9.5 16.5h5M10 2.5h4"/></svg></span><span class="cx"><span class="tt">Leite de cal</span><span class="ds">Caleagem a partir de graus Baumé</span></span></a><a class="ctile a-cla" href="/pt/calculadoras/calculadora-acido-fosforico-clarificacao/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5l7.3-7.3 1 1-7.3 7.3-2 1z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M15 3.5l5.5 5.5M16.8 5.3l-8.3 8.3-1.6 3.4 3.4-1.6 8.3-8.3M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z"/></svg></span><span class="cx"><span class="tt">Ácido fosfórico</span><span class="ds">Ajuste de P₂O₅ no caldo caleado</span></span></a></div></section>
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
-<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></p>
 </article>
 </div>
+<footer class="site-f"><div class="site-fi"><div><strong>SugarPlantCalc</strong><span>Calculadoras de processo para usinas de açúcar</span></div><nav aria-label="Rodapé"><a href="/pt/">Início</a><a href="/pt/calculadoras/">Calculadoras</a><a href="/pt/noticias/">Notícias</a><a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacidade</a><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></nav></div></footer>
+
 
 <script>
 var LBL = {"densidadJugo": "Densidade do caldo", "flujoMasico": "Vazão mássica de caldo", "polimeroReq": "Polímero requerido", "aguaDilucion": "Água de diluição em linha", "concAplicada": "Concentração aplicada", "polvoBatch": "Pó por batch", "batchesDia": "Batches por dia", "avSolAlta": "Solução mãe acima de 2 g/L: a viscosidade dispara e o polímero não se dissolve bem. A faixa prática é 0,5–1,5 g/L.", "avSolBaja": "Solução mãe abaixo de 0,3 g/L: exige tanques enormes e o polímero se degrada antes de ser usado.", "avDosisBaja": "Menos de 1 ppm: raramente se forma flóculo estável. Verifique com teste de jarros.", "avDosisAlta": "Mais de 6 ppm: sobredosagem típica. Refloculação do lodo e maior turbidez do caldo clarificado.", "avBatch": "O batch dura menos de 1,5 h: não alcança o tempo de maturação do polímero (30–60 min). Considere um tanque maior ou dois tanques alternados.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %.", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_temp": "Verifique a temperatura: {0} °C está fora de 0–110 °C."};

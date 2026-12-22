@@ -27,6 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/calc-theme.css">
 <link rel="stylesheet" href="/assets/css/calc-page.css">
+<link rel="stylesheet" href="/assets/css/spc-ui.css">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
 <script type="application/ld+json">
 {
@@ -77,6 +78,7 @@
 </div>
 </div>
 
+<header class="site-h"><div class="site-hi"><a class="site-l" href="/"><img src="/assets/img/logo.png" alt="" width="30" height="30"><span>SugarPlantCalc</span></a><nav class="site-n" aria-label="Menú"><a href="/calculadoras/">Calculadoras</a><a class="site-nw" href="/noticias/">Noticias</a></nav><div class="site-lg"><a href="/calculadoras/lechada-de-cal-grados-baume/" hreflang="es" lang="es" aria-current=true>ES</a><a href="/en/calculadoras/milk-of-lime-baume-calculator/" hreflang="en" lang="en">EN</a><a href="/pt/calculadoras/calculadora-leite-de-cal-graus-baume/" hreflang="pt" lang="pt">PT</a></div><a class="site-app" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dcal_es" rel="noopener" target="_blank">Descargar app</a></div></header>
 <div class="wrap calc-page">
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="https://sugarplantcalc.com/">Inicio</a> &rsaquo; <a href="https://sugarplantcalc.com/calculadoras/">Calculadoras</a> &rsaquo; <span>Calculadora de Lechada de Cal y Grados Baumé</span>
@@ -109,7 +111,7 @@
   <div class="res">
     <div class="rc"><div class="lb">Lechada al jugo</div><div class="vl" id="c_lh">—</div><div class="un">L/h</div></div>
     <div class="rc"><div class="lb">Ajuste de válvula</div><div class="vl" id="c_lm">—</div><div class="un">L/min</div></div>
-    <div class="rc wide"><div class="lb">Cal viva por día</div><div class="vl" id="c_td">—</div><div class="un">t/día</div></div>
+    <div class="rc"><div class="lb">Cal viva por día</div><div class="vl" id="c_td">—</div><div class="un">t/día</div></div>
   </div>
   <div class="warn" id="c_w"></div>
   <div class="det"><h4>Detalle del cálculo</h4><div id="c_det"></div></div>
@@ -154,10 +156,12 @@
 <div class="faq-item"><h3>¿Por qué se usa el factor 0.7569 en el cálculo de cal viva?</h3><p>Es la relación de masas molares entre CaO (56.08 g/mol) y Ca(OH)₂ (74.09 g/mol); permite convertir el Ca(OH)₂ equivalente presente en la lechada a la cantidad de CaO (cal viva) necesaria para producirla.</p></div>
 </div>
 
+<section class="rel"><h2>Calculadoras relacionadas</h2><p>Otros cálculos cercanos en el proceso.</p><div class="fila"><a class="ctile a-cla" href="/calculadoras/acido-fosforico-clarificacion/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5l7.3-7.3 1 1-7.3 7.3-2 1z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M15 3.5l5.5 5.5M16.8 5.3l-8.3 8.3-1.6 3.4 3.4-1.6 8.3-8.3M12 19.5c0 1.2-.9 2-2 2s-2-.8-2-2c0-1.2 2-3.5 2-3.5s2 2.3 2 3.5z"/></svg></span><span class="cx"><span class="tt">Ácido fosfórico</span><span class="ds">Ajuste de P₂O₅ en el jugo alcalizado</span></span></a><a class="ctile a-cla" href="/calculadoras/dosis-floculante-clarificador/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 8.5h15.2L18 15l-6 5.5L6 15z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M3 4.5h18L18 15l-6 5.5L6 15zM4.4 8.5h15.2M12 2v8M7.6 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M13.7 11.5a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0M10.5 15a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0"/></svg></span><span class="cx"><span class="tt">Floculante</span><span class="ds">Polímero al clarificador y preparación</span></span></a><a class="ctile a-cla" href="/calculadoras/prueba-de-jarras-jar-test/"><span class="ci"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 11h9v7a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z" fill="currentColor" fill-opacity=".24" stroke="none"/><path d="M4 3.5h16M7.5 7v11a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2V7M12 3.5v12M10 15.5h4M7.5 11h9"/></svg></span><span class="cx"><span class="tt">Prueba de jarras</span><span class="ds">Dosis óptima de floculante en laboratorio</span></span></a></div></section>
 <p class="back-link"><a href="https://sugarplantcalc.com/calculadoras/">&lsaquo; Volver a todas las calculadoras</a></p>
-<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></p>
 </article>
 </div>
+<footer class="site-f"><div class="site-fi"><div><strong>SugarPlantCalc</strong><span>Calculadoras de proceso para ingenios azucareros</span></div><nav aria-label="Pie de página"><a href="/">Inicio</a><a href="/calculadoras/">Calculadoras</a><a href="/noticias/">Noticias</a><a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Privacidad</a><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></nav></div></footer>
+
 
 <script>
 var LBL = {"densidadJugo": "Densidad del jugo", "densidadLechada": "Densidad de la lechada", "solidos": "Sólidos en la lechada", "caoReq": "CaO requerido", "caoh2Eq": "Ca(OH)₂ equivalente", "calVivaCom": "Cal viva comercial", "aguaApagado": "Agua de apagado (aprox.)", "avBaja": "Lechada por debajo de 5 °Bé: caudales muy altos y dilución del jugo. El rango operativo usual es 6–12 °Bé.", "avAlta": "Lechada por encima de 15 °Bé: riesgo de sedimentación y taponamiento en líneas y válvulas.", "avPoco": "Menos de 0.5 kg CaO por tonelada de caña: revisa la demanda, el jugo podría quedar sin neutralizar.", "avMucho": "Más de 1.5 kg CaO por tonelada de caña: consumo alto, sube el volumen de cachaza y la formación de color.", "avDatosInsuficientes": "Datos incompletos o fuera de rango: revisa que el flujo y los datos del reactivo estén completos y sean positivos, y que los porcentajes estén entre 0 y 100 %.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_temp": "Revisa la temperatura: {0} °C está fuera de 0–110 °C.", "av_cal_baume_rango": "Revisa los grados Baumé: {0} °Bé pasa de 30, el límite de las tablas de lechada de cal.", "av_cal_titulacion": "Revisa los g CaO/L medidos: ese valor no es posible con los grados Baumé indicados. Si no tienes el dato, deja el campo vacío.", "av_cal_balance": "Los datos de la cal no cuadran: harían falta {0} kg/h de cal para preparar {1} kg/h de lechada. Revisa los g CaO/L medidos, los grados Baumé y la pureza de la cal.", "av_cal_extrapolado": "Por encima de 22 °Bé los g CaO/L se estiman fuera del rango de la ecuación: confírmalos con una titulación.", "av_cal_agua": "Los datos de la cal no cuadran: quedarían {0} kg/h de agua y apagar esa cal necesita al menos {1} kg/h. Revisa los g CaO/L medidos, los grados Baumé y la pureza de la cal."};
