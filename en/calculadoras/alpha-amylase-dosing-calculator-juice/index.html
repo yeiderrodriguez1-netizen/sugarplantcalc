@@ -153,7 +153,7 @@
 </div>
 
 <script>
-var LBL = {"almidonJugo": "Starch in juice", "mlMin": "mL/min", "avAlmidonAlto": "High starch ({0} ppm, > 500): risk of high viscosity and commercial sugar quality rejection.", "avDobleFalla": "Temperature ({0} °C) out of range AND low residence time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 90): risk of thermal inactivation.", "avTempBaja": "Low temperature ({0} °C, < 75): starch does not fully gelatinise.", "avResidenciaBaja": "Very low residence time ({0} min, < 5).", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_densidad": "Check the density: {0} is outside the possible range ({1}–{2} kg/L)."};
+var LBL = {"almidonJugo": "Starch in juice", "mlMin": "mL/min", "avAlmidonAlto": "High starch ({0} ppm, > 500): risk of high viscosity and commercial sugar quality rejection.", "avDobleFalla": "Temperature ({0} °C) out of range AND low residence time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 90): the enzyme may be inactivated. Confirm the limit in your product data sheet.", "avTempBaja": "Low temperature ({0} °C, < 75): starch does not fully gelatinise.", "avResidenciaBaja": "Very low residence time ({0} min, < 5).", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_densidad": "Check the density: {0} is outside the possible range ({1}–{2} kg/L).", "av_enzima_sin_condiciones": "Juice temperature or residence time is missing: the dose is calculated, but there is no way to tell whether the enzyme works in its range."};
 
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
@@ -172,7 +172,7 @@ function preguntaComa(e){
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;var x=parseFloat(s.replace(",","."));return Math.abs(x)<=1e15?x:NaN} // 1e999 = infinito: no es un dato
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -198,6 +198,7 @@ function avisosAmilasa(almidon,temp,tr){
   var avisos=[];
   if(almidon>500)avisos.push(LBL.avAlmidonAlto.replace('{0}',f(almidon,0)));
   var tempAlta=temp>90,tempBaja=temp<75,tiempoBajo=tr<5;
+  if(!ok(temp)||!ok(tr))avisos.push(LBL.av_enzima_sin_condiciones);
   if((tempAlta&&tiempoBajo)||(tempBaja&&tiempoBajo)){
     avisos.push(LBL.avDobleFalla.replace('{0}',f(temp,1)).replace('{1}',f(tr,1)));
   } else {

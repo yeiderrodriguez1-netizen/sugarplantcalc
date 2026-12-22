@@ -108,7 +108,7 @@
 <h2>Cómo funciona este cálculo</h2>
 <p><strong>Qué calcula:</strong> Si el jarabe puede disolver cristal, hacerlo crecer o formar grano falso.</p>
 <p><strong>Cómo lo calcula:</strong> Divide la relación sacarosa/agua de tu jarabe entre la que tendría saturado a esa temperatura. Las impurezas cambian esa saturación, por eso se aplica un coeficiente. Ejemplo: 3.01 / (3.05 × 0.93) = 1.06.</p>
-<p><strong>Ten en cuenta:</strong> Antes se suponía sacarosa pura; ahora se cuentan las impurezas, y por eso el resultado sale más alto con los mismos datos. El coeficiente es una estimación y cambia con las mieles de cada ingenio.</p>
+<p><strong>Ten en cuenta:</strong> Antes se suponía sacarosa pura; ahora se cuentan las impurezas. En este ejemplo el resultado sale más alto; con muchas impurezas y poca agua puede salir más bajo. El coeficiente es una estimación y cambia con las mieles de cada ingenio.</p>
 <p><strong>Fuente:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): ec. 15.5, 18.1 y 18.5; zonas en la pág. 410.</p>
 
 <h2>Fundamento teórico y fórmulas</h2>
@@ -167,7 +167,7 @@ function preguntaComa(e){
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;var x=parseFloat(s.replace(",","."));return Math.abs(x)<=1e15?x:NaN} // 1e999 = infinito: no es un dato
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -228,10 +228,10 @@ document.querySelectorAll("#sb_bx,#sb_pu,#sb_t,#sb_coef").forEach(function(e){
 });
 try{
   var saved=JSON.parse(localStorage.getItem("spc_calc_solubilidad")||"{}");
-  CAMPOS.forEach(function(k){if(saved[k]!=null&&!(k==="sb_coef"&&saved[k]==="1.0"))g(k).value=saved[k]});
+  CAMPOS.forEach(function(k){if(saved[k]!=null&&!(k==="sb_coef"&&saved[k]==="1.0"&&!saved.v))g(k).value=saved[k]});
 }catch(_){}
 calcSolubilidad();
-window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_solubilidad",JSON.stringify(o))}catch(_){}});
+window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});o.v=2;localStorage.setItem("spc_calc_solubilidad",JSON.stringify(o))}catch(_){}});
 
 </script>
 <script src="/assets/js/cookie-consent.js"></script>

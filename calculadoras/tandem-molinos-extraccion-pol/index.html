@@ -164,11 +164,15 @@
 </div>
 
 <script>
-var LBL = {"fibra": "Fibra", "agua": "Agua de imbibición", "bagazo": "Bagazo % caña", "jugoPerdido": "Jugo perdido % fibra", "brixEsperado": "Brix mezclado esperado", "tchPie": "Carga por pie de maza", "uTchPie": "t/h·pie", "avImbBaja": "Imbibición baja ({0} % fibra, < 200 %): riesgo de pérdida de extracción.", "avImbAlta": "Imbibición alta ({0} % fibra, > 350 %): poca ganancia de extracción y más carga en los evaporadores.", "avBrixDesv": "Brix mezclado ({0}) se desvía del esperado ({1}) por más de 0.8: revisa el flujómetro de agua o fugas en tanques.", "avJugoAlto": "Jugo perdido % fibra elevado ({0}, > 40): revisa el trabajo mecánico o la preparación de caña.", "avBagazoImposible": "Bagazo/caña de {0} % es imposible (el bagazo siempre pesa menos que la caña): revisa los datos de fibra en caña y en bagazo, pueden estar invertidos.", "avExtraccionBaja": "Extracción de Pol baja ({0} %, < 90): revisa la preparación de caña, el trabajo de los molinos o los datos de fibra/Pol cargados.", "avDatosIncompatibles": "La extracción calculada sale {0} %, fuera de 0–100 %: revisa el Pol y la fibra de caña y de bagazo; pueden estar invertidos o mal cargados.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_pol": "Revisa la Pol: {0} % no es posible, el máximo es 100 %.", "av_pol_fibra": "Revisa los datos: los sólidos disueltos y la fibra suman {0} % y no pueden pasar de 100 %.", "base_brix": "(base Brix)", "base_pol": "(base Pol)"};
+var LBL = {"fibra": "Fibra", "agua": "Agua de imbibición", "bagazo": "Bagazo % caña", "jugoPerdido": "Jugo perdido % fibra", "brixEsperado": "Brix mezclado esperado", "tchPie": "Carga por pie de maza", "uTchPie": "t/h·pie", "avImbBaja": "Imbibición baja ({0} % fibra, < 200 %): riesgo de pérdida de extracción.", "avImbAlta": "Imbibición alta ({0} % fibra, > 350 %): poca ganancia de extracción y más carga en los evaporadores.", "avBrixDesv": "El Brix mezclado ({0}) se aparta más de 0.8 del estimado por dilución ({1}). El estimado es aproximado: confirma primero las lecturas de Brix y el agua de imbibición.", "avJugoAlto": "Jugo perdido % fibra elevado ({0}, > 40): revisa el trabajo mecánico o la preparación de caña.", "avBagazoImposible": "Bagazo/caña de {0} % es imposible (el bagazo siempre pesa menos que la caña): revisa los datos de fibra en caña y en bagazo, pueden estar invertidos.", "avExtraccionBaja": "Extracción de Pol baja ({0} %, < 90): revisa la preparación de caña, el trabajo de los molinos o los datos de fibra/Pol cargados.", "avDatosIncompatibles": "La extracción calculada sale {0} %, fuera de 0–100 %: revisa el Pol y la fibra de caña y de bagazo; pueden estar invertidos o mal cargados.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_pol": "Revisa la Pol: {0} % no es posible, el máximo es 100 %.", "av_pol_fibra": "Revisa los datos: los sólidos disueltos y la fibra suman {0} % y no pueden pasar de 100 %.", "base_brix": "(base Brix)", "base_pol": "(base Pol)", "av_molinos_bagazo_pol_brix": "El Brix del bagazo ({0}) es menor que su Pol ({1}) y eso no es posible en la misma muestra: revisa las dos lecturas. No se calculó el jugo perdido.", "av_molinos_primario": "Revisa el jugo primario: su Brix debe ser menor que 100 y su Pol no puede ser mayor que el Brix. No se calculó el jugo perdido.", "av_molinos_brix_bagazo_dato": "Para usar el Brix del bagazo hacen falta un valor mayor que 0 y el Brix del jugo primario. Complétalos, o deja vacío el Brix del bagazo para calcular con la Pol.", "av_molinos_reducida": "La extracción reducida sale negativa ({0} %): con esta fibra y esta extracción la fórmula de Deerr no es aplicable."};
 
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+// Muestra la lectura sin perder nada: 20.3 no sale como 20 junto a un limite de 20. Igual que Calculos.lectura.
+function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
+  if(v>0&&v<0.5*Math.pow(10,-m))return"< "+Math.pow(10,-m).toFixed(m);
+  var l=String(parseFloat(v.toFixed(m)));return (l.split(".")[1]||"").length<d?c:l}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -183,7 +187,7 @@ function preguntaComa(e){
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;var x=parseFloat(s.replace(",","."));return Math.abs(x)<=1e15?x:NaN} // 1e999 = infinito: no es un dato
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -195,7 +199,7 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 
 function calcMolienda(){
   var tch=n('ml_tch'),polc=n('ml_polc'),fibc=n('ml_fibc'),polb=n('ml_polb'),fibb=n('ml_fibb'),
-      bxp=n('ml_bxp'),polp=n('ml_polp'),bxm=n('ml_bxm'),imb=n('ml_imb'),maza=n('ml_maza'),bxb=n('ml_bxb');
+      bxp=n('ml_bxp'),polp=n('ml_polp'),bxm=n('ml_bxm'),imb=n('ml_imb'),maza=n('ml_maza'),bxb=op('ml_bxb');
   var invalido=!(tch>0)||!(fibc>0)||fibc>=100||!(fibb>0)||fibb>100||!(polc>0)||!(maza>0)||!ok(polb)||polb<0||!ok(imb)||imb<0;
   if(invalido){["ml_ext","ml_extr","ml_imbf"].forEach(function(id){set(id,'—')});tabla('ml_det',[]);aviso('ml_w',null);return}
   var err=polc>100?pon(LBL.av_rango_pol,f(polc,1)):(polc+fibc>100?pon(LBL.av_pol_fibra,f(polc+fibc,1)):(polb+fibb>100?pon(LBL.av_pol_fibra,f(polb+fibb,1)):(bxb+fibb>100?pon(LBL.av_pol_fibra,f(bxb+fibb,1)):null)));
@@ -208,16 +212,18 @@ function calcMolienda(){
   // Noel Deerr: perdida reducida a 12.5 % de fibra = (100-E)(100-F)/(7F).
   var extRed=100-((100-extPol)*(100-fibc)/(7*fibc));
   // Jugo perdido: base Brix (Rein 2012, ec. 5.7) si hay Brix del bagazo; si no, base Pol.
-  var baseBx=bxb>0&&bxp>0,hayJP=baseBx||polp>0;
-  var jugoPerdido=baseBx?(bxb*100*100)/(bxp*fibb):(hayJP?(polb*100*100)/(polp*fibb):0);
+  // Si se dio el Brix del bagazo no se cambia a la base Pol en silencio; Pol > Brix en la misma muestra no es posible.
+  var baseBx=!isNaN(bxb),falta=baseBx&&!(bxb>0&&bxp>0),bagMalo=bxb>0&&bxb<polb,priMalo=bxp>=100||polp>100||(bxp>0&&polp>bxp);
+  var hayJP=(baseBx||polp>0)&&!falta&&!bagMalo&&!priMalo;
+  var jugoPerdido=!hayJP?0:(baseBx?(bxb*100*100)/(bxp*fibb):(polb*100*100)/(polp*fibb));
   // Estimacion orientativa por dilucion en base 100 de cana, no un balance medido.
-  var hayBxp=bxp>0,bxmEsperado=hayBxp?bxp*(1-(imb/(100+imb))):NaN;
+  var hayBxp=bxp>0&&bxp<100,bxmEsperado=hayBxp?bxp*(1-(imb/(100+imb))):NaN;
   var tchPie=tch/maza;
   if(extPol<0||extPol>100){
     set('ml_ext','—');set('ml_extr','—');set('ml_imbf',f(imbFibra,1));tabla('ml_det',[]);
     aviso('ml_w',LBL.avDatosIncompatibles.replace('{0}',f(extPol,1)));return;
   }
-  set('ml_ext',f(extPol,2));set('ml_extr',f(extRed,2));set('ml_imbf',f(imbFibra,1));
+  set('ml_ext',f(extPol,2));set('ml_extr',extRed<0?"—":f(extRed,2));set('ml_imbf',f(imbFibra,1));
   tabla('ml_det',[
     [LBL.fibra,f(fibraTh,2)+" t/h"],
     [LBL.agua,f(aguaH,2)+" t/h"],
@@ -228,6 +234,10 @@ function calcMolienda(){
   ]);
   var avisos=[];
   if(bagCana>100)avisos.push(LBL.avBagazoImposible.replace('{0}',f(bagCana,1)));
+  if(falta)avisos.push(LBL.av_molinos_brix_bagazo_dato);
+  if(bagMalo)avisos.push(pon(LBL.av_molinos_bagazo_pol_brix,lec(bxb,1),lec(polb,1)));
+  if(priMalo)avisos.push(LBL.av_molinos_primario);
+  if(extRed<0)avisos.push(pon(LBL.av_molinos_reducida,f(extRed,1)));
   if(extPol<90)avisos.push(LBL.avExtraccionBaja.replace('{0}',f(extPol,1)));
   if(imbFibra<200)avisos.push(LBL.avImbBaja.replace('{0}',f(imbFibra,1)));
   if(imbFibra>350)avisos.push(LBL.avImbAlta.replace('{0}',f(imbFibra,1)));

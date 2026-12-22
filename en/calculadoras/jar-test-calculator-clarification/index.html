@@ -162,11 +162,15 @@
 </div>
 
 <script>
-var LBL = {"jarra": "Jar {0}", "ppm": "ppm", "interfaz": "Interface cm", "lodo": "Mud %", "turbidez": "Turbidity", "pocasJarras": "Record dose, turbidity and interface drop (with a positive reading time) for at least two jars to get a recommendation.", "bordeSuperior": "The chosen jar is the highest dose: the optimum may lie above the tested range. Repeat the series with higher doses.", "bordeInferior": "The chosen jar is the lowest dose: the optimum may lie below. Repeat the series with lower doses.", "g1": "1. Solution", "g1v": "Prepare the flocculant solution and let it mature for 30 to 60 minutes before using it; without that resting time the polymer does not flocculate well.", "g2": "2. Juice", "g2v": "Take the limed juice sample at the clarifier inlet, before dosing the flocculant and at process temperature (100–105 °C). Make sure the flow is representative, avoiding areas of low circulation or settling, and keep the sample hot throughout the test: if it cools, the settling rate changes.", "g3": "3. Dose", "g3v": "Add the indicated volume to each jar with a dispenser, under rapid stirring (100 rpm) for 10 s.", "g4": "4. Flocculation", "g4v": "Reduce to 20–30 rpm for 1 min and stop stirring.", "g5": "5. Settling rate", "g5v": "Measure the interface drop at minute 1.", "g6": "6. Mud", "g6v": "Read the mud volume at 30 minutes, once settling has finished. It is a reference figure, not an acceptance criterion: it neither rejects nor approves a jar. Other references read at 1, 3 and 5 min, but that measures compaction, not final volume.", "g7": "7. Turbidity", "g7v": "Measure the turbidity of the supernatant in ICUMSA units (IU). The 20 IU target is a plant criterion, not a published standard: adjust it to your mill.", "densidadUsada": "Density used", "densidadUsadaV": "{0} kg/m³ · mass per jar {1} g", "ejemplo3ppm": "Example at 3 ppm", "ejemplo3ppmV": "{0} mL of test solution per jar", "jEstSinDatos": "No data", "jEstFaltaInt": "Interface missing", "jEstCumple": "Meets both", "jEstLentaTurbia": "Slow and turbid", "jEstLenta": "Slow", "jEstTurbAlta": "High turbidity", "cDetalleCercana": " Jar {0} is the closest: {1} {2} against a target of {3}, and {4} cm/min against a minimum of {5}. Repeat the series around {6} ppm.", "cNingunaAmbas": "No jar meets the criteria: best settling rate is {0} cm/min (minimum {1}) and best turbidity {2} {3} (target {4}).", "cNingunaVel": "No jar reaches {0} cm/min; the fastest gets to {1} cm/min.", "cNingunaTurb": "No jar goes below {0} {1}; the cleanest stays at {2} {1}.", "cOptima": "Jar {0}: {1} {2} · {3} cm/min settling", "cOptimaLodo": " · {0} % mud", "aSobredosisVel": "The chosen jar settles at {0} cm/min, above your limit of {1} cm/min. It may be an overdose: try a lower dose and check that turbidity holds. If the juice stays clear, it may be normal for your clarifier.", "aUnicaCandidata": "Only one jar meets both conditions. The choice is fragile: repeat the series with doses around {0} ppm to confirm it.", "aAguasArriba": "Slow settling and turbid juice at the same time: the fault is upstream. Check pH, temperature, mixed juice Brix, lime quality and flow stability before moving the flocculant dose any further.", "aFlocInadecuado": "The floc settles well but the supernatant stays milky: the polymer forms a fast floc with a poor result. Consider changing product, and check overdosing, mud reflocculation and filter mud extraction.", "aSubdosis": "The juice comes out clean but the floc settles slowly: check polymer ageing (30–60 min) and try increasing the dose.", "montajeInvalido": "Enter positive values for sample volume, test solution concentration, minimum rate and maximum turbidity before comparing the jars.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_temp": "Check the temperature: {0} °C is outside 0–110 °C.", "c_lodo_invalido": " The mud % outside 0–100 was not taken into account."};
+var LBL = {"jarra": "Jar {0}", "ppm": "ppm", "interfaz": "Interface cm", "lodo": "Mud %", "turbidez": "Turbidity", "pocasJarras": "Record dose, turbidity and interface drop (with a positive reading time) for at least two jars to get a recommendation.", "bordeSuperior": "The chosen jar is the highest dose: the optimum may lie above the tested range. Repeat the series with higher doses.", "bordeInferior": "The chosen jar is the lowest dose: the optimum may lie below. Repeat the series with lower doses.", "g1": "1. Solution", "g1v": "Prepare the flocculant solution and let it mature for 30 to 60 minutes before using it; without that resting time the polymer does not flocculate well.", "g2": "2. Juice", "g2v": "Take the limed juice sample at the clarifier inlet, before dosing the flocculant and at process temperature (100–105 °C). Make sure the flow is representative, avoiding areas of low circulation or settling, and keep the sample hot throughout the test: if it cools, the settling rate changes.", "g3": "3. Dose", "g3v": "Add the indicated volume to each jar with a dispenser, under rapid stirring (100 rpm) for 10 s.", "g4": "4. Flocculation", "g4v": "Reduce to 20–30 rpm for 1 min and stop stirring.", "g5": "5. Settling rate", "g5v": "Measure the interface drop at minute 1.", "g6": "6. Mud", "g6v": "Read the mud volume at 30 minutes, once settling has finished. It is a reference figure, not an acceptance criterion: it neither rejects nor approves a jar. Other references read at 1, 3 and 5 min, but that measures compaction, not final volume.", "g7": "7. Turbidity", "g7v": "Measure the turbidity of the supernatant in ICUMSA units (IU). The 20 IU target is a plant criterion, not a published standard: adjust it to your mill.", "densidadUsada": "Density used", "densidadUsadaV": "{0} kg/m³ · mass per jar {1} g", "ejemplo3ppm": "Example at 3 ppm", "ejemplo3ppmV": "{0} mL of test solution per jar", "jEstSinDatos": "No data", "jEstFaltaInt": "Interface missing", "jEstCumple": "Meets both", "jEstLentaTurbia": "Slow and turbid", "jEstLenta": "Slow", "jEstTurbAlta": "High turbidity", "cDetalleCercana": " Jar {0} is the closest: {1} {2} against a target of {3}, and {4} cm/min against a minimum of {5}. Repeat the series around {6} ppm.", "cNingunaAmbas": "No jar meets the criteria: best settling rate is {0} cm/min (minimum {1}) and best turbidity {2} {3} (target {4}).", "cNingunaVel": "No jar reaches {0} cm/min; the fastest gets to {1} cm/min.", "cNingunaTurb": "No jar goes below {0} {1}; the cleanest stays at {2} {1}.", "cOptima": "Jar {0}: {1} {2} · {3} cm/min settling", "cOptimaLodo": " · {0} % mud", "aSobredosisVel": "The chosen jar settles at {0} cm/min, above your limit of {1} cm/min. It may be an overdose: try a lower dose and check that turbidity holds. If the juice stays clear, it may be normal for your clarifier.", "aUnicaCandidata": "Only one jar meets both conditions. The choice is fragile: repeat the series with doses around {0} ppm to confirm it.", "aAguasArriba": "Slow settling and turbid juice at the same time: the fault is upstream. Check pH, temperature, mixed juice Brix, lime quality and flow stability before moving the flocculant dose any further.", "aFlocInadecuado": "The floc settles well but the supernatant stays milky: the polymer forms a fast floc with a poor result. Consider changing product, and check overdosing, mud reflocculation and filter mud extraction.", "aSubdosis": "The juice comes out clean but the floc settles slowly: check polymer ageing (30–60 min) and try increasing the dose.", "montajeInvalido": "Check the setup before comparing the jars: sample volume, test solution concentration, minimum rate and maximum turbidity must be greater than 0, and juice Brix must be between 0 and 100.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_temp": "Check the temperature: {0} °C is outside 0–110 °C.", "c_lodo_invalido": " The mud % outside 0–100 was not taken into account.", "c_ninguna_cruzada": "No jar meets both conditions at once: some settle well and others come out clear, but not the same one.", "a_cruzada": "These readings do not show whether to raise or lower the dose. Confirm the measurements and repeat the series with doses in between those jars.", "a_vmax_incoherente": "The maximum rate ({0} cm/min) is not greater than the minimum ({1} cm/min): correct it or leave it empty. Until then overdosing is not checked.", "a_una_dosis": "All complete jars have the same dose: they show whether the test is repeatable, but not whether to raise or lower it. Try other doses."};
 
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+// Muestra la lectura sin perder nada: 20.3 no sale como 20 junto a un limite de 20. Igual que Calculos.lectura.
+function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
+  if(v>0&&v<0.5*Math.pow(10,-m))return"< "+Math.pow(10,-m).toFixed(m);
+  var l=String(parseFloat(v.toFixed(m)));return (l.split(".")[1]||"").length<d?c:l}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -181,7 +185,7 @@ function preguntaComa(e){
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;var x=parseFloat(s.replace(",","."));return Math.abs(x)<=1e15?x:NaN} // 1e999 = infinito: no es un dato
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -235,14 +239,14 @@ function calcJarras(){
   var rho=rhoJugo(bx,tC);
   var masaG=V*rho/1000;
   // Hallazgo 01: sin volumen, sin concentracion o sin criterios no hay base para comparar.
-  var montajeOk=V>0&&cs>0&&ok(bx)&&ok(tC)&&VEL_MIN>0&&TURB_OBJ>0&&!errT;
+  var montajeOk=V>0&&cs>0&&ok(bx)&&bx>=0&&bx<100&&ok(tC)&&VEL_MIN>0&&TURB_OBJ>0&&!errT;
   var base=[];
   for(var i=1;i<=NJ;i++){
     var ppm=n('j_p'+i),alt=n('j_h'+i),lodo=n('j_l'+i),ntu=n('j_n'+i);
     if(ok(lodo)&&(lodo<0||lodo>100)){lodoMalo=true;lodo=NaN}
     var mg=masaG*ppm/1000;
     var ml=cs>0?mg/cs:NaN;
-    set('j_ml'+i, (montajeOk&&ppm>0)? f(ml,2)+" mL":"—");
+    set('j_ml'+i, (montajeOk&&ppm>0)? mlJ(ml)+" mL":"—");
     // Hallazgo 02: un 0 escrito es una medicion; un campo vacio es una lectura que falta.
     var hayVel=montajeOk&&ok(alt)&&alt>=0&&tm>0;
     var vel=hayVel?alt/tm:0;
@@ -252,17 +256,18 @@ function calcJarras(){
     var excesoTurb=TURB_OBJ>0?Math.max(ntu/TURB_OBJ-1,0):0;
     var deficitVel=VEL_MIN>0?Math.max(1-vel/VEL_MIN,0):0;
     var estLbl=!valida?LBL.jEstSinDatos:(!hayVel?LBL.jEstFaltaInt:(okVel&&okTurb?LBL.jEstCumple:(!okVel&&!okTurb?LBL.jEstLentaTurbia:(!okVel?LBL.jEstLenta:LBL.jEstTurbAlta))));
-    base.push({i:i,ppm:ppm,vel:vel,lodo:ok(lodo)?lodo:0,ntu:ntu,valida:valida,hayVel:hayVel,okVel:okVel,okTurb:okTurb,candidata:(valida&&okVel&&okTurb),desvio:excesoTurb+deficitVel,estLbl:estLbl});
+    base.push({i:i,ppm:ppm,vel:vel,lodo:lodo,ntu:ntu,valida:valida,hayVel:hayVel,okVel:okVel,okTurb:okTurb,candidata:(valida&&okVel&&okTurb),desvio:excesoTurb+deficitVel,estLbl:estLbl});
   }
   for(var k=1;k<=NJ;k++){g('j_row'+k).classList.remove("mejor")}
   base.forEach(function(d){set('j_sc'+d.i,d.estLbl)});
 
-  if(!montajeOk){set('j_opt',"—");g('j_com').textContent=errT||LBL.montajeInvalido;aviso('j_w',null);guia(masaG,cs,rho);return}
+  if(!montajeOk){set('j_opt',"—");g('j_com').textContent=errT||LBL.montajeInvalido;aviso('j_w',null);guia(masaG,cs,rho,false);return}
+  var notaLodo=lodoMalo?LBL.c_lodo_invalido:"";
   // Solo se comparan jarras completas (dosis, turbidez e interfaz con tiempo positivo).
   var validas=base.filter(function(d){return d.valida&&d.hayVel});
   if(validas.length<2){
     set('j_opt',"—");
-    g('j_com').textContent=LBL.pocasJarras;
+    g('j_com').textContent=LBL.pocasJarras+notaLodo;
     aviso('j_w',null);
     guia(masaG,cs,rho);
     return;
@@ -281,12 +286,12 @@ function calcJarras(){
       return a.ppm-b.ppm;
     })[0];
     g('j_row'+cercana.i).classList.add("mejor");
-    var detalle=tf(LBL.cDetalleCercana,cercana.i,f(cercana.ntu,0),UNI_TXT,f(TURB_OBJ,0),f(cercana.vel,1),f(VEL_MIN,0),f(cercana.ppm,2));
-    var encabezado=ningunaVel&&ningunaTurb?tf(LBL.cNingunaAmbas,f(mejorVel,1),f(VEL_MIN,0),f(mejorTurb,0),UNI_TXT,f(TURB_OBJ,0))
-      :(ningunaVel?tf(LBL.cNingunaVel,f(VEL_MIN,0),f(mejorVel,1)):tf(LBL.cNingunaTurb,f(TURB_OBJ,0),UNI_TXT,f(mejorTurb,0)));
-    var diagnostico=ningunaVel&&ningunaTurb?LBL.aAguasArriba:(ningunaTurb?LBL.aFlocInadecuado:LBL.aSubdosis);
+    var detalle=tf(LBL.cDetalleCercana,cercana.i,lec(cercana.ntu,0),UNI_TXT,lec(TURB_OBJ,0),lec(cercana.vel,1,2),lec(VEL_MIN,0),lec(cercana.ppm,2));
+    var encabezado=ningunaVel&&ningunaTurb?tf(LBL.cNingunaAmbas,lec(mejorVel,1,2),lec(VEL_MIN,0),lec(mejorTurb,0),UNI_TXT,lec(TURB_OBJ,0))
+      :(ningunaVel?tf(LBL.cNingunaVel,lec(VEL_MIN,0),lec(mejorVel,1,2)):(ningunaTurb?tf(LBL.cNingunaTurb,lec(TURB_OBJ,0),UNI_TXT,lec(mejorTurb,0)):LBL.c_ninguna_cruzada));
+    var diagnostico=ningunaVel&&ningunaTurb?LBL.aAguasArriba:(ningunaTurb?LBL.aFlocInadecuado:(ningunaVel?LBL.aSubdosis:LBL.a_cruzada));
     set('j_opt',"—");
-    g('j_com').textContent=encabezado+detalle;
+    g('j_com').textContent=encabezado+((ningunaVel||ningunaTurb)?detalle:"")+notaLodo;
     aviso('j_w',diagnostico);
     guia(masaG,cs,rho);
     return;
@@ -298,28 +303,32 @@ function calcJarras(){
   })[0];
   g('j_row'+mejor.i).classList.add("mejor");
 
-  set('j_opt',f(mejor.ppm,2));
-  var partes=[tf(LBL.cOptima,mejor.i,f(mejor.ntu,0),UNI_TXT,f(mejor.vel,1))];
-  if(mejor.lodo>0)partes.push(tf(LBL.cOptimaLodo,f(mejor.lodo,0)));
-  g('j_com').textContent=partes.join("")+"."+(lodoMalo?LBL.c_lodo_invalido:"");
+  set('j_opt',lec(mejor.ppm,2));
+  var partes=[tf(LBL.cOptima,mejor.i,lec(mejor.ntu,0),UNI_TXT,lec(mejor.vel,1,2))];
+  if(ok(mejor.lodo))partes.push(tf(LBL.cOptimaLodo,lec(mejor.lodo,0)));
+  g('j_com').textContent=partes.join("")+"."+notaLodo;
 
   var ordenadas=validas.slice().sort(function(a,b){return a.ppm-b.ppm});
   var msg=null;
-  if(VEL_MAX>VEL_MIN&&mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,f(mejor.vel,1),f(VEL_MAX,0));
+  if(VEL_MAX>0&&VEL_MAX<=VEL_MIN)msg=tf(LBL.a_vmax_incoherente,lec(VEL_MAX,0),lec(VEL_MIN,0));
+  else if(VEL_MAX>VEL_MIN&&mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,lec(mejor.vel,1,2),lec(VEL_MAX,0));
+  else if(ordenadas[0].ppm===ordenadas[ordenadas.length-1].ppm)msg=LBL.a_una_dosis;
   else if(mejor.ppm===ordenadas[ordenadas.length-1].ppm)msg=LBL.bordeSuperior;
   else if(mejor.ppm===ordenadas[0].ppm)msg=LBL.bordeInferior;
-  else if(candidatas.length===1)msg=tf(LBL.aUnicaCandidata,f(mejor.ppm,2));
+  else if(candidatas.length===1)msg=tf(LBL.aUnicaCandidata,lec(mejor.ppm,2));
   aviso('j_w',msg);
   guia(masaG,cs,rho);
 }
 
-function guia(masaG,cs,rho){
-  var ej=cs>0?(masaG*3/1000)/cs:0;
+function mlJ(x){return (x>0&&x<0.1)?lec(x,2):f(x,2)}
+function guia(masaG,cs,rho,montaje){
+  // Sin montaje valido no hay densidad, masa ni volumen que mostrar.
+  var hay=montaje!==false,ej=hay?(masaG*3/1000)/cs:NaN;
   g('j_guia').innerHTML=[
     [LBL.g1,LBL.g1v], [LBL.g2,LBL.g2v], [LBL.g3,LBL.g3v],
     [LBL.g4,LBL.g4v], [LBL.g5,LBL.g5v], [LBL.g6,LBL.g6v], [LBL.g7,LBL.g7v],
-    [LBL.densidadUsada, tf(LBL.densidadUsadaV, f(rho,1), f(masaG,0))],
-    [LBL.ejemplo3ppm, tf(LBL.ejemplo3ppmV, f(ej,2))]
+    [LBL.densidadUsada, hay?tf(LBL.densidadUsadaV, f(rho,1), f(masaG,0)):"—"],
+    [LBL.ejemplo3ppm, hay?tf(LBL.ejemplo3ppmV, mlJ(ej)):"—"]
   ].map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("");
 }
 

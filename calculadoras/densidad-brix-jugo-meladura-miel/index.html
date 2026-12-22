@@ -152,7 +152,7 @@
 </div>
 
 <script>
-var LBL = {"sg": "Gravedad específica (20 °C)", "avBajo": "El Brix está por debajo del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avAlto": "El Brix está por encima del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avModelo": "Fuera del intervalo verificado del modelo (0–85 °Bx y 10–80 °C; hasta 105 °C extrapolado con el agua): mide la densidad si necesitas exactitud.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_temp": "Revisa la temperatura: {0} °C está fuera de 0–110 °C."};
+var LBL = {"sg": "Gravedad específica (20 °C)", "avBajo": "El Brix está por debajo del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avAlto": "El Brix está por encima del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avModelo": "Fuera del intervalo verificado del modelo (0–85 °Bx y 10–80 °C; hasta 105 °C extrapolado con el agua): mide la densidad si necesitas exactitud.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_temp": "Revisa la temperatura: {0} °C está fuera de 0–110 °C.", "av_dens_caliente": "Entre 80 y 105 °C la densidad es una extrapolación ajustada con agua: puede variar en jugos y meladuras."};
 
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
@@ -171,7 +171,7 @@ function preguntaComa(e){
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;var x=parseFloat(s.replace(",","."));return Math.abs(x)<=1e15?x:NaN} // 1e999 = infinito: no es un dato
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -201,6 +201,7 @@ function calcDensidad(){
   if(bx<prod.min)av.push(pon(LBL.avBajo,prod.min,prod.max));
   if(bx>prod.max)av.push(pon(LBL.avAlto,prod.min,prod.max));
   if(bx>85||tC<10||tC>105)av.push(LBL.avModelo);
+  else if(tC>80)av.push(LBL.av_dens_caliente);
   aviso('dn_w', av.length?av.join("\n\n"):null);
 }
 

@@ -162,11 +162,15 @@
 </div>
 
 <script>
-var LBL = {"avSobreTeo": "La economía de vapor ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): revisa la medición del vapor, del flujo de jugo o del Brix.", "econTeo": "Economía teórica máxima ({0} efectos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economía real / teórica", "pctEvap": "% de evaporación", "meladuraH": "Meladura producida", "tasa": "Tasa de evaporación específica", "bxTeorico": "Brix meladura teórico (por vapor)", "avMeladuraLiviana": "Meladura liviana ({0} °Bx, < 60): aumenta el tiempo de cocción en tachos y el consumo de vapor.", "avMeladuraConc": "Meladura muy concentrada ({0} °Bx, > 70): riesgo de cristalización no controlada y taponamiento.", "avEconBaja4": "Economía de vapor baja ({0} kg/kg, < 3.2 en cuádruple): posible incrustación o purga deficiente.", "avEconBaja5": "Economía de vapor baja ({0} kg/kg, < 4.0 en quíntuple): revisa incrustaciones o sangrados.", "avVacioBajo": "Vacío bajo en el condensador ({0} inHg, < 24): pérdida de capacidad de evaporación.", "avBrixDesv": "Brix de meladura real ({0}) se desvía del teórico por vapor ({1}) por más de 2 puntos: revisa el refractómetro o el flujo de vapor medido.", "aguaMedida": "Agua evaporada (Brix medido)", "econMedida": "Economía de vapor (Brix medido)", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_vacio": "Revisa el vacío: {0} inHg no es posible, el máximo a nivel del mar es 29.92 inHg.", "av_evap_tasa_alta": "Tasa de evaporación de {0} kg/m²·h, muy alta para {1} efectos (en operación ronda {2}): revisa el área y el flujo de jugo."};
+var LBL = {"avSobreTeo": "La economía de vapor calculada al Brix objetivo ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): con ese vapor no se llega a ese Brix. Revisa el vapor, el flujo de jugo o el Brix.", "econTeo": "Economía teórica máxima ({0} efectos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economía al Brix objetivo / teórica", "pctEvap": "% de evaporación", "meladuraH": "Meladura producida", "tasa": "Tasa de evaporación específica", "bxTeorico": "Brix meladura teórico (por vapor)", "avMeladuraLiviana": "Meladura liviana ({0} °Bx, < 60): aumenta el tiempo de cocción en tachos y el consumo de vapor.", "avMeladuraConc": "Meladura muy concentrada ({0} °Bx, > 70): riesgo de cristalización no controlada y taponamiento.", "avEconBaja4": "Economía de vapor baja ({0} kg/kg, < 3.2 en cuádruple): posible incrustación o purga deficiente.", "avEconBaja5": "Economía de vapor baja ({0} kg/kg, < 4.0 en quíntuple): revisa incrustaciones o sangrados.", "avVacioBajo": "Vacío bajo en el condensador ({0} inHg, < 24): pérdida de capacidad de evaporación.", "avBrixDesv": "Brix de meladura real ({0}) se desvía del teórico por vapor ({1}) por más de 2 puntos: revisa el refractómetro o el flujo de vapor medido.", "aguaMedida": "Agua evaporada (Brix medido)", "econMedida": "Economía de vapor (Brix medido)", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_vacio": "Revisa el vacío: {0} inHg pasa de 29.92 inHg, la presión atmosférica normal a nivel del mar.", "av_evap_tasa_alta": "Tasa de evaporación de {0} kg/m²·h, muy alta para {1} efectos (en operación ronda {2}): revisa el área y el flujo de jugo.", "av_evap_sobre_teorico_medido": "La economía de vapor con el Brix medido ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): revisa la medición del vapor, del flujo de jugo o del Brix.", "av_evap_brix_medido": "Revisa el Brix real de la meladura: {0} °Bx no es posible con un jugo de {1} °Bx. Debe quedar entre ese valor y 100. No se usó en el cálculo.", "r_aprovechamiento_medido": "Economía con Brix medido / teórica"};
 
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+// Muestra la lectura sin perder nada: 20.3 no sale como 20 junto a un limite de 20. Igual que Calculos.lectura.
+function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
+  if(v>0&&v<0.5*Math.pow(10,-m))return"< "+Math.pow(10,-m).toFixed(m);
+  var l=String(parseFloat(v.toFixed(m)));return (l.split(".")[1]||"").length<d?c:l}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -181,7 +185,7 @@ function preguntaComa(e){
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;var x=parseFloat(s.replace(",","."));return Math.abs(x)<=1e15?x:NaN} // 1e999 = infinito: no es un dato
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -214,17 +218,20 @@ function calcEvaporacion(){
     [LBL.vapMin,f(vapMin,2)+" t/h"],
     [LBL.aprov,f(aprov,1)+" %"],
     [LBL.aguaMedida,hayMed?f(aguaMed,2)+" t/h":"—"],
-    [LBL.econMedida,hayMed?f(econMed,2)+" kg/kg":"—"]
+    [LBL.econMedida,hayMed?f(econMed,2)+" kg/kg":"—"],
+    [LBL.r_aprovechamiento_medido,hayMed?f(econMed/econTeo*100,1)+" %":"—"]
   ]);
   var avisos=[];
-  if(bxr>0&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));
-  if(bxr>70)avisos.push(LBL.avMeladuraConc.replace('{0}',f(bxr,1)));
-  var econMay=ok(econMed)?Math.max(econ,econMed):econ;
-  if(econMay>econTeo)avisos.push(LBL.avSobreTeo.replace('{0}',f(econMay,2)).split('{1}').join(numEf));
+  // Primero la calidad de la lectura; solo una lectura posible da avisos de proceso.
+  if(ok(bxr)&&!hayMed)avisos.push(pon(LBL.av_evap_brix_medido,lec(bxr,1),lec(bxc,1)));
+  else if(hayMed&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));
+  else if(hayMed&&bxr>70)avisos.push(LBL.avMeladuraConc.replace('{0}',f(bxr,1)));
+  if(econ>econTeo)avisos.push(pon(LBL.avSobreTeo,f(econ,2),numEf));
+  if(econMed>econTeo)avisos.push(pon(LBL.av_evap_sobre_teorico_medido,f(econMed,2),numEf));
   // Medido en operacion (Birkett, en Rein 2012, tabla 12.1); 50 % mas ya apunta a un dato mal escrito.
   var ref={3:54,4:39,5:29}[numEf];
   if(tasa>1.5*ref)avisos.push(pon(LBL.av_evap_tasa_alta,f(tasa,1),numEf,ref));
-  if(vac>29.92)avisos.push(pon(LBL.av_rango_vacio,f(vac,1)));
+  if(vac>29.92)avisos.push(pon(LBL.av_rango_vacio,lec(vac,1)));
   if(vac>0&&vac<24)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   aviso('ev_w', avisos.length?avisos.join("\n\n"):null);
 }
