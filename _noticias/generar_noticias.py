@@ -332,7 +332,7 @@ def html_pagina(lang, plantilla, muestra, rel, title, desc, h1, sub, etiqueta, r
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITIO}/assets/img/og-image.jpg">
+<meta property="og:image" content="{SITIO}/assets/img/og-{lang}.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
