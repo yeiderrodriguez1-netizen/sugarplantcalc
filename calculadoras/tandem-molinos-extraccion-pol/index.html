@@ -50,7 +50,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "¿Cuál es la extracción de Pol normal en un ingenio azucarero?", "acceptedAnswer": { "@type": "Answer", "text": "Tándems bien mantenidos operan entre 94% y 97%; por debajo de 94% suele indicar desgaste de mazas, imbibición insuficiente o mala preparación de caña." } },
         { "@type": "Question", "name": "¿Qué diferencia hay entre extracción de Pol y extracción reducida?", "acceptedAnswer": { "@type": "Answer", "text": "La extracción reducida normaliza el resultado a 12.5% de fibra en caña, permitiendo comparar tándems de distintas variedades/zafras en igualdad de condiciones (fórmula de Noel Deerr, recogida por Hugot)." } },
-        { "@type": "Question", "name": "¿Cómo afecta la imbibición % fibra a la extracción?", "acceptedAnswer": { "@type": "Answer", "text": "El rango eficiente típico es 200–300 % sobre fibra; por debajo diluye mal el jugo residual del bagazo y por encima sobrecarga la evaporación sin una ganancia proporcional de extracción." } },
+        { "@type": "Question", "name": "¿Cómo afecta la imbibición % fibra a la extracción?", "acceptedAnswer": { "@type": "Answer", "text": "El rango eficiente típico es 200–300 % sobre fibra; por debajo diluye mal el jugo residual del bagazo y por encima la ganancia de extracción se reduce (Rein la ve útil hasta cerca de 350 %) y carga más la evaporación." } },
         { "@type": "Question", "name": "¿Por qué mi brix de jugo mezclado real difiere del esperado?", "acceptedAnswer": { "@type": "Answer", "text": "Una desviación mayor a 0.8 °Bx frente al valor calculado por dilución suele señalar fugas, mala distribución de agua de imbibición o error de muestreo." } }
       ]
     },
@@ -94,7 +94,8 @@
       <div><label for="ml_polc">Pol % caña</label><input id="ml_polc" value="13.5" inputmode="decimal"></div>
       <div><label for="ml_fibc">Fibra % caña</label><input id="ml_fibc" value="12.5" inputmode="decimal"></div>
       <div><label for="ml_polb">Pol % bagazo</label><input id="ml_polb" value="1.8" inputmode="decimal"></div>
-      <div class="full"><label for="ml_fibb">Fibra % bagazo</label><input id="ml_fibb" value="48" inputmode="decimal"></div>
+      <div><label for="ml_fibb">Fibra % bagazo</label><input id="ml_fibb" value="48" inputmode="decimal"></div>
+      <div><label for="ml_bxb">Brix del bagazo (opcional)</label><input id="ml_bxb" value="" inputmode="decimal"></div>
     </div>
   </div>
   <div class="sec"><h3>Jugo e imbibición</h3>
@@ -121,6 +122,12 @@
 
 <aside class="app-cta"><div><strong>¿La usas en planta?</strong><span>Esta calculadora y 13 más, sin conexión, en la app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dml_es" rel="noopener" target="_blank">Descargar en Google Play</a></aside>
 
+<h2>Cómo funciona este cálculo</h2>
+<p><strong>Qué calcula:</strong> Qué parte de la Pol de la caña extrae el tándem y cuánta agua de imbibición usas por fibra.</p>
+<p><strong>Cómo lo calcula:</strong> Bagazo = fibra de caña / fibra de bagazo. La extracción es 100 menos la parte de la Pol que se va en el bagazo. Ejemplo: 26.04 % de bagazo × 1.8 % = 0.469 de Pol perdida; frente a 13.5 da 96.53 %. La reducida lleva ese valor a 12.5 % de fibra para poder comparar.</p>
+<p><strong>Ten en cuenta:</strong> El Brix mezclado esperado es una dilución simple y puede salir algo bajo. El jugo perdido usa Brix si escribes el del bagazo; si no, usa Pol.</p>
+<p><strong>Fuente:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): ec. 5.4 (Noel Deerr) y 5.7.</p>
+
 <h2>Fundamento teórico y fórmulas</h2>
 <h3>Extracción de Pol</h3>
 <div class="formula-block">\[EP(\%) = 100 - \frac{Pol_{bagazo} \times Fibra_{caña}}{Fibra_{bagazo} \times Pol_{caña}} \times 100\]</div>
@@ -138,7 +145,7 @@
 <tbody>
 <tr><td>Extracción de Pol</td><td>94% – 97%</td><td>Informativo (varía por variedad/desfibradora)</td></tr>
 <tr><td>Extracción reducida (12.5% fibra)</td><td>≥ 96%</td><td>Informativo</td></tr>
-<tr><td>Imbibición % fibra</td><td>200% – 300%</td><td>&lt;200% "baja" · &gt;300% "alta"</td></tr>
+<tr><td>Imbibición % fibra</td><td>200% – 300%</td><td>&lt;200% "baja" · &gt;350% "alta"</td></tr>
 <tr><td>Desviación brix mezclado vs. esperado</td><td>≤ 0.8 °Bx</td><td>&gt;0.8 °Bx "brix desviado"</td></tr>
 <tr><td>Jugo perdido en fibra del bagazo</td><td>&lt; 35–40%</td><td>&gt;40% "jugo perdido alto"</td></tr>
 </tbody>
@@ -148,7 +155,7 @@
 <div class="faq-list">
 <div class="faq-item"><h3>¿Cuál es la extracción de Pol normal en un ingenio azucarero?</h3><p>Tándems bien mantenidos operan entre 94% y 97%; por debajo de 94% suele indicar desgaste de mazas, imbibición insuficiente o mala preparación de caña.</p></div>
 <div class="faq-item"><h3>¿Qué diferencia hay entre extracción de Pol y extracción reducida?</h3><p>La extracción reducida normaliza el resultado a 12.5% de fibra en caña, permitiendo comparar tándems de distintas variedades/zafras en igualdad de condiciones (fórmula de Noel Deerr, recogida por Hugot).</p></div>
-<div class="faq-item"><h3>¿Cómo afecta la imbibición % fibra a la extracción?</h3><p>El rango eficiente típico es 200–300 % sobre fibra; por debajo diluye mal el jugo residual del bagazo y por encima sobrecarga la evaporación sin una ganancia proporcional de extracción.</p></div>
+<div class="faq-item"><h3>¿Cómo afecta la imbibición % fibra a la extracción?</h3><p>El rango eficiente típico es 200–300 % sobre fibra; por debajo diluye mal el jugo residual del bagazo y por encima la ganancia de extracción se reduce (Rein la ve útil hasta cerca de 350 %) y carga más la evaporación.</p></div>
 <div class="faq-item"><h3>¿Por qué mi brix de jugo mezclado real difiere del esperado?</h3><p>Una desviación mayor a 0.8 °Bx frente al valor calculado por dilución suele señalar fugas, mala distribución de agua de imbibición o error de muestreo.</p></div>
 </div>
 
@@ -157,10 +164,26 @@
 </div>
 
 <script>
-var LBL = {"fibra": "Fibra", "agua": "Agua de imbibición", "bagazo": "Bagazo % caña", "jugoPerdido": "Jugo perdido % fibra", "brixEsperado": "Brix mezclado esperado", "tchPie": "Carga por pie de maza", "uTchPie": "t/h·pie", "avImbBaja": "Imbibición baja ({0} % fibra, < 200 %): riesgo de pérdida de extracción.", "avImbAlta": "Imbibición alta ({0} % fibra, > 300 %): riesgo de sobrecarga térmica en evaporadores.", "avBrixDesv": "Brix mezclado ({0}) se desvía del esperado ({1}) por más de 0.8: revisa el flujómetro de agua o fugas en tanques.", "avJugoAlto": "Jugo perdido % fibra elevado ({0}, > 40): revisa el trabajo mecánico o la preparación de caña.", "avBagazoImposible": "Bagazo/caña de {0} % es imposible (el bagazo siempre pesa menos que la caña): revisa los datos de fibra en caña y en bagazo, pueden estar invertidos.", "avExtraccionBaja": "Extracción de Pol baja ({0} %, < 90): revisa la preparación de caña, el trabajo de los molinos o los datos de fibra/Pol cargados.", "avDatosIncompatibles": "La extracción calculada sale {0} %, fuera de 0–100 %: revisa el Pol y la fibra de caña y de bagazo; pueden estar invertidos o mal cargados."};
+var LBL = {"fibra": "Fibra", "agua": "Agua de imbibición", "bagazo": "Bagazo % caña", "jugoPerdido": "Jugo perdido % fibra", "brixEsperado": "Brix mezclado esperado", "tchPie": "Carga por pie de maza", "uTchPie": "t/h·pie", "avImbBaja": "Imbibición baja ({0} % fibra, < 200 %): riesgo de pérdida de extracción.", "avImbAlta": "Imbibición alta ({0} % fibra, > 350 %): poca ganancia de extracción y más carga en los evaporadores.", "avBrixDesv": "Brix mezclado ({0}) se desvía del esperado ({1}) por más de 0.8: revisa el flujómetro de agua o fugas en tanques.", "avJugoAlto": "Jugo perdido % fibra elevado ({0}, > 40): revisa el trabajo mecánico o la preparación de caña.", "avBagazoImposible": "Bagazo/caña de {0} % es imposible (el bagazo siempre pesa menos que la caña): revisa los datos de fibra en caña y en bagazo, pueden estar invertidos.", "avExtraccionBaja": "Extracción de Pol baja ({0} %, < 90): revisa la preparación de caña, el trabajo de los molinos o los datos de fibra/Pol cargados.", "avDatosIncompatibles": "La extracción calculada sale {0} %, fuera de 0–100 %: revisa el Pol y la fibra de caña y de bagazo; pueden estar invertidos o mal cargados.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_pol": "Revisa la Pol: {0} % no es posible, el máximo es 100 %.", "av_pol_fibra": "Revisa los datos: los sólidos disueltos y la fibra suman {0} % y no pueden pasar de 100 %.", "base_brix": "(base Brix)", "base_pol": "(base Pol)"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -172,9 +195,11 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 
 function calcMolienda(){
   var tch=n('ml_tch'),polc=n('ml_polc'),fibc=n('ml_fibc'),polb=n('ml_polb'),fibb=n('ml_fibb'),
-      bxp=n('ml_bxp'),polp=n('ml_polp'),bxm=n('ml_bxm'),imb=n('ml_imb'),maza=n('ml_maza');
+      bxp=n('ml_bxp'),polp=n('ml_polp'),bxm=n('ml_bxm'),imb=n('ml_imb'),maza=n('ml_maza'),bxb=n('ml_bxb');
   var invalido=!(tch>0)||!(fibc>0)||fibc>=100||!(fibb>0)||fibb>100||!(polc>0)||!(maza>0)||!ok(polb)||polb<0||!ok(imb)||imb<0;
   if(invalido){["ml_ext","ml_extr","ml_imbf"].forEach(function(id){set(id,'—')});tabla('ml_det',[]);aviso('ml_w',null);return}
+  var err=polc>100?pon(LBL.av_rango_pol,f(polc,1)):(polc+fibc>100?pon(LBL.av_pol_fibra,f(polc+fibc,1)):(polb+fibb>100?pon(LBL.av_pol_fibra,f(polb+fibb,1)):(bxb+fibb>100?pon(LBL.av_pol_fibra,f(bxb+fibb,1)):null)));
+  if(err){["ml_ext","ml_extr","ml_imbf"].forEach(function(id){set(id,'—')});tabla('ml_det',[]);aviso('ml_w',err);return}
   var fibraTh=tch*(fibc/100);
   var imbFibra=(imb/fibc)*100;
   var aguaH=tch*(imb/100);
@@ -182,8 +207,9 @@ function calcMolienda(){
   var extPol=100-((polb*fibc)/(fibb*polc))*100;
   // Noel Deerr: perdida reducida a 12.5 % de fibra = (100-E)(100-F)/(7F).
   var extRed=100-((100-extPol)*(100-fibc)/(7*fibc));
-  var hayPolP=polp>0;
-  var jugoPerdido=hayPolP?(polb*100*100)/(polp*fibb):0;
+  // Jugo perdido: base Brix (Rein 2012, ec. 5.7) si hay Brix del bagazo; si no, base Pol.
+  var baseBx=bxb>0&&bxp>0,hayJP=baseBx||polp>0;
+  var jugoPerdido=baseBx?(bxb*100*100)/(bxp*fibb):(hayJP?(polb*100*100)/(polp*fibb):0);
   // Estimacion orientativa por dilucion en base 100 de cana, no un balance medido.
   var hayBxp=bxp>0,bxmEsperado=hayBxp?bxp*(1-(imb/(100+imb))):NaN;
   var tchPie=tch/maza;
@@ -196,7 +222,7 @@ function calcMolienda(){
     [LBL.fibra,f(fibraTh,2)+" t/h"],
     [LBL.agua,f(aguaH,2)+" t/h"],
     [LBL.bagazo,f(bagCana,2)+" %"],
-    [LBL.jugoPerdido, hayPolP?(f(jugoPerdido,2)+" %"):"—"],
+    [LBL.jugoPerdido+" "+(baseBx?LBL.base_brix:LBL.base_pol), hayJP?(f(jugoPerdido,2)+" %"):"—"],
     [LBL.brixEsperado, hayBxp?(f(bxmEsperado,2)+" °Bx"):"—"],
     [LBL.tchPie,f(tchPie,2)+" "+LBL.uTchPie]
   ]);
@@ -204,14 +230,14 @@ function calcMolienda(){
   if(bagCana>100)avisos.push(LBL.avBagazoImposible.replace('{0}',f(bagCana,1)));
   if(extPol<90)avisos.push(LBL.avExtraccionBaja.replace('{0}',f(extPol,1)));
   if(imbFibra<200)avisos.push(LBL.avImbBaja.replace('{0}',f(imbFibra,1)));
-  if(imbFibra>300)avisos.push(LBL.avImbAlta.replace('{0}',f(imbFibra,1)));
+  if(imbFibra>350)avisos.push(LBL.avImbAlta.replace('{0}',f(imbFibra,1)));
   if(hayBxp&&bxm>0&&Math.abs(bxm-bxmEsperado)>0.8)avisos.push(LBL.avBrixDesv.replace('{0}',f(bxm,1)).replace('{1}',f(bxmEsperado,1)));
-  if(hayPolP&&jugoPerdido>40)avisos.push(LBL.avJugoAlto.replace('{0}',f(jugoPerdido,1)));
+  if(hayJP&&jugoPerdido>40)avisos.push(LBL.avJugoAlto.replace('{0}',f(jugoPerdido,1)));
   aviso('ml_w', avisos.length?avisos.join("\n\n"):null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#ml_tch,#ml_polc,#ml_fibc,#ml_polb,#ml_fibb,#ml_bxp,#ml_polp,#ml_bxm,#ml_imb,#ml_maza").forEach(function(e){
+document.querySelectorAll("#ml_tch,#ml_polc,#ml_fibc,#ml_polb,#ml_fibb,#ml_bxp,#ml_polp,#ml_bxm,#ml_imb,#ml_maza,#ml_bxb").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcMolienda);
   e.addEventListener("change",calcMolienda);

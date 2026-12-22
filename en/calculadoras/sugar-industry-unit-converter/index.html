@@ -115,6 +115,11 @@
 
 <aside class="app-cta"><div><strong>Using it at the mill?</strong><span>This calculator and 13 more, offline, in the SugarPlantCalc Android app.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dconv_en" rel="noopener" target="_blank">Get it on Google Play</a></aside>
 
+<h2>How this calculation works</h2>
+<p><strong>What it calculates:</strong> Converts a value from one unit to the others in its group.</p>
+<p><strong>How it calculates it:</strong> Value × factor of the source unit / factor of the target unit. °F = °C × 9/5 + 32. mg/L = ppm × density in kg/L.</p>
+<p><strong>Keep in mind:</strong> ppm is mg per kg. For pressure, do not mix gauge with absolute.</p>
+
 <h2>Theoretical background and formulas</h2>
 <h3>Linear factor conversion</h3>
 <div class="formula-block">\[V_{target} = V_{source} \times \frac{f_{source}}{f_{target}}\]</div>
@@ -150,10 +155,26 @@
 </div>
 
 <script>
-var LBL = {"u_kpa": "kPa", "u_bar": "bar", "u_psi": "psi", "u_kgcm2": "kg/cm²", "u_mmhg": "mmHg", "u_ls": "L/s", "u_m3h": "m³/h", "u_gpm": "gpm", "u_kg": "kg", "u_t": "t", "u_lb": "lb", "u_l": "L", "u_m3": "m³", "u_gal": "gal (US)", "u_pct": "%", "u_ppm": "ppm", "u_mgl": "mg/L", "u_kj": "kJ", "u_kcal": "kcal", "u_btu": "BTU", "u_kw": "kW", "u_hp": "HP", "u_uscm": "µS/cm", "u_mscm": "mS/cm", "u_cp": "cP", "u_pas": "Pa·s", "u_inhg": "inHg"};
+var LBL = {"u_kpa": "kPa", "u_bar": "bar", "u_psi": "psi", "u_kgcm2": "kg/cm²", "u_mmhg": "mmHg", "u_ls": "L/s", "u_m3h": "m³/h", "u_gpm": "gpm", "u_kg": "kg", "u_t": "t", "u_lb": "lb", "u_l": "L", "u_m3": "m³", "u_gal": "gal (US)", "u_pct": "%", "u_ppm": "ppm", "u_mgl": "mg/L", "u_kj": "kJ", "u_kcal": "kcal", "u_btu": "BTU", "u_kw": "kW", "u_hp": "HP", "u_uscm": "µS/cm", "u_mscm": "mS/cm", "u_cp": "cP", "u_pas": "Pa·s", "u_inhg": "inHg", "coma_pregunta": "Did you mean {0} or {1}?"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -194,6 +215,7 @@ function calcConversion(){
   var filas;
   if(cat.esp==='temp'){
     var c=cat.unidades[idx].c==='°F'?(val-32)*5/9:val;
+    if(c<-273.15)c=NaN; // por debajo del cero absoluto
     filas=cat.unidades.map(function(u){var v=u.c==='°F'?c*9/5+32:c;return[u.c,f(v,2)]});
   } else if(cat.esp==='conc'){
     // Sin densidad valida no se inventa 1.0: mg/L queda sin valor.
@@ -202,6 +224,7 @@ function calcConversion(){
     if(cat.unidades[idx].k===LBL.u_pct)ppm=val*10000;
     else if(cat.unidades[idx].k===LBL.u_mgl)ppm=val/d;
     else ppm=val;
+    if(ppm<0||ppm>1e6)ppm=NaN; // menos de 0 o mas de 100 %
     filas=cat.unidades.map(function(u){
       var v=u.k===LBL.u_pct?ppm/10000:(u.k===LBL.u_mgl?ppm*d:ppm);
       return[u.k,fA(v,2)];

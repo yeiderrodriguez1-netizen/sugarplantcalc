@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/pt/calculadoras/calculadora-dosagem-alfa-amilase-caldo/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "Que nível de amido no caldo é considerado elevado?", "acceptedAnswer": { "@type": "Answer", "text": "Acima de 500 ppm é considerado amido elevado, com risco de alta viscosidade em xarope e massas cozidas, e possível rejeição de qualidade no açúcar comercial por turbidez." } },
-        { "@type": "Question", "name": "Qual é a temperatura ótima para dosar alfa-amilase?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do produto. A calculadora usa 75–98 °C como perfil de trabalho das alfa-amilases termoestáveis: abaixo disso o amido não gelatiniza por completo e acima aumenta o risco de inativação. Confirme a temperatura na ficha técnica da enzima utilizada." } },
+        { "@type": "Question", "name": "Qual é a temperatura ótima para dosar alfa-amilase?", "acceptedAnswer": { "@type": "Answer", "text": "Depende do produto. A calculadora usa 75–90 °C como perfil de trabalho das alfa-amilases termoestáveis: abaixo disso o amido não gelatiniza por completo e acima aumenta o risco de inativação. Confirme a temperatura na ficha técnica da enzima utilizada." } },
         { "@type": "Question", "name": "Onde a alfa-amilase é normalmente dosada no processo?", "acceptedAnswer": { "@type": "Answer", "text": "Com alfa-amilases termoestáveis, a prática estudada por Eggleston é adicioná-la no último ou no penúltimo corpo da evaporação, onde a temperatura e o tempo de residência favorecem a hidrólise do amido. O ponto adequado depende do produto: siga a recomendação da ficha técnica." } },
         { "@type": "Question", "name": "O que acontece se o tempo de residência for muito baixo mesmo com a temperatura correta?", "acceptedAnswer": { "@type": "Answer", "text": "Com menos de 5 minutos de contato a hidrólise do amido é incompleta mesmo na temperatura ótima; a calculadora marca \"tempo de residência muito baixo\" nesse caso." } }
       ]
@@ -92,7 +92,8 @@
     <div class="grid">
       <div><label for="am_flujo">Vazão de caldo (t/h)</label><input id="am_flujo" value="450" inputmode="decimal"></div>
       <div><label for="am_alm">Amido no caldo (ppm)</label><input id="am_alm" value="150" inputmode="decimal"></div>
-      <div class="full"><label for="am_temp">Temperatura do caldo (°C)</label><input id="am_temp" value="88" inputmode="decimal"></div>
+      <div><label for="am_temp">Temperatura do caldo (°C)</label><input id="am_temp" value="88" inputmode="decimal"></div>
+      <div><label for="am_hd">Horas de moagem / dia</label><input id="am_hd" value="24" inputmode="decimal"></div>
     </div>
   </div>
   <div class="sec"><h3>Enzima alfa-amilase</h3>
@@ -114,12 +115,18 @@
 
 <aside class="app-cta"><div><strong>Usa na usina?</strong><span>Esta calculadora e mais 13, sem conexão, no app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dam_pt" rel="noopener" target="_blank">Baixar no Google Play</a></aside>
 
+<h2>Como funciona este cálculo</h2>
+<p><strong>O que calcula:</strong> Quanta alfa-amilase você precisa e a que vazão vai a bomba.</p>
+<p><strong>Como calcula:</strong> Vazão (t/h) × dose (ppm) = g/h. Dividido pela densidade e pela diluição dá os L/h da bomba. Exemplo: 450 × 12 = 5400 g/h; são 4.70 L/h de produto, ou 58.7 L/h a 8 %.</p>
+<p><strong>Leve em conta:</strong> A dose depende da atividade do produto: siga a ficha técnica. O tipo termoestável resiste até uns 90 °C; outros tipos deixam de servir a uns 60 °C.</p>
+<p><strong>Fonte:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): págs. 366–367, tipos de amilase e temperatura.</p>
+
 <h2>Fundamento teórico e fórmulas</h2>
 <h3>Consumo de enzima</h3>
 <div class="formula-block">\[Enzima_{g/h} = Vazão_{caldo}\,(t/h) \times Dose_{alvo}\,(ppm)\]</div>
 <h3>Vazão da bomba dosadora (enzima diluída)</h3>
 <div class="formula-block">\[Q_{bomba}\,(L/h) = \frac{Enzima_{g/h}/\rho_{enzima}}{1000 \times (Diluição_{\%}/100)}\]</div>
-<p>A calculadora usa um perfil de trabalho de 75–98 °C, típico das alfa-amilases termoestáveis, para alertar sobre temperaturas fora da faixa. É um perfil configurado, não um dado universal: cada produto tem sua própria curva de atividade, então confirme a dose, a temperatura e o tempo de contato com a ficha do produto e os ensaios da usina (Eggleston).</p>
+<p>A calculadora usa um perfil de trabalho de 75–90 °C, típico das alfa-amilases termoestáveis, para alertar sobre temperaturas fora da faixa. É um perfil configurado, não um dado universal: cada produto tem sua própria curva de atividade, então confirme a dose, a temperatura e o tempo de contato com a ficha do produto e os ensaios da usina (Eggleston).</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (amido e seu controle enzimático); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (amido e filtrabilidade).</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
@@ -127,7 +134,7 @@
 <thead><tr><th>KPI</th><th>Faixa típica</th><th>Alerta</th></tr></thead>
 <tbody>
 <tr><td>Amido no caldo</td><td>&lt; 500 ppm</td><td>&gt;500 ppm "amido elevado"</td></tr>
-<tr><td>Temperatura de reação</td><td>75 °C – 98 °C (perfil configurado)</td><td>&gt;98 °C "temperatura alta" · &lt;75 °C "temperatura baixa"</td></tr>
+<tr><td>Temperatura de reação</td><td>75 °C – 90 °C (perfil configurado)</td><td>&gt;90 °C "temperatura alta" · &lt;75 °C "temperatura baixa"</td></tr>
 <tr><td>Tempo de residência</td><td>≥ 5 min</td><td>&lt;5 min "tempo de residência muito baixo"</td></tr>
 <tr><td>Temperatura fora da faixa + tempo baixo</td><td>Ambas as condições ao mesmo tempo</td><td>"dupla falha": a enzima provavelmente não funciona</td></tr>
 </tbody>
@@ -136,7 +143,7 @@
 <h2>Perguntas frequentes</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>Que nível de amido no caldo é considerado elevado?</h3><p>Acima de 500 ppm é considerado amido elevado, com risco de alta viscosidade em xarope e massas cozidas, e possível rejeição de qualidade no açúcar comercial por turbidez.</p></div>
-<div class="faq-item"><h3>Qual é a temperatura ótima para dosar alfa-amilase?</h3><p>Depende do produto. A calculadora usa 75–98 °C como perfil de trabalho das alfa-amilases termoestáveis: abaixo disso o amido não gelatiniza por completo e acima aumenta o risco de inativação. Confirme a temperatura na ficha técnica da enzima utilizada.</p></div>
+<div class="faq-item"><h3>Qual é a temperatura ótima para dosar alfa-amilase?</h3><p>Depende do produto. A calculadora usa 75–90 °C como perfil de trabalho das alfa-amilases termoestáveis: abaixo disso o amido não gelatiniza por completo e acima aumenta o risco de inativação. Confirme a temperatura na ficha técnica da enzima utilizada.</p></div>
 <div class="faq-item"><h3>Onde a alfa-amilase é normalmente dosada no processo?</h3><p>Com alfa-amilases termoestáveis, a prática estudada por Eggleston é adicioná-la no último ou no penúltimo corpo da evaporação, onde a temperatura e o tempo de residência favorecem a hidrólise do amido. O ponto adequado depende do produto: siga a recomendação da ficha técnica.</p></div>
 <div class="faq-item"><h3>O que acontece se o tempo de residência for muito baixo mesmo com a temperatura correta?</h3><p>Com menos de 5 minutos de contato a hidrólise do amido é incompleta mesmo na temperatura ótima; a calculadora marca "tempo de residência muito baixo" nesse caso.</p></div>
 </div>
@@ -146,10 +153,26 @@
 </div>
 
 <script>
-var LBL = {"almidonJugo": "Amido no caldo", "mlMin": "mL/min", "avAlmidonAlto": "Amido elevado ({0} ppm, > 500): risco de alta viscosidade e rejeição de qualidade no açúcar comercial.", "avDobleFalla": "Temperatura ({0} °C) fora do ótimo E tempo de residência baixo ({1} min) ao mesmo tempo: a enzima provavelmente não está funcionando. Revise ambas as condições.", "avTempAlta": "Temperatura alta ({0} °C, > 98): risco de inativação térmica.", "avTempBaja": "Temperatura baixa ({0} °C, < 75): o amido não gelifica totalmente.", "avResidenciaBaja": "Tempo de residência muito baixo ({0} min, < 5)."};
+var LBL = {"almidonJugo": "Amido no caldo", "mlMin": "mL/min", "avAlmidonAlto": "Amido elevado ({0} ppm, > 500): risco de alta viscosidade e rejeição de qualidade no açúcar comercial.", "avDobleFalla": "Temperatura ({0} °C) fora do ótimo E tempo de residência baixo ({1} min) ao mesmo tempo: a enzima provavelmente não está funcionando. Revise ambas as condições.", "avTempAlta": "Temperatura alta ({0} °C, > 90): risco de inativação térmica.", "avTempBaja": "Temperatura baixa ({0} °C, < 75): o amido não gelifica totalmente.", "avResidenciaBaja": "Tempo de residência muito baixo ({0} min, < 5).", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_densidad": "Verifique a densidade: {0} está fora do possível ({1}–{2} kg/L)."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -159,11 +182,13 @@ function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
+function errDens(d,a,b){return (d>0&&(d<a||d>b))?pon(LBL.av_rango_densidad,f(d,3),f(a,1),f(b,1)):null}
+function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct,horas){
   if(!(flujoTh>0)||!ok(sustratoPpm)||sustratoPpm<0||!ok(dosisPpm)||dosisPpm<0||!(densEnz>0)||!pct(dilucionPct))return{valida:false};
+  var err=errDens(densEnz,0.8,2.2);if(err)return{valida:false,error:err};
   var sustratoKgH=(flujoTh*sustratoPpm)/1000;
   var enzGH=flujoTh*dosisPpm;
-  var enzKgDia=(enzGH*24)/1000;
+  var enzKgDia=horasOk(horas)?enzGH*horas/1000:NaN;
   var enzMlMin=(enzGH/densEnz)/60;
   var enzLH=(enzGH/densEnz)/1000;
   var caudalBombaLH=enzLH/(dilucionPct/100);
@@ -172,7 +197,7 @@ function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
 function avisosAmilasa(almidon,temp,tr){
   var avisos=[];
   if(almidon>500)avisos.push(LBL.avAlmidonAlto.replace('{0}',f(almidon,0)));
-  var tempAlta=temp>98,tempBaja=temp<75,tiempoBajo=tr<5;
+  var tempAlta=temp>90,tempBaja=temp<75,tiempoBajo=tr<5;
   if((tempAlta&&tiempoBajo)||(tempBaja&&tiempoBajo)){
     avisos.push(LBL.avDobleFalla.replace('{0}',f(temp,1)).replace('{1}',f(tr,1)));
   } else {
@@ -184,17 +209,17 @@ function avisosAmilasa(almidon,temp,tr){
 }
 function calcAmilasa(){
   var flujo=n('am_flujo'),alm=n('am_alm'),dosis=n('am_dosis'),dens=n('am_dens'),dil=n('am_dil'),temp=n('am_temp'),tr=n('am_tr');
-  var r=calcEnzima(flujo,alm,dosis,dens,dil);
+  var r=calcEnzima(flujo,alm,dosis,dens,dil,n('am_hd'));
   set('am_bomba', r.valida?f(r.caudalBombaLH,3):"—");
   set('am_gh', r.valida?f(r.enzGH,1):"—");
   set('am_kgd', r.valida?f(r.enzKgDia,2):"—");
   tabla('am_det', r.valida?[[LBL.almidonJugo,f(r.sustratoKgH,2)+" kg/h"],[LBL.mlMin,f(r.enzMlMin,2)]]:[]);
-  var avisos=avisosAmilasa(alm,temp,tr);
+  var avisos=(r.error?[r.error]:[]).concat(avisosAmilasa(alm,temp,tr));
   aviso('am_w', avisos.length?avisos.join("\n\n"):null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#am_flujo,#am_alm,#am_temp,#am_dosis,#am_dens,#am_dil,#am_tr").forEach(function(e){
+document.querySelectorAll("#am_flujo,#am_alm,#am_temp,#am_dosis,#am_dens,#am_dil,#am_tr,#am_hd").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcAmilasa);
   e.addEventListener("change",calcAmilasa);

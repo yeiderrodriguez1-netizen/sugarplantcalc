@@ -101,7 +101,8 @@
   <div class="sec"><h3>Acceptance criteria</h3>
     <div class="grid">
       <div><label for="j_vmin">Minimum settling rate (cm/min)</label><input id="j_vmin" value="12" inputmode="decimal"></div>
-      <div><label for="j_tobj">Maximum turbidity</label><input id="j_tobj" value="20" inputmode="decimal"></div>
+      <div><label for="j_vmax">Maximum rate (cm/min)</label><input id="j_vmax" value="17" inputmode="decimal"></div>
+      <div class="full"><label for="j_tobj">Maximum turbidity</label><input id="j_tobj" value="20" inputmode="decimal"></div>
       <div class="full"><label for="j_un">Turbidity unit</label><select id="j_un"><option value="IU" selected>IU (ICUMSA)</option><option value="NTU">NTU</option></select></div>
     </div>
     <p class="nota">A jar only counts if it meets both conditions. Settling rate warns early (it depends on Brix, temperature and pH); turbidity evaluates the final result, when no correction is possible any more. Use your laboratory method's unit and your mill's target: each unit (IU or NTU) keeps its own series of readings.</p>
@@ -121,6 +122,12 @@
 
 <aside class="app-cta"><div><strong>Using it at the mill?</strong><span>This calculator and 13 more, offline, in the SugarPlantCalc Android app.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Djarras_en" rel="noopener" target="_blank">Get it on Google Play</a></aside>
 
+<h2>How this calculation works</h2>
+<p><strong>What it calculates:</strong> Which flocculant dose gives the clearest juice with good settling.</p>
+<p><strong>How it calculates it:</strong> A jar is valid only if it meets the minimum rate and the maximum turbidity. Among those, the lowest turbidity wins; if tied, the lowest dose. mL per jar = grams of juice × ppm / 1000 / (g/L). Example: 1014 × 1 / 1000 / 0.5 = 2.03 mL.</p>
+<p><strong>Keep in mind:</strong> The default limits of 12 and 17 cm/min are a plant criterion for the reading at minute 1. Change them to those of your clarifier.</p>
+<p><strong>Source:</strong> P. Rein, Cane Sugar Engineering (Spanish ed., 2012): p. 274, settling method; its example uses 20 cm/min.</p>
+
 <h2>Theoretical background and formulas</h2>
 <h3>Selecting the optimal jar</h3>
 <div class="formula-block">\[v_i = \frac{\Delta h_{interface,i}\,(cm)}{t_{reading}\,(min)} \qquad \text{candidate: } v_i \ge v_{min} \ \text{and} \ T_i \le T_{max}\]</div>
@@ -135,7 +142,7 @@
 <tbody>
 <tr><td>Minimum complete jars</td><td>≥ 2 (dose, turbidity and interface)</td><td>&lt;2: no recommendation</td></tr>
 <tr><td>Minimum settling velocity</td><td>12 cm/min (adjustable)</td><td>Below it: the jar does not qualify</td></tr>
-<tr><td>High settling velocity</td><td>&gt; 17 cm/min</td><td>Possible flocculant overdose</td></tr>
+<tr><td>High settling velocity</td><td>&gt; 17 cm/min (editable)</td><td>Possible flocculant overdose</td></tr>
 <tr><td>Sludge volume (30 min)</td><td>For reference</td><td>Does not rule out jars</td></tr>
 <tr><td>Optimal dose at the tested edge</td><td>—</td><td>If it is the highest or lowest dose in the series → "repeat expanding the range"</td></tr>
 <tr><td>Reference maximum turbidity</td><td>20 IU (ICUMSA) or 45 NTU</td><td>Plant criterion, adjustable by mill and method</td></tr>
@@ -155,10 +162,26 @@
 </div>
 
 <script>
-var LBL = {"jarra": "Jar {0}", "ppm": "ppm", "interfaz": "Interface cm", "lodo": "Mud %", "turbidez": "Turbidity", "pocasJarras": "Record dose, turbidity and interface drop (with a positive reading time) for at least two jars to get a recommendation.", "bordeSuperior": "The chosen jar is the highest dose: the optimum may lie above the tested range. Repeat the series with higher doses.", "bordeInferior": "The chosen jar is the lowest dose: the optimum may lie below. Repeat the series with lower doses.", "g1": "1. Solution", "g1v": "Prepare the flocculant solution and let it mature for 30 to 60 minutes before using it; without that resting time the polymer does not flocculate well.", "g2": "2. Juice", "g2v": "Take the limed juice sample at the clarifier inlet, before dosing the flocculant and at process temperature (100–105 °C). Make sure the flow is representative, avoiding areas of low circulation or settling, and keep the sample hot throughout the test: if it cools, the settling rate changes.", "g3": "3. Dose", "g3v": "Add the indicated volume to each jar with a dispenser, under rapid stirring (100 rpm) for 10 s.", "g4": "4. Flocculation", "g4v": "Reduce to 20–30 rpm for 1 min and stop stirring.", "g5": "5. Settling rate", "g5v": "Measure the interface drop at minute 1.", "g6": "6. Mud", "g6v": "Read the mud volume at 30 minutes, once settling has finished. It is a reference figure, not an acceptance criterion: it neither rejects nor approves a jar. Other references read at 1, 3 and 5 min, but that measures compaction, not final volume.", "g7": "7. Turbidity", "g7v": "Measure the turbidity of the supernatant in ICUMSA units (IU). The 20 IU target is a plant criterion, not a published standard: adjust it to your mill.", "densidadUsada": "Density used", "densidadUsadaV": "{0} kg/m³ · mass per jar {1} g", "ejemplo3ppm": "Example at 3 ppm", "ejemplo3ppmV": "{0} mL of test solution per jar", "jEstSinDatos": "No data", "jEstFaltaInt": "Interface missing", "jEstCumple": "Meets both", "jEstLentaTurbia": "Slow and turbid", "jEstLenta": "Slow", "jEstTurbAlta": "High turbidity", "cDetalleCercana": " Jar {0} is the closest: {1} {2} against a target of {3}, and {4} cm/min against a minimum of {5}. Repeat the series around {6} ppm.", "cNingunaAmbas": "No jar meets the criteria: best settling rate is {0} cm/min (minimum {1}) and best turbidity {2} {3} (target {4}).", "cNingunaVel": "No jar reaches {0} cm/min; the fastest gets to {1} cm/min.", "cNingunaTurb": "No jar goes below {0} {1}; the cleanest stays at {2} {1}.", "cOptima": "Jar {0}: {1} {2} · {3} cm/min settling", "cOptimaLodo": " · {0} % mud", "aSobredosisVel": "The chosen jar settles at {0} cm/min, above the {1} cm/min of the range. This usually means overdosing: try lowering the dose and check that turbidity holds.", "aUnicaCandidata": "Only one jar meets both conditions. The choice is fragile: repeat the series with doses around {0} ppm to confirm it.", "aAguasArriba": "Slow settling and turbid juice at the same time: the fault is upstream. Check pH, temperature, mixed juice Brix, lime quality and flow stability before moving the flocculant dose any further.", "aFlocInadecuado": "The floc settles well but the supernatant stays milky: the polymer forms a fast floc with a poor result. Consider changing product, and check overdosing, mud reflocculation and filter mud extraction.", "aSubdosis": "The juice comes out clean but the floc settles slowly: check polymer ageing (30–60 min) and try increasing the dose.", "montajeInvalido": "Enter a positive sample volume and test-solution concentration before comparing the jars."};
+var LBL = {"jarra": "Jar {0}", "ppm": "ppm", "interfaz": "Interface cm", "lodo": "Mud %", "turbidez": "Turbidity", "pocasJarras": "Record dose, turbidity and interface drop (with a positive reading time) for at least two jars to get a recommendation.", "bordeSuperior": "The chosen jar is the highest dose: the optimum may lie above the tested range. Repeat the series with higher doses.", "bordeInferior": "The chosen jar is the lowest dose: the optimum may lie below. Repeat the series with lower doses.", "g1": "1. Solution", "g1v": "Prepare the flocculant solution and let it mature for 30 to 60 minutes before using it; without that resting time the polymer does not flocculate well.", "g2": "2. Juice", "g2v": "Take the limed juice sample at the clarifier inlet, before dosing the flocculant and at process temperature (100–105 °C). Make sure the flow is representative, avoiding areas of low circulation or settling, and keep the sample hot throughout the test: if it cools, the settling rate changes.", "g3": "3. Dose", "g3v": "Add the indicated volume to each jar with a dispenser, under rapid stirring (100 rpm) for 10 s.", "g4": "4. Flocculation", "g4v": "Reduce to 20–30 rpm for 1 min and stop stirring.", "g5": "5. Settling rate", "g5v": "Measure the interface drop at minute 1.", "g6": "6. Mud", "g6v": "Read the mud volume at 30 minutes, once settling has finished. It is a reference figure, not an acceptance criterion: it neither rejects nor approves a jar. Other references read at 1, 3 and 5 min, but that measures compaction, not final volume.", "g7": "7. Turbidity", "g7v": "Measure the turbidity of the supernatant in ICUMSA units (IU). The 20 IU target is a plant criterion, not a published standard: adjust it to your mill.", "densidadUsada": "Density used", "densidadUsadaV": "{0} kg/m³ · mass per jar {1} g", "ejemplo3ppm": "Example at 3 ppm", "ejemplo3ppmV": "{0} mL of test solution per jar", "jEstSinDatos": "No data", "jEstFaltaInt": "Interface missing", "jEstCumple": "Meets both", "jEstLentaTurbia": "Slow and turbid", "jEstLenta": "Slow", "jEstTurbAlta": "High turbidity", "cDetalleCercana": " Jar {0} is the closest: {1} {2} against a target of {3}, and {4} cm/min against a minimum of {5}. Repeat the series around {6} ppm.", "cNingunaAmbas": "No jar meets the criteria: best settling rate is {0} cm/min (minimum {1}) and best turbidity {2} {3} (target {4}).", "cNingunaVel": "No jar reaches {0} cm/min; the fastest gets to {1} cm/min.", "cNingunaTurb": "No jar goes below {0} {1}; the cleanest stays at {2} {1}.", "cOptima": "Jar {0}: {1} {2} · {3} cm/min settling", "cOptimaLodo": " · {0} % mud", "aSobredosisVel": "The chosen jar settles at {0} cm/min, above your limit of {1} cm/min. It may be an overdose: try a lower dose and check that turbidity holds. If the juice stays clear, it may be normal for your clarifier.", "aUnicaCandidata": "Only one jar meets both conditions. The choice is fragile: repeat the series with doses around {0} ppm to confirm it.", "aAguasArriba": "Slow settling and turbid juice at the same time: the fault is upstream. Check pH, temperature, mixed juice Brix, lime quality and flow stability before moving the flocculant dose any further.", "aFlocInadecuado": "The floc settles well but the supernatant stays milky: the polymer forms a fast floc with a poor result. Consider changing product, and check overdosing, mud reflocculation and filter mud extraction.", "aSubdosis": "The juice comes out clean but the floc settles slowly: check polymer ageing (30–60 min) and try increasing the dose.", "montajeInvalido": "Enter positive values for sample volume, test solution concentration, minimum rate and maximum turbidity before comparing the jars.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_temp": "Check the temperature: {0} °C is outside 0–110 °C.", "c_lodo_invalido": " The mud % outside 0–100 was not taken into account."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -205,16 +228,18 @@ function construirJarras(){
   });
 }
 
+function errTemp(t){return (ok(t)&&(t<0||t>110))?pon(LBL.av_rango_temp,f(t,1)):null}
 function calcJarras(){
   var V=n('j_v'),cs=n('j_cs'),bx=n('j_bx'),tC=n('j_t'),tm=n('j_tm'),VEL_MIN=n('j_vmin'),TURB_OBJ=n('j_tobj');
-  var VEL_MAX=17,UNI_TXT=UNI;
+  var VEL_MAX=n('j_vmax'),UNI_TXT=UNI,errT=errTemp(tC),lodoMalo=false;
   var rho=rhoJugo(bx,tC);
   var masaG=V*rho/1000;
   // Hallazgo 01: sin volumen, sin concentracion o sin criterios no hay base para comparar.
-  var montajeOk=V>0&&cs>0&&ok(bx)&&ok(tC)&&VEL_MIN>0&&TURB_OBJ>0;
+  var montajeOk=V>0&&cs>0&&ok(bx)&&ok(tC)&&VEL_MIN>0&&TURB_OBJ>0&&!errT;
   var base=[];
   for(var i=1;i<=NJ;i++){
     var ppm=n('j_p'+i),alt=n('j_h'+i),lodo=n('j_l'+i),ntu=n('j_n'+i);
+    if(ok(lodo)&&(lodo<0||lodo>100)){lodoMalo=true;lodo=NaN}
     var mg=masaG*ppm/1000;
     var ml=cs>0?mg/cs:NaN;
     set('j_ml'+i, (montajeOk&&ppm>0)? f(ml,2)+" mL":"—");
@@ -232,7 +257,7 @@ function calcJarras(){
   for(var k=1;k<=NJ;k++){g('j_row'+k).classList.remove("mejor")}
   base.forEach(function(d){set('j_sc'+d.i,d.estLbl)});
 
-  if(!montajeOk){set('j_opt',"—");g('j_com').textContent=LBL.montajeInvalido;aviso('j_w',null);guia(masaG,cs,rho);return}
+  if(!montajeOk){set('j_opt',"—");g('j_com').textContent=errT||LBL.montajeInvalido;aviso('j_w',null);guia(masaG,cs,rho);return}
   // Solo se comparan jarras completas (dosis, turbidez e interfaz con tiempo positivo).
   var validas=base.filter(function(d){return d.valida&&d.hayVel});
   if(validas.length<2){
@@ -276,11 +301,11 @@ function calcJarras(){
   set('j_opt',f(mejor.ppm,2));
   var partes=[tf(LBL.cOptima,mejor.i,f(mejor.ntu,0),UNI_TXT,f(mejor.vel,1))];
   if(mejor.lodo>0)partes.push(tf(LBL.cOptimaLodo,f(mejor.lodo,0)));
-  g('j_com').textContent=partes.join("")+".";
+  g('j_com').textContent=partes.join("")+"."+(lodoMalo?LBL.c_lodo_invalido:"");
 
   var ordenadas=validas.slice().sort(function(a,b){return a.ppm-b.ppm});
   var msg=null;
-  if(mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,f(mejor.vel,1),f(VEL_MAX,0));
+  if(VEL_MAX>VEL_MIN&&mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,f(mejor.vel,1),f(VEL_MAX,0));
   else if(mejor.ppm===ordenadas[ordenadas.length-1].ppm)msg=LBL.bordeSuperior;
   else if(mejor.ppm===ordenadas[0].ppm)msg=LBL.bordeInferior;
   else if(candidatas.length===1)msg=tf(LBL.aUnicaCandidata,f(mejor.ppm,2));
@@ -299,9 +324,9 @@ function guia(masaG,cs,rho){
 }
 
 construirJarras();
-var CAMPOS=["j_v","j_cs","j_bx","j_t","j_tm","j_tl","j_vmin","j_tobj"];
+var CAMPOS=["j_v","j_cs","j_bx","j_t","j_tm","j_tl","j_vmin","j_vmax","j_tobj"];
 g("j_un").addEventListener("change",cambiarUnidad);
-document.querySelectorAll("#j_v,#j_cs,#j_bx,#j_t,#j_tm,#j_tl,#j_vmin,#j_tobj").forEach(function(e){
+document.querySelectorAll("#j_v,#j_cs,#j_bx,#j_t,#j_tm,#j_tl,#j_vmin,#j_vmax,#j_tobj").forEach(function(e){
   e.addEventListener("input",calcJarras);
   e.addEventListener("change",calcJarras);
 });

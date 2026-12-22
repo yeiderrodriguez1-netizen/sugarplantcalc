@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/en/calculadoras/alpha-amylase-dosing-calculator-juice/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "What starch level in juice is considered high?", "acceptedAnswer": { "@type": "Answer", "text": "Above 500 ppm is considered high starch, with risk of high viscosity in syrup and massecuites, and possible commercial sugar quality rejection due to turbidity." } },
-        { "@type": "Question", "name": "What is the optimal temperature for dosing alpha-amylase?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the product. The calculator uses 75–98 °C as the working profile of thermostable alpha-amylases: below it starch does not fully gelatinize and above it the risk of inactivation rises. Check the temperature on the data sheet of the enzyme you use." } },
+        { "@type": "Question", "name": "What is the optimal temperature for dosing alpha-amylase?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on the product. The calculator uses 75–90 °C as the working profile of thermostable alpha-amylases: below it starch does not fully gelatinize and above it the risk of inactivation rises. Check the temperature on the data sheet of the enzyme you use." } },
         { "@type": "Question", "name": "Where is alpha-amylase normally dosed in the process?", "acceptedAnswer": { "@type": "Answer", "text": "With thermostable alpha-amylases, the practice studied by Eggleston is to add it to the last or second-to-last evaporator body, where temperature and residence time favour starch hydrolysis. The right point depends on the product: follow its data sheet." } },
         { "@type": "Question", "name": "What happens if residence time is very low even at the correct temperature?", "acceptedAnswer": { "@type": "Answer", "text": "With less than 5 minutes of contact, starch hydrolysis is incomplete even at optimal temperature; the calculator flags \"very low residence time\" in that case." } }
       ]
@@ -92,7 +92,8 @@
     <div class="grid">
       <div><label for="am_flujo">Juice flow (t/h)</label><input id="am_flujo" value="450" inputmode="decimal"></div>
       <div><label for="am_alm">Starch in juice (ppm)</label><input id="am_alm" value="150" inputmode="decimal"></div>
-      <div class="full"><label for="am_temp">Juice temperature (°C)</label><input id="am_temp" value="88" inputmode="decimal"></div>
+      <div><label for="am_temp">Juice temperature (°C)</label><input id="am_temp" value="88" inputmode="decimal"></div>
+      <div><label for="am_hd">Crushing hours / day</label><input id="am_hd" value="24" inputmode="decimal"></div>
     </div>
   </div>
   <div class="sec"><h3>Alpha-amylase enzyme</h3>
@@ -114,12 +115,18 @@
 
 <aside class="app-cta"><div><strong>Using it at the mill?</strong><span>This calculator and 13 more, offline, in the SugarPlantCalc Android app.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dam_en" rel="noopener" target="_blank">Get it on Google Play</a></aside>
 
+<h2>How this calculation works</h2>
+<p><strong>What it calculates:</strong> How much alpha-amylase you need and the pump flow.</p>
+<p><strong>How it calculates it:</strong> Flow (t/h) × dose (ppm) = g/h. Divided by density and dilution it gives the pump L/h. Example: 450 × 12 = 5400 g/h; that is 4.70 L/h of product, or 58.7 L/h at 8 %.</p>
+<p><strong>Keep in mind:</strong> The dose depends on the product activity: follow its data sheet. The thermostable type holds up to about 90 °C; other types stop working at about 60 °C.</p>
+<p><strong>Source:</strong> P. Rein, Cane Sugar Engineering (Spanish ed., 2012): pp. 366–367, amylase types and temperature.</p>
+
 <h2>Theoretical background and formulas</h2>
 <h3>Enzyme consumption</h3>
 <div class="formula-block">\[Enzyme_{g/h} = Juice_{flow}\,(t/h) \times Target_{dose}\,(ppm)\]</div>
 <h3>Dosing pump flow (diluted enzyme)</h3>
 <div class="formula-block">\[Q_{pump}\,(L/h) = \frac{Enzyme_{g/h}/\rho_{enzyme}}{1000 \times (Dilution_{\%}/100)}\]</div>
-<p>The calculator uses a 75–98 °C working profile, typical of thermostable alpha-amylases, to flag out-of-range temperatures. It is a configured profile, not a universal value: each product has its own activity curve, so check dose, temperature and contact time against the product data sheet and trials at your mill (Eggleston).</p>
+<p>The calculator uses a 75–90 °C working profile, typical of thermostable alpha-amylases, to flag out-of-range temperatures. It is a configured profile, not a universal value: each product has its own activity curve, so check dose, temperature and contact time against the product data sheet and trials at your mill (Eggleston).</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (starch and its enzymatic control); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (starch and filterability).</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
@@ -127,7 +134,7 @@
 <thead><tr><th>KPI</th><th>Typical range</th><th>Alert</th></tr></thead>
 <tbody>
 <tr><td>Starch in juice</td><td>&lt; 500 ppm</td><td>&gt;500 ppm "high starch"</td></tr>
-<tr><td>Reaction temperature</td><td>75 °C – 98 °C (configured profile)</td><td>&gt;98 °C "high temperature" · &lt;75 °C "low temperature"</td></tr>
+<tr><td>Reaction temperature</td><td>75 °C – 90 °C (configured profile)</td><td>&gt;90 °C "high temperature" · &lt;75 °C "low temperature"</td></tr>
 <tr><td>Residence time</td><td>≥ 5 min</td><td>&lt;5 min "very low residence time"</td></tr>
 <tr><td>Temperature out of range + low time</td><td>Both conditions at once</td><td>"double failure": the enzyme is likely not working</td></tr>
 </tbody>
@@ -136,7 +143,7 @@
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>What starch level in juice is considered high?</h3><p>Above 500 ppm is considered high starch, with risk of high viscosity in syrup and massecuites, and possible commercial sugar quality rejection due to turbidity.</p></div>
-<div class="faq-item"><h3>What is the optimal temperature for dosing alpha-amylase?</h3><p>It depends on the product. The calculator uses 75–98 °C as the working profile of thermostable alpha-amylases: below it starch does not fully gelatinize and above it the risk of inactivation rises. Check the temperature on the data sheet of the enzyme you use.</p></div>
+<div class="faq-item"><h3>What is the optimal temperature for dosing alpha-amylase?</h3><p>It depends on the product. The calculator uses 75–90 °C as the working profile of thermostable alpha-amylases: below it starch does not fully gelatinize and above it the risk of inactivation rises. Check the temperature on the data sheet of the enzyme you use.</p></div>
 <div class="faq-item"><h3>Where is alpha-amylase normally dosed in the process?</h3><p>With thermostable alpha-amylases, the practice studied by Eggleston is to add it to the last or second-to-last evaporator body, where temperature and residence time favour starch hydrolysis. The right point depends on the product: follow its data sheet.</p></div>
 <div class="faq-item"><h3>What happens if residence time is very low even at the correct temperature?</h3><p>With less than 5 minutes of contact, starch hydrolysis is incomplete even at optimal temperature; the calculator flags "very low residence time" in that case.</p></div>
 </div>
@@ -146,10 +153,26 @@
 </div>
 
 <script>
-var LBL = {"almidonJugo": "Starch in juice", "mlMin": "mL/min", "avAlmidonAlto": "High starch ({0} ppm, > 500): risk of high viscosity and commercial sugar quality rejection.", "avDobleFalla": "Temperature ({0} °C) out of range AND low residence time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 98): risk of thermal inactivation.", "avTempBaja": "Low temperature ({0} °C, < 75): starch does not fully gelatinise.", "avResidenciaBaja": "Very low residence time ({0} min, < 5)."};
+var LBL = {"almidonJugo": "Starch in juice", "mlMin": "mL/min", "avAlmidonAlto": "High starch ({0} ppm, > 500): risk of high viscosity and commercial sugar quality rejection.", "avDobleFalla": "Temperature ({0} °C) out of range AND low residence time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 90): risk of thermal inactivation.", "avTempBaja": "Low temperature ({0} °C, < 75): starch does not fully gelatinise.", "avResidenciaBaja": "Very low residence time ({0} min, < 5).", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_densidad": "Check the density: {0} is outside the possible range ({1}–{2} kg/L)."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -159,11 +182,13 @@ function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
+function errDens(d,a,b){return (d>0&&(d<a||d>b))?pon(LBL.av_rango_densidad,f(d,3),f(a,1),f(b,1)):null}
+function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct,horas){
   if(!(flujoTh>0)||!ok(sustratoPpm)||sustratoPpm<0||!ok(dosisPpm)||dosisPpm<0||!(densEnz>0)||!pct(dilucionPct))return{valida:false};
+  var err=errDens(densEnz,0.8,2.2);if(err)return{valida:false,error:err};
   var sustratoKgH=(flujoTh*sustratoPpm)/1000;
   var enzGH=flujoTh*dosisPpm;
-  var enzKgDia=(enzGH*24)/1000;
+  var enzKgDia=horasOk(horas)?enzGH*horas/1000:NaN;
   var enzMlMin=(enzGH/densEnz)/60;
   var enzLH=(enzGH/densEnz)/1000;
   var caudalBombaLH=enzLH/(dilucionPct/100);
@@ -172,7 +197,7 @@ function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
 function avisosAmilasa(almidon,temp,tr){
   var avisos=[];
   if(almidon>500)avisos.push(LBL.avAlmidonAlto.replace('{0}',f(almidon,0)));
-  var tempAlta=temp>98,tempBaja=temp<75,tiempoBajo=tr<5;
+  var tempAlta=temp>90,tempBaja=temp<75,tiempoBajo=tr<5;
   if((tempAlta&&tiempoBajo)||(tempBaja&&tiempoBajo)){
     avisos.push(LBL.avDobleFalla.replace('{0}',f(temp,1)).replace('{1}',f(tr,1)));
   } else {
@@ -184,17 +209,17 @@ function avisosAmilasa(almidon,temp,tr){
 }
 function calcAmilasa(){
   var flujo=n('am_flujo'),alm=n('am_alm'),dosis=n('am_dosis'),dens=n('am_dens'),dil=n('am_dil'),temp=n('am_temp'),tr=n('am_tr');
-  var r=calcEnzima(flujo,alm,dosis,dens,dil);
+  var r=calcEnzima(flujo,alm,dosis,dens,dil,n('am_hd'));
   set('am_bomba', r.valida?f(r.caudalBombaLH,3):"—");
   set('am_gh', r.valida?f(r.enzGH,1):"—");
   set('am_kgd', r.valida?f(r.enzKgDia,2):"—");
   tabla('am_det', r.valida?[[LBL.almidonJugo,f(r.sustratoKgH,2)+" kg/h"],[LBL.mlMin,f(r.enzMlMin,2)]]:[]);
-  var avisos=avisosAmilasa(alm,temp,tr);
+  var avisos=(r.error?[r.error]:[]).concat(avisosAmilasa(alm,temp,tr));
   aviso('am_w', avisos.length?avisos.join("\n\n"):null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#am_flujo,#am_alm,#am_temp,#am_dosis,#am_dens,#am_dil,#am_tr").forEach(function(e){
+document.querySelectorAll("#am_flujo,#am_alm,#am_temp,#am_dosis,#am_dens,#am_dil,#am_tr,#am_hd").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcAmilasa);
   e.addEventListener("change",calcAmilasa);

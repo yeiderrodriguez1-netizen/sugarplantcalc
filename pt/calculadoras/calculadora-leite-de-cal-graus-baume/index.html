@@ -103,6 +103,7 @@
       <div><label for="c_be">Concentração (°Bé)</label><input id="c_be" value="10" inputmode="decimal"></div>
       <div><label for="c_pu">Pureza da cal virgem (% CaO)</label><input id="c_pu" value="88" inputmode="decimal"></div>
       <div class="full"><label for="c_ea">Eficiência de extinção (%)</label><input id="c_ea" value="92" inputmode="decimal"></div>
+      <div class="full"><label for="c_tit">g CaO/L medido (opcional)</label><input id="c_tit" value="" inputmode="decimal"></div>
     </div>
   </div>
   <div class="res">
@@ -116,6 +117,12 @@
 
 <aside class="app-cta"><div><strong>Usa na usina?</strong><span>Esta calculadora e mais 13, sem conexão, no app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dcal_pt" rel="noopener" target="_blank">Baixar no Google Play</a></aside>
 
+<h2>Como funciona este cálculo</h2>
+<p><strong>O que calcula:</strong> Quanto leite de cal e quanta cal virgem você precisa para a demanda de CaO do caldo.</p>
+<p><strong>Como calcula:</strong> Vazão × demanda = CaO por hora. Divide-se pelos g de CaO por litro de leite de cal, obtidos dos °Bé: 8.611 × °Bé + 0.0827 × °Bé². Exemplo: 450 × 0.80 = 360 kg/h; a 10 °Bé há 94.4 g/L, ou seja, 3814 L/h.</p>
+<p><strong>Leve em conta:</strong> Os °Bé apenas estimam o CaO: a titulação do seu laboratório é um dado melhor. O Brix e a temperatura servem só para mostrar a densidade do caldo; não mudam a dose.</p>
+<p><strong>Fonte:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): eq. 32.18 e tabela 10.2 (dados de Honig).</p>
+
 <h2>Fundamento teórico e fórmulas</h2>
 <h3>Densidade do leite de cal por graus Baumé</h3>
 <div class="formula-block">\[SG_{leite} = \frac{145}{145-°Bé}\]</div>
@@ -124,7 +131,8 @@
 <div class="formula-block">\[Q_{leite}\,(L/h) = \frac{CaO_{kg/h} \times 1000}{g_{CaO}\,(g/L\,leite)}\]</div>
 <h3>Cal virgem comercial</h3>
 <div class="formula-block">\[CalVirgem_{comercial} = \frac{CaO_{kg/h}}{(\%Pureza/100)\times(\%Eficiência_{extinção}/100)}\]</div>
-<p>O fator 0,7569 converte Ca(OH)₂ em CaO equivalente (relação de massas molares 56,08/74,09), e 2,24 kg/L é a densidade de referência do Ca(OH)₂ puro usada para estimar os sólidos do leite de cal a partir da sua gravidade específica (Hugot). Os g de CaO por litro saem dos °Bé supondo uma suspensão ideal: convém verificar a concentração real do leite de cal por titulação no laboratório.</p>
+<div class="formula-block">\[g_{CaO}\,(g/L) = 8.611\,°Bé + 0.0827\,°Bé^2\]</div>
+<p>Os g de CaO por litro são obtidos dos °Bé com a equação 32.18 do livro de Rein (ed. em espanhol, 2012), ajustada aos dados de Honig entre 5 e 22 °Bé; abaixo de 5 °Bé usa-se a tabela 10.2. É uma estimativa: se você tem a concentração medida por titulação no laboratório, digite-a e ela substitui a dos °Bé. O fator 0,7569 converte Ca(OH)₂ em CaO equivalente (relação de massas molares 56,08/74,09).</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (caleação e preparo do leite de cal); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
@@ -151,10 +159,26 @@
 </div>
 
 <script>
-var LBL = {"densidadJugo": "Densidade do caldo", "densidadLechada": "Densidade do leite de cal", "solidos": "Sólidos no leite de cal", "caoReq": "CaO requerido", "caoh2Eq": "Ca(OH)₂ equivalente", "calVivaCom": "Cal virgem comercial", "aguaApagado": "Água de extinção (aprox.)", "avBaja": "Leite de cal abaixo de 5 °Bé: vazões muito altas e diluição do caldo. A faixa operacional usual é 6–12 °Bé.", "avAlta": "Leite de cal acima de 15 °Bé: risco de sedimentação e entupimento em linhas e válvulas.", "avPoco": "Menos de 0,5 kg CaO por tonelada de cana: verifique a demanda, o caldo pode ficar sem neutralizar.", "avMucho": "Mais de 1,5 kg CaO por tonelada de cana: consumo alto, aumenta o volume de torta e a formação de cor.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %."};
+var LBL = {"densidadJugo": "Densidade do caldo", "densidadLechada": "Densidade do leite de cal", "solidos": "Sólidos no leite de cal", "caoReq": "CaO requerido", "caoh2Eq": "Ca(OH)₂ equivalente", "calVivaCom": "Cal virgem comercial", "aguaApagado": "Água de extinção (aprox.)", "avBaja": "Leite de cal abaixo de 5 °Bé: vazões muito altas e diluição do caldo. A faixa operacional usual é 6–12 °Bé.", "avAlta": "Leite de cal acima de 15 °Bé: risco de sedimentação e entupimento em linhas e válvulas.", "avPoco": "Menos de 0,5 kg CaO por tonelada de cana: verifique a demanda, o caldo pode ficar sem neutralizar.", "avMucho": "Mais de 1,5 kg CaO por tonelada de cana: consumo alto, aumenta o volume de torta e a formação de cor.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %.", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_temp": "Verifique a temperatura: {0} °C está fora de 0–110 °C.", "av_cal_baume_rango": "Verifique os graus Baumé: {0} °Bé passa de 30, o limite das tabelas de leite de cal.", "av_cal_titulacion": "Verifique os g CaO/L medidos: esse valor não é possível com os graus Baumé indicados. Se não tiver o dado, deixe o campo vazio."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -169,28 +193,41 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
 function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 function sgBaume(b){return b<145?145/(145-b):1}
-var F_CAO=0.7569,D_CAOH2=2.24;
+var F_CAO=0.7569;
+// Auditoria 03 (I1): Rein (2012), ec. 32.18, datos de Honig; por debajo de 5 Be, su tabla 10.2.
+function gCaoL(b){
+  if(b>=5)return 8.611*b+0.0827*b*b;
+  var x=[0,1,2,3,5],y=[0,7.5,16.5,26,8.611*5+0.0827*25];
+  for(var i=0;i<4;i++)if(b<=x[i+1])return y[i]+(y[i+1]-y[i])*(b-x[i])/(x[i+1]-x[i]);
+}
+function errTemp(t){return (ok(t)&&(t<0||t>110))?pon(LBL.av_rango_temp,f(t,1)):null}
 
 function calcCal(){
-  var q=n('c_q'),bx=n('c_bx'),tC=n('c_t'),dem=n('c_dem'),tch=n('c_tch'),hd=n('c_hd'),be=n('c_be'),pu=n('c_pu'),ea=n('c_ea');
-  var invalido=!(q>0)||!ok(bx)||bx<0||bx>=100||!ok(tC)||!ok(dem)||dem<0||!(be>0)||be>40||!pct(pu)||!pct(ea);
+  var q=n('c_q'),bx=n('c_bx'),tC=n('c_t'),dem=n('c_dem'),tch=n('c_tch'),hd=n('c_hd'),be=n('c_be'),pu=n('c_pu'),ea=n('c_ea'),tit=op('c_tit');
+  var invalido=!(q>0)||!ok(bx)||bx<0||bx>=100||!ok(tC)||!ok(dem)||dem<0||!(be>0)||!pct(pu)||!pct(ea);
   if(invalido){set('c_lh','—');set('c_lm','—');set('c_td','—');tabla('c_det',[]);aviso('c_w',LBL.avDatosInsuficientes);return}
-  var rho=rhoJugo(bx,tC),sg=sgBaume(be);
-  var frac=Math.max((1-1/sg)/(1-1/D_CAOH2),0);
-  var gCoh=frac*sg*1000,gCao=gCoh*F_CAO;
+  var sg=sgBaume(be),hayT=!isNaN(tit);
+  var err=errTemp(tC)||(be>30?pon(LBL.av_cal_baume_rango,f(be,1)):((hayT&&(!(tit>0)||tit>=sg*1000*F_CAO))?LBL.av_cal_titulacion:null));
+  if(err){set('c_lh','—');set('c_lm','—');set('c_td','—');tabla('c_det',[]);aviso('c_w',err);return}
+  var rho=rhoJugo(bx,tC),gCao=hayT?tit:gCaoL(be),frac=gCao/F_CAO/(sg*1000);
   var cao=q*dem,coh=cao/F_CAO,lh=gCao>0?cao*1000/gCao:0,lm=lh/60;
   var rend=(pu/100)*(ea/100),cv=cao/rend;
   var agua=Math.max(lh*sg-cv,0),caotc=tch>0?cao/tch:NaN;
   set('c_lh',f(lh,0));set('c_lm',f(lm,1));set('c_td',horasOk(hd)?f(cv*hd/1000,2):"—");
   tabla('c_det',[[LBL.densidadJugo,f(rho,1)+" kg/m³"],[LBL.densidadLechada,f(sg,4)+" kg/L"],
-    [LBL.solidos,f(frac*100,1)+" % Ca(OH)₂ p/p"],[LBL.caoReq,f(cao,1)+" kg/h"],
+    [LBL.solidos,f(frac*100,1)+" % Ca(OH)₂ p/p"],["g CaO/L",f(gCao,1)],[LBL.caoReq,f(cao,1)+" kg/h"],
     [LBL.caoh2Eq,f(coh,1)+" kg/h"],[LBL.calVivaCom,f(cv,1)+" kg/h"],
     [LBL.aguaApagado,f(agua/1000,2)+" m³/h"]]);
-  aviso('c_w', be<5?LBL.avBaja : (be>15?LBL.avAlta : ((caotc>0&&caotc<0.5)?LBL.avPoco : (caotc>1.5?LBL.avMucho : null))));
+  var av=[];
+  if(be<5)av.push(LBL.avBaja);
+  if(be>15)av.push(LBL.avAlta);
+  if(caotc>0&&caotc<0.5)av.push(LBL.avPoco);
+  if(caotc>1.5)av.push(LBL.avMucho);
+  aviso('c_w', av.length?av.join("\n\n"):null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#c_q,#c_bx,#c_t,#c_hd,#c_dem,#c_tch,#c_be,#c_pu,#c_ea").forEach(function(e){
+document.querySelectorAll("#c_q,#c_bx,#c_t,#c_hd,#c_dem,#c_tch,#c_be,#c_pu,#c_ea,#c_tit").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcCal);
   e.addEventListener("change",calcCal);

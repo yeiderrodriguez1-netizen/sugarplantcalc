@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/pt/calculadoras/calculadora-dosagem-dextranase-cana/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "Que nível de dextrano no caldo é considerado severo?", "acceptedAnswer": { "@type": "Answer", "text": "Acima de 500 ppm é considerado dextrano severo, com alto risco de aumento de viscosidade, elongação de cristais e grão falso nas tachas." } },
-        { "@type": "Question", "name": "Qual é a temperatura ótima para dosar dextranase?", "acceptedAnswer": { "@type": "Answer", "text": "A calculadora usa 45–65 °C como perfil de trabalho; Eggleston relata um ótimo próximo de 55 °C e pH 5,5. Acima do perfil a enzima se inativa termicamente e abaixo age devagar demais. Confirme os valores na ficha técnica do produto." } },
+        { "@type": "Question", "name": "Qual é a temperatura ótima para dosar dextranase?", "acceptedAnswer": { "@type": "Answer", "text": "A calculadora usa 45–60 °C como perfil de trabalho; Eggleston relata um ótimo próximo de 55 °C e pH 5,5. Acima do perfil a enzima se inativa termicamente e abaixo age devagar demais. Confirme os valores na ficha técnica do produto." } },
         { "@type": "Question", "name": "Por que o tempo de retenção importa além da dose?", "acceptedAnswer": { "@type": "Answer", "text": "A enzima precisa de pelo menos 10 minutos de contato com o caldo para hidrolisar o dextrano de forma efetiva; uma dose correta com tempo de retenção insuficiente não atinge o efeito esperado." } },
         { "@type": "Question", "name": "O que significa o alerta de \"dupla falha\"?", "acceptedAnswer": { "@type": "Answer", "text": "Aparece quando a temperatura está fora da faixa ótima E o tempo de retenção é baixo ao mesmo tempo, indicando que a enzima provavelmente não está sendo efetiva de forma alguma, não apenas parcialmente." } }
       ]
@@ -92,7 +92,8 @@
     <div class="grid">
       <div><label for="dx_flujo">Vazão de caldo (t/h)</label><input id="dx_flujo" value="450" inputmode="decimal"></div>
       <div><label for="dx_dext">Dextrano no caldo (ppm)</label><input id="dx_dext" value="150" inputmode="decimal"></div>
-      <div class="full"><label for="dx_temp">Temperatura do caldo (°C)</label><input id="dx_temp" value="55" inputmode="decimal"></div>
+      <div><label for="dx_temp">Temperatura do caldo (°C)</label><input id="dx_temp" value="55" inputmode="decimal"></div>
+      <div><label for="dx_hd">Horas de moagem / dia</label><input id="dx_hd" value="24" inputmode="decimal"></div>
     </div>
   </div>
   <div class="sec"><h3>Enzima dextranase</h3>
@@ -114,12 +115,18 @@
 
 <aside class="app-cta"><div><strong>Usa na usina?</strong><span>Esta calculadora e mais 13, sem conexão, no app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Ddx_pt" rel="noopener" target="_blank">Baixar no Google Play</a></aside>
 
+<h2>Como funciona este cálculo</h2>
+<p><strong>O que calcula:</strong> Quanta dextranase você precisa e a que vazão vai a bomba.</p>
+<p><strong>Como calcula:</strong> Vazão (t/h) × dose (ppm) = g/h. Dividido pela densidade e pela diluição dá os L/h da bomba. Exemplo: 450 × 20 = 9000 g/h; são 8.04 L/h de produto, ou 80.4 L/h a 10 %.</p>
+<p><strong>Leve em conta:</strong> A dose depende da atividade do produto: siga a ficha técnica. Acima de uns 60 °C a enzima fica inativa.</p>
+<p><strong>Fonte:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): págs. 366–367, temperatura e ponto de aplicação.</p>
+
 <h2>Fundamento teórico e fórmulas</h2>
 <h3>Consumo de enzima</h3>
 <div class="formula-block">\[Enzima_{g/h} = Vazão_{caldo}\,(t/h) \times Dose_{alvo}\,(ppm)\]</div>
 <h3>Vazão da bomba dosadora (enzima diluída)</h3>
 <div class="formula-block">\[Q_{bomba}\,(L/h) = \frac{Enzima_{g/h}/\rho_{enzima}}{1000 \times (Diluição_{\%}/100)}\]</div>
-<p>A dose efetiva de dextranase depende da temperatura e do tempo de retenção: fora da sua janela a enzima se inativa ou não consegue hidrolisar o dextrano. A calculadora usa um perfil de 45–65 °C; Eggleston relata um ótimo próximo de 55 °C e pH 5,5. A atividade varia muito entre produtos (até 14–20 vezes entre dextranases concentradas e não concentradas), então ajuste a dose à ficha do produto utilizado.</p>
+<p>A dose efetiva de dextranase depende da temperatura e do tempo de retenção: fora da sua janela a enzima se inativa ou não consegue hidrolisar o dextrano. A calculadora usa um perfil de 45–60 °C; Eggleston relata um ótimo próximo de 55 °C e pH 5,5. A atividade varia muito entre produtos (até 14–20 vezes entre dextranases concentradas e não concentradas), então ajuste a dose à ficha do produto utilizado.</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (dextrano e seu controle enzimático); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (deterioração da cana e dextrano).</p>
 
 <h2>Faixas operacionais típicas (KPIs)</h2>
@@ -127,7 +134,7 @@
 <thead><tr><th>KPI</th><th>Faixa típica</th><th>Alerta</th></tr></thead>
 <tbody>
 <tr><td>Dextrano no caldo</td><td>&lt; 500 ppm</td><td>&gt;500 ppm "dextrano severo"</td></tr>
-<tr><td>Temperatura de reação</td><td>45 °C – 65 °C</td><td>&gt;65 °C "temperatura alta" · &lt;45 °C "temperatura baixa"</td></tr>
+<tr><td>Temperatura de reação</td><td>45 °C – 60 °C</td><td>&gt;60 °C "temperatura alta" · &lt;45 °C "temperatura baixa"</td></tr>
 <tr><td>Tempo de retenção</td><td>≥ 10 min</td><td>&lt;10 min "tempo de retenção baixo"</td></tr>
 <tr><td>Temperatura fora da faixa + tempo baixo</td><td>Ambas as condições ao mesmo tempo</td><td>"dupla falha": a enzima provavelmente não funciona</td></tr>
 </tbody>
@@ -136,7 +143,7 @@
 <h2>Perguntas frequentes</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>Que nível de dextrano no caldo é considerado severo?</h3><p>Acima de 500 ppm é considerado dextrano severo, com alto risco de aumento de viscosidade, elongação de cristais e grão falso nas tachas.</p></div>
-<div class="faq-item"><h3>Qual é a temperatura ótima para dosar dextranase?</h3><p>A calculadora usa 45–65 °C como perfil de trabalho; Eggleston relata um ótimo próximo de 55 °C e pH 5,5. Acima do perfil a enzima se inativa termicamente e abaixo age devagar demais. Confirme os valores na ficha técnica do produto.</p></div>
+<div class="faq-item"><h3>Qual é a temperatura ótima para dosar dextranase?</h3><p>A calculadora usa 45–60 °C como perfil de trabalho; Eggleston relata um ótimo próximo de 55 °C e pH 5,5. Acima do perfil a enzima se inativa termicamente e abaixo age devagar demais. Confirme os valores na ficha técnica do produto.</p></div>
 <div class="faq-item"><h3>Por que o tempo de retenção importa além da dose?</h3><p>A enzima precisa de pelo menos 10 minutos de contato com o caldo para hidrolisar o dextrano de forma efetiva; uma dose correta com tempo de retenção insuficiente não atinge o efeito esperado.</p></div>
 <div class="faq-item"><h3>O que significa o alerta de "dupla falha"?</h3><p>Aparece quando a temperatura está fora da faixa ótima E o tempo de retenção é baixo ao mesmo tempo, indicando que a enzima provavelmente não está sendo efetiva de forma alguma, não apenas parcialmente.</p></div>
 </div>
@@ -146,10 +153,26 @@
 </div>
 
 <script>
-var LBL = {"dextranoJugo": "Dextrano no caldo", "mlMin": "mL/min", "avDextranoSevero": "Dextrano severo ({0} ppm, > 500): risco de alta viscosidade, elongação de cristais e grãos falsos.", "avDobleFalla": "Temperatura ({0} °C) fora do ótimo E tempo de retenção baixo ({1} min) ao mesmo tempo: a enzima provavelmente não está funcionando. Revise ambas as condições.", "avTempAlta": "Temperatura alta ({0} °C, > 65): risco de inativação da enzima.", "avTempBaja": "Temperatura baixa ({0} °C, < 45): cinética enzimática lenta.", "avResidenciaBaja": "Tempo de retenção baixo ({0} min, < 10)."};
+var LBL = {"dextranoJugo": "Dextrano no caldo", "mlMin": "mL/min", "avDextranoSevero": "Dextrano severo ({0} ppm, > 500): risco de alta viscosidade, elongação de cristais e grãos falsos.", "avDobleFalla": "Temperatura ({0} °C) fora do ótimo E tempo de retenção baixo ({1} min) ao mesmo tempo: a enzima provavelmente não está funcionando. Revise ambas as condições.", "avTempAlta": "Temperatura alta ({0} °C, > 60): a enzima fica inativa.", "avTempBaja": "Temperatura baixa ({0} °C, < 45): cinética enzimática lenta.", "avResidenciaBaja": "Tempo de retenção baixo ({0} min, < 10).", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_densidad": "Verifique a densidade: {0} está fora do possível ({1}–{2} kg/L)."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -159,11 +182,13 @@ function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
-function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
+function errDens(d,a,b){return (d>0&&(d<a||d>b))?pon(LBL.av_rango_densidad,f(d,3),f(a,1),f(b,1)):null}
+function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct,horas){
   if(!(flujoTh>0)||!ok(sustratoPpm)||sustratoPpm<0||!ok(dosisPpm)||dosisPpm<0||!(densEnz>0)||!pct(dilucionPct))return{valida:false};
+  var err=errDens(densEnz,0.8,2.2);if(err)return{valida:false,error:err};
   var sustratoKgH=(flujoTh*sustratoPpm)/1000;
   var enzGH=flujoTh*dosisPpm;
-  var enzKgDia=(enzGH*24)/1000;
+  var enzKgDia=horasOk(horas)?enzGH*horas/1000:NaN;
   var enzMlMin=(enzGH/densEnz)/60;
   var enzLH=(enzGH/densEnz)/1000;
   var caudalBombaLH=enzLH/(dilucionPct/100);
@@ -172,7 +197,7 @@ function calcEnzima(flujoTh,sustratoPpm,dosisPpm,densEnz,dilucionPct){
 function avisosDextranasa(dextrano,temp,tr){
   var avisos=[];
   if(dextrano>500)avisos.push(LBL.avDextranoSevero.replace('{0}',f(dextrano,0)));
-  var tempAlta=temp>65,tempBaja=temp<45,tiempoBajo=tr<10;
+  var tempAlta=temp>60,tempBaja=temp<45,tiempoBajo=tr<10;
   if((tempAlta&&tiempoBajo)||(tempBaja&&tiempoBajo)){
     avisos.push(LBL.avDobleFalla.replace('{0}',f(temp,1)).replace('{1}',f(tr,1)));
   } else {
@@ -184,17 +209,17 @@ function avisosDextranasa(dextrano,temp,tr){
 }
 function calcDextranasa(){
   var flujo=n('dx_flujo'),dext=n('dx_dext'),dosis=n('dx_dosis'),dens=n('dx_dens'),dil=n('dx_dil'),temp=n('dx_temp'),tr=n('dx_tr');
-  var r=calcEnzima(flujo,dext,dosis,dens,dil);
+  var r=calcEnzima(flujo,dext,dosis,dens,dil,n('dx_hd'));
   set('dx_bomba', r.valida?f(r.caudalBombaLH,3):"—");
   set('dx_gh', r.valida?f(r.enzGH,1):"—");
   set('dx_kgd', r.valida?f(r.enzKgDia,2):"—");
   tabla('dx_det', r.valida?[[LBL.dextranoJugo,f(r.sustratoKgH,2)+" kg/h"],[LBL.mlMin,f(r.enzMlMin,2)]]:[]);
-  var avisos=avisosDextranasa(dext,temp,tr);
+  var avisos=(r.error?[r.error]:[]).concat(avisosDextranasa(dext,temp,tr));
   aviso('dx_w', avisos.length?avisos.join("\n\n"):null);
 }
 
 var CAMPOS=[];
-document.querySelectorAll("#dx_flujo,#dx_dext,#dx_temp,#dx_dosis,#dx_dens,#dx_dil,#dx_tr").forEach(function(e){
+document.querySelectorAll("#dx_flujo,#dx_dext,#dx_temp,#dx_dosis,#dx_dens,#dx_dil,#dx_tr,#dx_hd").forEach(function(e){
   CAMPOS.push(e.id);
   e.addEventListener("input",calcDextranasa);
   e.addEventListener("change",calcDextranasa);

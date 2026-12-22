@@ -115,6 +115,12 @@
 
 <aside class="app-cta"><div><strong>Using it at the mill?</strong><span>This calculator and 13 more, offline, in the SugarPlantCalc Android app.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dfloc_en" rel="noopener" target="_blank">Get it on Google Play</a></aside>
 
+<h2>How this calculation works</h2>
+<p><strong>What it calculates:</strong> How much polymer the clarifier uses, the pump flow and how long each tank lasts.</p>
+<p><strong>How it calculates it:</strong> Juice mass × dose = polymer per hour. Divided by the solution concentration it gives the flow. Example: 456.4 t/h × 3 ppm = 1.37 kg/h; with a 1 g/L solution that is 22.8 L/min and a 5 m³ tank lasts 3.7 h.</p>
+<p><strong>Keep in mind:</strong> The default dose is a reference (ppm = mg per kg of juice). Confirm it with the jar test.</p>
+<p><strong>Source:</strong> P. Rein, Cane Sugar Engineering (Spanish ed., 2012): p. 279, 2–3 mg/kg of juice and 0.5–1 g/kg solution.</p>
+
 <h2>Theoretical background and formulas</h2>
 <h3>Pure polymer required</h3>
 <div class="formula-block">\[Polymer_{kg/h} = \dot{m}_{juice}\,(kg/h) \times \frac{Dose_{ppm}}{10^6}\]</div>
@@ -148,10 +154,26 @@
 </div>
 
 <script>
-var LBL = {"densidadJugo": "Juice density", "flujoMasico": "Juice mass flow", "polimeroReq": "Polymer required", "aguaDilucion": "In-line dilution water", "concAplicada": "Applied concentration", "polvoBatch": "Powder per batch", "batchesDia": "Batches per day", "avSolAlta": "Stock solution above 2 g/L: viscosity shoots up and the polymer does not dissolve well. The practical range is 0.5–1.5 g/L.", "avSolBaja": "Stock solution below 0.3 g/L: it forces huge tanks and the polymer degrades before it is used.", "avDosisBaja": "Less than 1 ppm: a stable floc rarely forms. Check with a jar test.", "avDosisAlta": "More than 6 ppm: typical overdose. Mud reflocculation and higher clarified juice turbidity.", "avBatch": "The batch lasts less than 1.5 h: it does not allow the polymer ageing time (30–60 min). Consider a larger tank or two alternating tanks.", "avDatosInsuficientes": "Incomplete or out-of-range data: check that the flow and reagent data are complete and positive, and that percentages are between 0 and 100 %."};
+var LBL = {"densidadJugo": "Juice density", "flujoMasico": "Juice mass flow", "polimeroReq": "Polymer required", "aguaDilucion": "In-line dilution water", "concAplicada": "Applied concentration", "polvoBatch": "Powder per batch", "batchesDia": "Batches per day", "avSolAlta": "Stock solution above 2 g/L: viscosity shoots up and the polymer does not dissolve well. The practical range is 0.5–1.5 g/L.", "avSolBaja": "Stock solution below 0.3 g/L: it forces huge tanks and the polymer degrades before it is used.", "avDosisBaja": "Less than 1 ppm: a stable floc rarely forms. Check with a jar test.", "avDosisAlta": "More than 6 ppm: typical overdose. Mud reflocculation and higher clarified juice turbidity.", "avBatch": "The batch lasts less than 1.5 h: it does not allow the polymer ageing time (30–60 min). Consider a larger tank or two alternating tanks.", "avDatosInsuficientes": "Incomplete or out-of-range data: check that the flow and reagent data are complete and positive, and that percentages are between 0 and 100 %.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_temp": "Check the temperature: {0} °C is outside 0–110 °C."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -166,10 +188,13 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,-7.814000307e-06,0.01462562874,-7.351060932e-05,1.196028973e-06,2.707536213e-05,6.869464837e-07,-9.141415569e-09];
 function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
+function errTemp(t){return (ok(t)&&(t<0||t>110))?pon(LBL.av_rango_temp,f(t,1)):null}
 function calcFloc(){
   var q=n('f_q'),bx=n('f_bx'),tC=n('f_t'),ppm=n('f_ppm'),hd=n('f_hd'),cs=n('f_cs'),dil=n('f_dil'),vt=n('f_vt');
   var invalido=!(q>0)||!ok(bx)||bx<0||bx>=100||!ok(tC)||!ok(ppm)||ppm<0||!(cs>0)||!ok(dil)||dil<0;
   if(invalido){set('f_kd','—');set('f_lm','—');set('f_du','—');tabla('f_det',[]);aviso('f_w',LBL.avDatosInsuficientes);return}
+  var err=errTemp(tC);
+  if(err){set('f_kd','—');set('f_lm','—');set('f_du','—');tabla('f_det',[]);aviso('f_w',err);return}
   var rho=rhoJugo(bx,tC),m=q*rho,pol=m*ppm/1e6;
   var lh=pol*1000/cs,lm=lh/60,ap=lh*(1+dil);
   var agua=lh*dil,capl=ap>0?pol*1000/ap:NaN,hayT=vt>0,dur=(hayT&&lh>0)?vt*1000/lh:NaN;
@@ -178,8 +203,13 @@ function calcFloc(){
     [LBL.polimeroReq,f(pol,3)+" kg/h"],[LBL.aguaDilucion,f(agua/1000,2)+" m³/h"],
     [LBL.concAplicada,isFinite(capl)?f(capl,3)+" g/L":"—"],[LBL.polvoBatch,hayT?f(vt*cs,1)+" kg":"—"],
     [LBL.batchesDia,(dur>0&&horasOk(hd))?f(hd/dur,1):"—"]]);
-  aviso('f_w', cs>2?LBL.avSolAlta : (cs<0.3?LBL.avSolBaja : (ppm<1?LBL.avDosisBaja
-    : (ppm>6?LBL.avDosisAlta : ((dur>0&&dur<1.5)?LBL.avBatch : null)))));
+  var av=[];
+  if(cs>2)av.push(LBL.avSolAlta);
+  if(cs<0.3)av.push(LBL.avSolBaja);
+  if(ppm<1)av.push(LBL.avDosisBaja);
+  if(ppm>6)av.push(LBL.avDosisAlta);
+  if(dur>0&&dur<1.5)av.push(LBL.avBatch);
+  aviso('f_w', av.length?av.join("\n\n"):null);
 }
 
 var CAMPOS=[];

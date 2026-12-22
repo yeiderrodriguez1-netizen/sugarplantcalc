@@ -112,6 +112,12 @@
 
 <aside class="app-cta"><div><strong>Usa na usina?</strong><span>Esta calculadora e mais 13, sem conexão, no app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Ddens_pt" rel="noopener" target="_blank">Baixar no Google Play</a></aside>
 
+<h2>Como funciona este cálculo</h2>
+<p><strong>O que calcula:</strong> A densidade e os °Bé de um caldo, xarope ou mel segundo seu Brix e sua temperatura.</p>
+<p><strong>Como calcula:</strong> Usa uma equação ajustada a tabelas de sacarose pura. Os °Bé saem de 145 − 145 / gravidade específica. Exemplo: 15 °Bx a 20 °C = 1.0590 kg/L.</p>
+<p><strong>Leve em conta:</strong> No mel aplica-se um fator aproximado de 1.010 que não vem de uma tabela. Se precisar de exatidão, meça a densidade.</p>
+<p><strong>Fonte:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): tabela 32.4; a diferença máxima é 0.14 % entre 20 e 100 °C.</p>
+
 <h2>Fundamento teórico e fórmulas</h2>
 <h3>Densidade de solução de sacarose (Brix e temperatura)</h3>
 <div class="formula-block">\[\rho\,(kg/m^3) = \sum_{i=0}^{3}\sum_{j=0}^{2} c_{ij}\,Bx^{\,i}\,(t-20)^{\,j}\]</div>
@@ -146,10 +152,26 @@
 </div>
 
 <script>
-var LBL = {"sg": "Gravidade específica (20 °C)", "avBajo": "O Brix está abaixo da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avAlto": "O Brix está acima da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avModelo": "Fora da faixa verificada do modelo (0–85 °Bx e 10–80 °C; até 105 °C extrapolado com a água): meça a densidade se precisar de exatidão."};
+var LBL = {"sg": "Gravidade específica (20 °C)", "avBajo": "O Brix está abaixo da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avAlto": "O Brix está acima da faixa típica deste produto ({0}–{1} °Bx). Verifique se escolheu o produto certo.", "avModelo": "Fora da faixa verificada do modelo (0–85 °Bx e 10–80 °C; até 105 °C extrapolado com a água): meça a densidade se precisar de exatidão.", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_temp": "Verifique a temperatura: {0} °C está fora de 0–110 °C."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -165,14 +187,21 @@ var C_DENS=[998.11296,-0.2385556484,-0.003296526563,3.832626063,-0.002251025602,
 function rhoJugo(bx,tC){var dt=tC-20,r=0,bi=1;for(var i=0;i<4;i++){var k=i*3;r+=bi*(C_DENS[k]+C_DENS[k+1]*dt+C_DENS[k+2]*dt*dt);bi*=bx}return r}
 
 var PRODUCTOS_DENS={jugo:{min:10,max:20,factor:1.0},meladura:{min:55,max:70,factor:1.0},miel:{min:80,max:95,factor:1.010}};
+function errTemp(t){return (ok(t)&&(t<0||t>110))?pon(LBL.av_rango_temp,f(t,1)):null}
 function calcDensidad(){
   var prod=PRODUCTOS_DENS[g('dn_prod').value],bx=n('dn_bx'),tC=n('dn_t');
   if(!(bx>0)||bx>=100||!ok(tC)){set('dn_kgl','—');set('dn_be','—');tabla('dn_det',[]);aviso('dn_w',null);return}
+  var err=errTemp(tC);
+  if(err){set('dn_kgl','—');set('dn_be','—');tabla('dn_det',[]);aviso('dn_w',err);return}
   var rho=rhoJugo(bx,tC)*prod.factor;
   var kgl=rho/1000,sg=kgl/0.998203,be=sg>0?145-145/sg:0;
   set('dn_kgl',f(kgl,4));set('dn_be',f(be,1));
   tabla('dn_det',[[LBL.sg,f(sg,4)]]);
-  aviso('dn_w', bx<prod.min?LBL.avBajo.replace('{0}',prod.min).replace('{1}',prod.max) : (bx>prod.max?LBL.avAlto.replace('{0}',prod.min).replace('{1}',prod.max) : ((bx>85||tC<10||tC>105)?LBL.avModelo:null)));
+  var av=[];
+  if(bx<prod.min)av.push(pon(LBL.avBajo,prod.min,prod.max));
+  if(bx>prod.max)av.push(pon(LBL.avAlto,prod.min,prod.max));
+  if(bx>85||tC<10||tC>105)av.push(LBL.avModelo);
+  aviso('dn_w', av.length?av.join("\n\n"):null);
 }
 
 var CAMPOS=[];

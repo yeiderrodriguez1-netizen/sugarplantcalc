@@ -98,7 +98,7 @@
   <div class="sec"><h3>Vapor e equipamento</h3>
     <div class="grid">
       <div><label for="ev_vap">Vapor alimentado ao 1º vaso (t/h)</label><input id="ev_vap" value="100" inputmode="decimal"></div>
-      <div><label for="ev_area">Área das calandras (m²)</label><input id="ev_area" value="3500" inputmode="decimal"></div>
+      <div><label for="ev_area">Área das calandras (m²)</label><input id="ev_area" value="11000" inputmode="decimal"></div>
       <div><label for="ev_vac">Vácuo do último efeito (inHg)</label><input id="ev_vac" value="26" inputmode="decimal"></div>
       <div><label for="ev_efectos">Número de efeitos</label>
         <select id="ev_efectos">
@@ -119,6 +119,12 @@
 
 <aside class="app-cta"><div><strong>Usa na usina?</strong><span>Esta calculadora e mais 13, sem conexão, no app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dev_pt" rel="noopener" target="_blank">Baixar no Google Play</a></aside>
 
+<h2>Como funciona este cálculo</h2>
+<p><strong>O que calcula:</strong> Quanta água se evapora e quanta evapora cada kg de vapor.</p>
+<p><strong>Como calcula:</strong> Água = vazão × (1 − Brix de entrada / Brix de saída). Economia = água / vapor. Exemplo: 400 × (1 − 15 / 65) = 307.7 t/h; com 100 t/h de vapor são 3.08 kg/kg, e com 11 000 m², 28 kg/m²·h.</p>
+<p><strong>Leve em conta:</strong> Com N efeitos, o máximo teórico é N kg de água por kg de vapor. As perdas e as sangrias de vapor o reduzem.</p>
+<p><strong>Fonte:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): pág. 318 (Rillieux) e tabela 12.1, taxas de evaporação.</p>
+
 <h2>Fundamento teórico e fórmulas</h2>
 <h3>Água evaporada e xarope produzido</h3>
 <div class="formula-block">\[\%Evaporação = \left(1-\frac{Bx_{clarificado}}{Bx_{xarope,alvo}}\right)\times100\]</div>
@@ -129,6 +135,7 @@
 <p>O número de efeitos define o teto teórico. Pelo primeiro princípio de Rillieux, num evaporador de N efeitos 1 kg de vapor evapora no máximo N kg de água. A economia real fica abaixo de N por perdas de calor, elevação do ponto de ebulição, aquecimento do caldo e, sobretudo, sangrias de vapor vegetal. O segundo princípio explica por que essas sangrias compensam mesmo baixando a economia do conjunto: cada kg de vapor tirado do efeito i para aquecedores ou cozedores economiza i/N kg de vapor direto nesses equipamentos. Por isso a calculadora mostra o máximo teórico e a fração dele que sua usina alcança, sem tratá-lo como alarme.</p>
 <h3>Taxa de evaporação específica</h3>
 <div class="formula-block">\[Taxa\,(kg/m^2\cdot h) = \frac{Água_{evaporada}\times1000}{Área_{calandras}}\]</div>
+<p>Como referência, a tabela 12.1 de Rein (ed. em espanhol, 2012) dá de 38 a 54 kg/m²·h para triplo efeito, de 27 a 39 para quádruplo e de 21 a 29 para quíntuplo: o valor baixo é de projeto e o alto, medido em operação. Se o seu resultado for muito maior, verifique a área.</p>
 <p>A economia de vapor depende do número de efeitos e, sobretudo, de quanto vapor vegetal é sangrado para aquecedores e cozedores, além do estado das calandras. Cada usina tem seu próprio valor normal, por isso a calculadora a informa, mas não a compara com um valor típico nem marca um mínimo fixo: o útil é acompanhá-la em relação ao histórico da sua planta. A água evaporada e a economia principais são calculadas para o Brix alvo; se você informar o Brix medido do xarope, elas também são informadas com esse valor.</p>
 <p class="lit-ref"><strong>Literatura de referência:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (evaporação de múltiplo efeito e economia de vapor); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
@@ -139,6 +146,7 @@
 <tr><td>Brix real do xarope</td><td>60 – 70 °Bx</td><td>&lt;60 °Bx "xarope leve" · &gt;70 °Bx "xarope muito concentrado"</td></tr>
 <tr><td>Economia de vapor</td><td>Própria de cada usina (efeitos e sangrias de vapor)</td><td>Informativo: compare com o histórico da sua usina. Aviso só se superar o máximo teórico de N efeitos</td></tr>
 <tr><td>Vácuo do condensador</td><td>≥ 24 inHg</td><td>&lt;24 inHg "vácuo baixo, perda de capacidade"</td></tr>
+<tr><td>Taxa de evaporação (projeto–operação)</td><td>38–54 (3 efeitos) · 27–39 (4) · 21–29 (5) kg/m²·h</td><td>Mais de 1,5 vez a taxa de operação → "muito alta"</td></tr>
 </tbody>
 </table>
 
@@ -154,10 +162,26 @@
 </div>
 
 <script>
-var LBL = {"avSobreTeo": "A economia de vapor ({0} kg/kg) supera o máximo teórico de {1} efeitos ({1} kg/kg): verifique a medição do vapor, da vazão de caldo ou do Brix.", "econTeo": "Economia teórica máxima ({0} efeitos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economia real / teórica", "pctEvap": "% de evaporação", "meladuraH": "Xarope produzido", "tasa": "Taxa de evaporação específica", "bxTeorico": "Brix teórico do xarope (pelo vapor)", "avMeladuraLiviana": "Xarope leve ({0} °Bx, < 60): aumenta o tempo de cozimento nas tachas e o consumo de vapor.", "avMeladuraConc": "Xarope muito concentrado ({0} °Bx, > 70): risco de cristalização não controlada e entupimento.", "avEconBaja4": "Economia de vapor baixa ({0} kg/kg, < 3,2 em quádruplo efeito): possível incrustação ou sangria deficiente.", "avEconBaja5": "Economia de vapor baixa ({0} kg/kg, < 4,0 em quíntuplo efeito): revise incrustações ou sangrias.", "avVacioBajo": "Vácuo baixo no condensador ({0} inHg, < 24): perda de capacidade de evaporação.", "avBrixDesv": "Brix real do xarope ({0}) se desvia do teórico pelo vapor ({1}) em mais de 2 pontos: revise o refratômetro ou o fluxo de vapor medido.", "aguaMedida": "Água evaporada (Brix medido)", "econMedida": "Economia de vapor (Brix medido)"};
+var LBL = {"avSobreTeo": "A economia de vapor ({0} kg/kg) supera o máximo teórico de {1} efeitos ({1} kg/kg): verifique a medição do vapor, da vazão de caldo ou do Brix.", "econTeo": "Economia teórica máxima ({0} efeitos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economia real / teórica", "pctEvap": "% de evaporação", "meladuraH": "Xarope produzido", "tasa": "Taxa de evaporação específica", "bxTeorico": "Brix teórico do xarope (pelo vapor)", "avMeladuraLiviana": "Xarope leve ({0} °Bx, < 60): aumenta o tempo de cozimento nas tachas e o consumo de vapor.", "avMeladuraConc": "Xarope muito concentrado ({0} °Bx, > 70): risco de cristalização não controlada e entupimento.", "avEconBaja4": "Economia de vapor baixa ({0} kg/kg, < 3,2 em quádruplo efeito): possível incrustação ou sangria deficiente.", "avEconBaja5": "Economia de vapor baixa ({0} kg/kg, < 4,0 em quíntuplo efeito): revise incrustações ou sangrias.", "avVacioBajo": "Vácuo baixo no condensador ({0} inHg, < 24): perda de capacidade de evaporação.", "avBrixDesv": "Brix real do xarope ({0}) se desvia do teórico pelo vapor ({1}) em mais de 2 pontos: revise o refratômetro ou o fluxo de vapor medido.", "aguaMedida": "Água evaporada (Brix medido)", "econMedida": "Economia de vapor (Brix medido)", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_vacio": "Verifique o vácuo: {0} inHg não é possível, o máximo ao nível do mar é 29.92 inHg.", "av_evap_tasa_alta": "Taxa de evaporação de {0} kg/m²·h, muito alta para {1} efeitos (em operação fica perto de {2}): verifique a área e a vazão de caldo."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -195,7 +219,12 @@ function calcEvaporacion(){
   var avisos=[];
   if(bxr>0&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));
   if(bxr>70)avisos.push(LBL.avMeladuraConc.replace('{0}',f(bxr,1)));
-  if(econ>econTeo)avisos.push(LBL.avSobreTeo.replace('{0}',f(econ,2)).split('{1}').join(numEf));
+  var econMay=ok(econMed)?Math.max(econ,econMed):econ;
+  if(econMay>econTeo)avisos.push(LBL.avSobreTeo.replace('{0}',f(econMay,2)).split('{1}').join(numEf));
+  // Medido en operacion (Birkett, en Rein 2012, tabla 12.1); 50 % mas ya apunta a un dato mal escrito.
+  var ref={3:54,4:39,5:29}[numEf];
+  if(tasa>1.5*ref)avisos.push(pon(LBL.av_evap_tasa_alta,f(tasa,1),numEf,ref));
+  if(vac>29.92)avisos.push(pon(LBL.av_rango_vacio,f(vac,1)));
   if(vac>0&&vac<24)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   aviso('ev_w', avisos.length?avisos.join("\n\n"):null);
 }
@@ -208,6 +237,8 @@ document.querySelectorAll("#ev_flujo,#ev_bxc,#ev_bxt,#ev_bxr,#ev_vap,#ev_area,#e
 });
 try{
   var saved=JSON.parse(localStorage.getItem("spc_calc_evaporacion")||"{}");
+  // Quien nunca cambio el ejemplo viejo recibe el area corregida; un dato propio no se toca.
+  if(saved.ev_area==="3500"&&saved.ev_flujo==="400"&&saved.ev_bxc==="15"&&saved.ev_bxt==="65")delete saved.ev_area;
   CAMPOS.forEach(function(k){if(saved[k]!=null)g(k).value=saved[k]});
 }catch(_){}
 calcEvaporacion();

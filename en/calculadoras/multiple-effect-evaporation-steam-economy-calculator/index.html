@@ -98,7 +98,7 @@
   <div class="sec"><h3>Steam and equipment</h3>
     <div class="grid">
       <div><label for="ev_vap">Steam fed to 1st vessel (t/h)</label><input id="ev_vap" value="100" inputmode="decimal"></div>
-      <div><label for="ev_area">Calandria area (m²)</label><input id="ev_area" value="3500" inputmode="decimal"></div>
+      <div><label for="ev_area">Calandria area (m²)</label><input id="ev_area" value="11000" inputmode="decimal"></div>
       <div><label for="ev_vac">Last effect vacuum (inHg)</label><input id="ev_vac" value="26" inputmode="decimal"></div>
       <div><label for="ev_efectos">Number of effects</label>
         <select id="ev_efectos">
@@ -119,6 +119,12 @@
 
 <aside class="app-cta"><div><strong>Using it at the mill?</strong><span>This calculator and 13 more, offline, in the SugarPlantCalc Android app.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dev_en" rel="noopener" target="_blank">Get it on Google Play</a></aside>
 
+<h2>How this calculation works</h2>
+<p><strong>What it calculates:</strong> How much water is evaporated and how much each kg of steam evaporates.</p>
+<p><strong>How it calculates it:</strong> Water = flow × (1 − inlet Brix / outlet Brix). Economy = water / steam. Example: 400 × (1 − 15 / 65) = 307.7 t/h; with 100 t/h of steam that is 3.08 kg/kg, and with 11,000 m², 28 kg/m²·h.</p>
+<p><strong>Keep in mind:</strong> With N effects, the theoretical maximum is N kg of water per kg of steam. Losses and vapour bleeding reduce it.</p>
+<p><strong>Source:</strong> P. Rein, Cane Sugar Engineering (Spanish ed., 2012): p. 318 (Rillieux) and table 12.1, evaporation rates.</p>
+
 <h2>Theoretical background and formulas</h2>
 <h3>Water evaporated and syrup produced</h3>
 <div class="formula-block">\[\%Evaporation = \left(1-\frac{Bx_{clarified}}{Bx_{syrup,target}}\right)\times100\]</div>
@@ -129,6 +135,7 @@
 <p>The number of effects sets the theoretical ceiling. By Rillieux’s first principle, in an N-effect evaporator 1 kg of steam evaporates at most N kg of water. Actual economy stays below N because of heat losses, boiling-point elevation, juice heating and, above all, vapour bleeding. The second principle explains why bleeding pays off even though it lowers the economy of the set: each kg of vapour taken from effect i for heaters or pans saves i/N kg of direct steam in that equipment. That is why the calculator shows the theoretical maximum and the fraction of it your plant reaches, without treating it as an alarm.</p>
 <h3>Specific evaporation rate</h3>
 <div class="formula-block">\[Rate\,(kg/m^2\cdot h) = \frac{Water_{evaporated}\times1000}{Calandria_{area}}\]</div>
+<p>As a reference, table 12.1 in Rein (Spanish ed., 2012) gives 38 to 54 kg/m²·h for triple effect, 27 to 39 for quadruple and 21 to 29 for quintuple: the low figure is for design and the high one was measured in operation. If your result is much higher, check the area.</p>
 <p>Steam economy depends on the number of effects and, above all, on how much vapour is bled to heaters and pans, as well as on the condition of the calandrias. Each mill has its own normal value, so the calculator reports it but does not compare it with a typical value or flag a fixed minimum: what matters is tracking it against your own plant’s history. The main evaporated water and economy are calculated at the target Brix; if you enter the measured syrup Brix, they are also reported with that value.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> E. Hugot, <em>Handbook of Cane Sugar Engineering</em> (multiple effect evaporation and steam economy); Peter Rein, <em>Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em>.</p>
 
@@ -139,6 +146,7 @@
 <tr><td>Actual syrup Brix</td><td>60 – 70 °Bx</td><td>&lt;60 °Bx "light syrup" · &gt;70 °Bx "very concentrated syrup"</td></tr>
 <tr><td>Steam economy</td><td>Specific to each mill (effects and vapour bleeds)</td><td>Informative: compare it with your plant's history. Warning only if it exceeds the theoretical maximum for N effects</td></tr>
 <tr><td>Condenser vacuum</td><td>≥ 24 inHg</td><td>&lt;24 inHg "low vacuum, loss of capacity"</td></tr>
+<tr><td>Evaporation rate (design–operation)</td><td>38–54 (3 effects) · 27–39 (4) · 21–29 (5) kg/m²·h</td><td>More than 1.5 times the operating rate → "very high"</td></tr>
 </tbody>
 </table>
 
@@ -154,10 +162,26 @@
 </div>
 
 <script>
-var LBL = {"avSobreTeo": "Steam economy ({0} kg/kg) exceeds the theoretical maximum for {1} effects ({1} kg/kg): check the steam, juice flow or Brix measurement.", "econTeo": "Theoretical maximum economy ({0} effects)", "vapMin": "Theoretical minimum steam", "aprov": "Actual / theoretical economy", "pctEvap": "% evaporation", "meladuraH": "Syrup produced", "tasa": "Specific evaporation rate", "bxTeorico": "Theoretical syrup Brix (from steam)", "avMeladuraLiviana": "Light syrup ({0} °Bx, < 60): increases pan boiling time and steam consumption.", "avMeladuraConc": "Very concentrated syrup ({0} °Bx, > 70): risk of uncontrolled crystallisation and plugging.", "avEconBaja4": "Low steam economy ({0} kg/kg, < 3.2 in quadruple effect): possible scaling or poor bleeding.", "avEconBaja5": "Low steam economy ({0} kg/kg, < 4.0 in quintuple effect): check scaling or bleeds.", "avVacioBajo": "Low condenser vacuum ({0} inHg, < 24): loss of evaporation capacity.", "avBrixDesv": "Actual syrup Brix ({0}) deviates from the steam-based theoretical value ({1}) by more than 2 points: check the refractometer or the measured steam flow.", "aguaMedida": "Water evaporated (measured Brix)", "econMedida": "Steam economy (measured Brix)"};
+var LBL = {"avSobreTeo": "Steam economy ({0} kg/kg) exceeds the theoretical maximum for {1} effects ({1} kg/kg): check the steam, juice flow or Brix measurement.", "econTeo": "Theoretical maximum economy ({0} effects)", "vapMin": "Theoretical minimum steam", "aprov": "Actual / theoretical economy", "pctEvap": "% evaporation", "meladuraH": "Syrup produced", "tasa": "Specific evaporation rate", "bxTeorico": "Theoretical syrup Brix (from steam)", "avMeladuraLiviana": "Light syrup ({0} °Bx, < 60): increases pan boiling time and steam consumption.", "avMeladuraConc": "Very concentrated syrup ({0} °Bx, > 70): risk of uncontrolled crystallisation and plugging.", "avEconBaja4": "Low steam economy ({0} kg/kg, < 3.2 in quadruple effect): possible scaling or poor bleeding.", "avEconBaja5": "Low steam economy ({0} kg/kg, < 4.0 in quintuple effect): check scaling or bleeds.", "avVacioBajo": "Low condenser vacuum ({0} inHg, < 24): loss of evaporation capacity.", "avBrixDesv": "Actual syrup Brix ({0}) deviates from the steam-based theoretical value ({1}) by more than 2 points: check the refractometer or the measured steam flow.", "aguaMedida": "Water evaporated (measured Brix)", "econMedida": "Steam economy (measured Brix)", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_vacio": "Check the vacuum: {0} inHg is not possible, the maximum at sea level is 29.92 inHg.", "av_evap_tasa_alta": "Evaporation rate of {0} kg/m²·h, very high for {1} effects (around {2} in operation): check the area and the juice flow."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -195,7 +219,12 @@ function calcEvaporacion(){
   var avisos=[];
   if(bxr>0&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));
   if(bxr>70)avisos.push(LBL.avMeladuraConc.replace('{0}',f(bxr,1)));
-  if(econ>econTeo)avisos.push(LBL.avSobreTeo.replace('{0}',f(econ,2)).split('{1}').join(numEf));
+  var econMay=ok(econMed)?Math.max(econ,econMed):econ;
+  if(econMay>econTeo)avisos.push(LBL.avSobreTeo.replace('{0}',f(econMay,2)).split('{1}').join(numEf));
+  // Medido en operacion (Birkett, en Rein 2012, tabla 12.1); 50 % mas ya apunta a un dato mal escrito.
+  var ref={3:54,4:39,5:29}[numEf];
+  if(tasa>1.5*ref)avisos.push(pon(LBL.av_evap_tasa_alta,f(tasa,1),numEf,ref));
+  if(vac>29.92)avisos.push(pon(LBL.av_rango_vacio,f(vac,1)));
   if(vac>0&&vac<24)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   aviso('ev_w', avisos.length?avisos.join("\n\n"):null);
 }
@@ -208,6 +237,8 @@ document.querySelectorAll("#ev_flujo,#ev_bxc,#ev_bxt,#ev_bxr,#ev_vap,#ev_area,#e
 });
 try{
   var saved=JSON.parse(localStorage.getItem("spc_calc_evaporacion")||"{}");
+  // Quien nunca cambio el ejemplo viejo recibe el area corregida; un dato propio no se toca.
+  if(saved.ev_area==="3500"&&saved.ev_flujo==="400"&&saved.ev_bxc==="15"&&saved.ev_bxt==="65")delete saved.ev_area;
   CAMPOS.forEach(function(k){if(saved[k]!=null)g(k).value=saved[k]});
 }catch(_){}
 calcEvaporacion();

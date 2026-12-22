@@ -50,7 +50,7 @@
       "mainEntity": [
         { "@type": "Question", "name": "¿Qué es la zona metaestable y por qué es la zona de trabajo?", "acceptedAnswer": { "@type": "Answer", "text": "Es el rango de sobresaturación (y entre 1.00 y 1.20) donde los cristales existentes crecen consumiendo la sacarosa disuelta sin que se formen núcleos nuevos espontáneamente; por eso es la condición objetivo durante toda la cocción en el tacho." } },
         { "@type": "Question", "name": "¿Qué pasa si la masa entra en zona lábil (y > 1.30)?", "acceptedAnswer": { "@type": "Answer", "text": "Se produce nucleación espontánea incontrolada, generando \"grano falso\": cristales nuevos no deseados que arruinan la distribución de tamaño de grano de la templa y complican el agotamiento posterior en centrífugas." } },
-        { "@type": "Question", "name": "¿Cómo afecta la pureza al coeficiente de sobresaturación?", "acceptedAnswer": { "@type": "Answer", "text": "Con Brix, temperatura y coeficiente de solubilidad constantes, una pureza menor reduce la sobresaturación calculada, porque hay menos sacarosa disuelta por unidad de agua. Los no-azúcares también cambian la solubilidad de la sacarosa; ese efecto se introduce con el coeficiente de solubilidad." } },
+        { "@type": "Question", "name": "¿Cómo afecta la pureza al coeficiente de sobresaturación?", "acceptedAnswer": { "@type": "Answer", "text": "Con Brix, temperatura y coeficiente de solubilidad constantes, una pureza menor reduce la sobresaturación calculada, porque hay menos sacarosa disuelta por unidad de agua. Los no-azúcares también cambian la solubilidad de la sacarosa; ese efecto entra con el coeficiente de solubilidad, que la calculadora estima si no escribes el tuyo." } },
         { "@type": "Question", "name": "¿Qué significa un resultado \"insaturado\" (y < 1.0)?", "acceptedAnswer": { "@type": "Answer", "text": "Indica que la solución no ha alcanzado el punto de saturación a esa temperatura y concentración: si hubiera cristales presentes, se disolverían en lugar de crecer, por lo que hay que concentrar más o bajar la temperatura para entrar en zona de trabajo." } }
       ]
     },
@@ -93,7 +93,7 @@
       <div><label for="sb_bx">Brix (°Bx)</label><input id="sb_bx" value="78" inputmode="decimal"></div>
       <div><label for="sb_pu">Pureza (%)</label><input id="sb_pu" value="85" inputmode="decimal"></div>
       <div><label for="sb_t">Temperatura (°C)</label><input id="sb_t" value="65" inputmode="decimal"></div>
-      <div><label for="sb_coef">Coef. de solubilidad</label><input id="sb_coef" value="1.0" inputmode="decimal"></div>
+      <div class="full"><label for="sb_coef">Coef. de solubilidad (opcional)</label><input id="sb_coef" value="" inputmode="decimal"><div id="sb_pista" style="font-size:13px;margin-top:6px"></div></div>
     </div>
   </div>
   <div class="res">
@@ -105,6 +105,12 @@
 
 <aside class="app-cta"><div><strong>¿La usas en planta?</strong><span>Esta calculadora y 13 más, sin conexión, en la app SugarPlantCalc para Android.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Dsb_es" rel="noopener" target="_blank">Descargar en Google Play</a></aside>
 
+<h2>Cómo funciona este cálculo</h2>
+<p><strong>Qué calcula:</strong> Si el jarabe puede disolver cristal, hacerlo crecer o formar grano falso.</p>
+<p><strong>Cómo lo calcula:</strong> Divide la relación sacarosa/agua de tu jarabe entre la que tendría saturado a esa temperatura. Las impurezas cambian esa saturación, por eso se aplica un coeficiente. Ejemplo: 3.01 / (3.05 × 0.93) = 1.06.</p>
+<p><strong>Ten en cuenta:</strong> Antes se suponía sacarosa pura; ahora se cuentan las impurezas, y por eso el resultado sale más alto con los mismos datos. El coeficiente es una estimación y cambia con las mieles de cada ingenio.</p>
+<p><strong>Fuente:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): ec. 15.5, 18.1 y 18.5; zonas en la pág. 410.</p>
+
 <h2>Fundamento teórico y fórmulas</h2>
 <h3>Solubilidad de sacarosa pura (correlación de Charles)</h3>
 <div class="formula-block">\[S_{pura}(\%) = 64.397 + 0.07251\,T + 0.0020569\,T^2 - 9.035\times10^{-6}\,T^3\]</div>
@@ -112,7 +118,9 @@
 <div class="formula-block">\[Q_{real} = \frac{Brix\times Pureza/100}{100-Brix} \qquad Q_{sat} = \frac{S_{pura}}{100-S_{pura}}\times C_{sol}\]</div>
 <h3>Coeficiente de sobresaturación</h3>
 <div class="formula-block">\[y = \frac{Q_{real}}{Q_{sat}}\]</div>
-<p>Usa el Brix y la pureza de la fase líquida: si la muestra contiene cristales, calcula primero la miel madre en la calculadora de tachos. El coeficiente de solubilidad (\(C_{sol}\)) corrige la solubilidad de la sacarosa pura por el efecto de los no-azúcares; 1.0 equivale a suponer solubilidad de sacarosa pura. Para mieles de caña de pureza baja la corrección es real (por ejemplo, la curva de Thieme da \(C_{sol} \approx 0.86\) a pureza 60 y 65 °C), así que conviene usar el coeficiente que tu fábrica haya determinado.</p>
+<h3>Coeficiente de solubilidad por impurezas</h3>
+<div class="formula-block">\[C_{sol} = 0.14\,q + 0.25 + 0.75\,e^{-0.4\,q}\]</div>
+<p>Usa el Brix y la pureza de la fase líquida: si la muestra contiene cristales, calcula primero la miel madre en la calculadora de tachos. \(q\) es la relación no-sacarosa/agua. La ecuación es la 18.5 del libro de Rein (2012), con la relación monosacáridos/ceniza igual a 1. Es una estimación: los datos vienen sobre todo de masas de bajo grado y varían entre autores, así que si tu fábrica tiene su propio coeficiente, escríbelo y se usa ese valor. Escribe 1 solo para sacarosa pura.</p>
 <p class="lit-ref"><strong>Literatura de referencia:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (sobresaturación y zonas de cristalización); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (correlación de solubilidad de Charles).</p>
 
 <h2>Rangos operacionales típicos (KPIs)</h2>
@@ -131,7 +139,7 @@
 <div class="faq-list">
 <div class="faq-item"><h3>¿Qué es la zona metaestable y por qué es la zona de trabajo?</h3><p>Es el rango de sobresaturación (y entre 1.00 y 1.20) donde los cristales existentes crecen consumiendo la sacarosa disuelta sin que se formen núcleos nuevos espontáneamente; por eso es la condición objetivo durante toda la cocción en el tacho.</p></div>
 <div class="faq-item"><h3>¿Qué pasa si la masa entra en zona lábil (y > 1.30)?</h3><p>Se produce nucleación espontánea incontrolada, generando "grano falso": cristales nuevos no deseados que arruinan la distribución de tamaño de grano de la templa y complican el agotamiento posterior en centrífugas.</p></div>
-<div class="faq-item"><h3>¿Cómo afecta la pureza al coeficiente de sobresaturación?</h3><p>Con Brix, temperatura y coeficiente de solubilidad constantes, una pureza menor reduce la sobresaturación calculada, porque hay menos sacarosa disuelta por unidad de agua. Los no-azúcares también cambian la solubilidad de la sacarosa; ese efecto se introduce con el coeficiente de solubilidad.</p></div>
+<div class="faq-item"><h3>¿Cómo afecta la pureza al coeficiente de sobresaturación?</h3><p>Con Brix, temperatura y coeficiente de solubilidad constantes, una pureza menor reduce la sobresaturación calculada, porque hay menos sacarosa disuelta por unidad de agua. Los no-azúcares también cambian la solubilidad de la sacarosa; ese efecto entra con el coeficiente de solubilidad, que la calculadora estima si no escribes el tuyo.</p></div>
 <div class="faq-item"><h3>¿Qué significa un resultado "insaturado" (y < 1.0)?</h3><p>Indica que la solución no ha alcanzado el punto de saturación a esa temperatura y concentración: si hubiera cristales presentes, se disolverían en lugar de crecer, por lo que hay que concentrar más o bajar la temperatura para entrar en zona de trabajo.</p></div>
 </div>
 
@@ -140,10 +148,26 @@
 </div>
 
 <script>
-var LBL = {"solPura": "Solubilidad sacarosa pura", "solGagua": "Solubilidad (g/100 g agua)", "relSacagua": "Relación sacarosa/agua real", "relSat": "Relación en saturación", "avTemp": "La correlación de solubilidad se verificó entre 0 y 90 °C: fuera de ese intervalo el resultado es una extrapolación.", "avLabil": "Zona lábil (y = {0}): nucleación espontánea, riesgo de grano falso.", "avIntermedia": "Zona intermedia (y = {0}): pueden aparecer núcleos sobre los cristales existentes.", "avMetaestable": "Zona metaestable (y = {0}): el cristal crece sin formar núcleos nuevos. Es la zona de trabajo.", "avInsaturada": "Insaturada (y = {0}): la fase líquida no está saturada y los cristales pueden disolverse. Verifica la temperatura y la composición de la fase líquida.", "avSaturada": "Saturación (y = 1.000): la fase líquida está en el punto de saturación; el cristal ni crece ni se disuelve."};
+var LBL = {"solPura": "Solubilidad sacarosa pura", "solGagua": "Solubilidad (g/100 g agua)", "relSacagua": "Relación sacarosa/agua real", "relSat": "Relación en saturación", "avTemp": "La correlación de solubilidad se verificó entre 0 y 90 °C: fuera de ese intervalo el resultado es una extrapolación.", "avLabil": "Zona lábil (y = {0}): nucleación espontánea, riesgo de grano falso.", "avIntermedia": "Zona intermedia (y = {0}): pueden aparecer núcleos sobre los cristales existentes.", "avMetaestable": "Zona metaestable (y = {0}): el cristal crece sin formar núcleos nuevos. Es la zona de trabajo.", "avInsaturada": "Insaturada (y = {0}): la fase líquida no está saturada y los cristales pueden disolverse. Verifica la temperatura y la composición de la fase líquida.", "avSaturada": "Saturación (y = 1.000): la fase líquida está en el punto de saturación; el cristal ni crece ni se disuelve.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_temp": "Revisa la temperatura: {0} °C está fuera de 0–110 °C.", "av_sol_coef_rango": "No se puede estimar el coeficiente de solubilidad para esta composición (más de 6 partes de no-sacarosa por parte de agua). Escribe el de tu fábrica.", "coef_estimado": "Coeficiente estimado: {0} (Rein). Para usar el de tu fábrica, escríbelo arriba.", "d_coef_usado": "Coeficiente de solubilidad usado"};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -153,20 +177,27 @@ function set(id,v){var e=g(id);if(e)e.textContent=v}
 function tabla(id,filas){var e=g(id);if(!e)return;e.innerHTML=filas.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="font-weight:400;text-align:right;max-width:62%">'+r[1]+'</span></div>'}).join("")}
 function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';e.textContent='';return}e.style.display='block';e.textContent=msg}
 
+function errTemp(t){return (ok(t)&&(t<0||t>110))?pon(LBL.av_rango_temp,f(t,1)):null}
+function pista(id,r){var e=g(id);if(e)e.textContent=(r.valida&&r.est)?pon(LBL.coef_estimado,f(r.coef,2)):""}
 function solPuraPct(t){return 64.397+0.07251*t+0.0020569*t*t-9.035e-6*t*t*t}
 function calcSolub(brix,pureza,temp,coef){
-  // Auditoria 02: pureza > 100 % o coeficiente 0 son datos invalidos; 1.0 es una hipotesis explicita.
-  if(!(brix>0)||brix>=100||!(pureza>0)||pureza>100||!ok(temp)||!(coef>0))return{valida:false};
+  // Auditoria 02: pureza > 100 % o coeficiente 0 son datos invalidos; vacio = se estima.
+  if(!(brix>0)||brix>=100||!(pureza>0)||pureza>100||!ok(temp)||(!isNaN(coef)&&!(coef>0)))return{valida:false};
+  // Auditoria 03 (C1): sin coeficiente de planta se estima con Rein (2012), ec. 18.5, monosacaridos/ceniza = 1.
+  var est=isNaN(coef),ns=brix*(1-pureza/100)/(100-brix),err=errTemp(temp)||((est&&ns>6)?LBL.av_sol_coef_rango:null);
+  if(err)return{valida:false,error:err};
+  if(est)coef=0.14*ns+0.25+0.75*Math.exp(-0.4*ns);
   var satPura=solPuraPct(temp);
   var gAgua=satPura<100?100*satPura/(100-satPura):0;
   var qSatPura=satPura<100?satPura/(100-satPura):0;
   var qSat=qSatPura*coef;
   var sacarosa=brix*pureza/100,agua=100-brix;
   var q=sacarosa/agua,y=qSat>0?q/qSat:0;
-  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,temp:temp};
+  return{valida:true,satPura:satPura,gAgua:gAgua,q:q,qSat:qSat,y:y,temp:temp,coef:coef,est:est};
 }
 function avisoSolub(r){
   // Misma clasificacion que Calculos.avisoSobresaturacion (app).
+  if(r.error)return r.error;
   if(!r.valida||!(r.y>0))return null;
   if(r.temp<0||r.temp>90)return LBL.avTemp;
   if(Math.abs(r.y-1)<0.0005)return LBL.avSaturada;
@@ -176,9 +207,11 @@ function avisoSolub(r){
   return LBL.avInsaturada.replace('{0}',f(r.y,2));
 }
 function calcSolubilidad(){
-  var r=calcSolub(n('sb_bx'),n('sb_pu'),n('sb_t'),n('sb_coef'));
+  var r=calcSolub(n('sb_bx'),n('sb_pu'),n('sb_t'),op('sb_coef'));
   set('sb_y', r.valida?f(r.y,3):"—");
+  pista('sb_pista',r);
   tabla('sb_det', r.valida?[
+    [LBL.d_coef_usado,f(r.coef,3)],
     [LBL.solPura,f(r.satPura,2)+" %"],
     [LBL.solGagua,f(r.gAgua,1)],
     [LBL.relSacagua,f(r.q,3)],
@@ -195,7 +228,7 @@ document.querySelectorAll("#sb_bx,#sb_pu,#sb_t,#sb_coef").forEach(function(e){
 });
 try{
   var saved=JSON.parse(localStorage.getItem("spc_calc_solubilidad")||"{}");
-  CAMPOS.forEach(function(k){if(saved[k]!=null)g(k).value=saved[k]});
+  CAMPOS.forEach(function(k){if(saved[k]!=null&&!(k==="sb_coef"&&saved[k]==="1.0"))g(k).value=saved[k]});
 }catch(_){}
 calcSolubilidad();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_solubilidad",JSON.stringify(o))}catch(_){}});

@@ -106,6 +106,11 @@
 
 <aside class="app-cta"><div><strong>Using it at the mill?</strong><span>This calculator and 13 more, offline, in the SugarPlantCalc Android app.</span></div><a class="app-cta-btn" href="https://play.google.com/store/apps/details?id=com.ingenio.calc&referrer=utm_source%3Dsugarplantcalc.com%26utm_medium%3Dweb%26utm_campaign%3Drend_en" rel="noopener" target="_blank">Get it on Google Play</a></aside>
 
+<h2>How this calculation works</h2>
+<p><strong>What it calculates:</strong> How much sugar was obtained per tonne of cane and what share of the cane Pol was recovered.</p>
+<p><strong>How it calculates it:</strong> Sugar / cane × 100. Example: 120 / 1500 = 8.00 %, or 80 kg per tonne. Recovery is that yield × sugar Pol / cane Pol.</p>
+<p><strong>Keep in mind:</strong> Use data from the same period. It does not count sugar in process or stock changes.</p>
+
 <h2>Theoretical background and formulas</h2>
 <h3>Industrial yield</h3>
 <div class="formula-block">\[Yield(\%) = \frac{Sugar_{produced}}{Cane_{milled}} \times 100\]</div>
@@ -140,10 +145,26 @@
 </div>
 
 <script>
-var LBL = {"recobrado": "Pol recovery", "avImposible": "Industrial yield exceeds the cane's Pol: it is physically impossible to recover more sugar than the cane carried. Check the units of sugar produced and cane milled."};
+var LBL = {"recobrado": "Pol recovery", "avImposible": "Industrial yield exceeds the cane's Pol: it is physically impossible to recover more sugar than the cane carried. Check the units of sugar produced and cane milled.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_pol": "Check the Pol: {0} % is not possible, the maximum is 100 %.", "av_rend_mas_que_cana": "Sugar produced cannot be greater than cane crushed: check both amounts and their units."};
 
 function g(id){return document.getElementById(id)}
-function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s))return NaN;return parseFloat(s.replace(",","."))}
+function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+// Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
+function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
+function preguntaComa(e){
+  var v=String(e.value).trim(),c=e._coma;
+  if(!dudosa(v)){if(c){c.remove();e._coma=null}return}
+  if(c)c.remove();
+  var a=v.replace(",",""),b=String(parseFloat(v.replace(",",".")));
+  c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
+  c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
+  [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+  e.insertAdjacentElement("afterend",c);e._coma=c;
+}
+document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
+function n(id){var e=g(id);if(!e)return NaN;var s=String(e.value==null?"":e.value).trim();if(!/^[+-]?(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/.test(s)||dudosa(s))return NaN;return parseFloat(s.replace(",","."))}
 // Auditoria 02: campo vacio o mal escrito = NaN (dato ausente), nunca 0. Coma o punto decimal.
 function ok(x){return isFinite(x)}
 function pct(x){return isFinite(x)&&x>0&&x<=100}
@@ -156,6 +177,8 @@ function aviso(id,msg){var e=g(id);if(!e)return;if(!msg){e.style.display='none';
 function calcRendimiento(){
   var az=n('rf_az'),cana=n('rf_cana'),pol=n('rf_pol'),paz=n('rf_paz');
   if(!ok(az)||az<0||!(cana>0)){set('rf_rend','—');set('rf_kg','—');tabla('rf_det',[]);aviso('rf_w',null);return}
+  var err=pol>100?pon(LBL.av_rango_pol,f(pol,1)):(paz>100?pon(LBL.av_rango_pol,f(paz,1)):(az>cana?LBL.av_rend_mas_que_cana:null));
+  if(err){set('rf_rend','—');set('rf_kg','—');tabla('rf_det',[]);aviso('rf_w',err);return}
   var rend=az/cana*100,kg=az*1000/cana,hayPol=pol>0&&pol<=100,fp=pct(paz)?paz/100:1,rec=hayPol?rend*fp/pol*100:0;
   set('rf_rend',f(rend,2));set('rf_kg',f(kg,1));
   tabla('rf_det', hayPol?[[LBL.recobrado,f(rec,1)+" %"]]:[]);
