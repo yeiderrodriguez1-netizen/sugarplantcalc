@@ -109,9 +109,11 @@
       </div>
     </div>
   </div>
-  <div class="res">
+  <div class="res" style="grid-template-columns:1fr 1fr">
     <div class="rc"><div class="lb">Agua evaporada total</div><div class="vl" id="ev_agua">—</div><div class="un">t/h</div></div>
     <div class="rc"><div class="lb">Economía de vapor</div><div class="vl" id="ev_econ">—</div><div class="un">kg/kg</div></div>
+    <div class="rc"><div class="lb" id="ev_vminl">Vapor mínimo con 4 efectos</div><div class="vl" id="ev_vmin">—</div><div class="un">t/h</div></div>
+    <div class="rc"><div class="lb" id="ev_aprl">Aprovechamiento del máximo de 4 efectos</div><div class="vl" id="ev_apr">—</div><div class="un">%</div></div>
   </div>
   <div class="warn" id="ev_w"></div>
   <div class="det"><h4>Detalle</h4><div id="ev_det"></div></div>
@@ -122,7 +124,7 @@
 <h2>Cómo funciona este cálculo</h2>
 <p><strong>Qué calcula:</strong> Cuánta agua se evapora y cuánta evapora cada kg de vapor.</p>
 <p><strong>Cómo lo calcula:</strong> Agua = flujo × (1 − Brix de entrada / Brix de salida). Economía = agua / vapor. Ejemplo: 400 × (1 − 15 / 65) = 307.7 t/h; con 100 t/h de vapor son 3.08 kg/kg, y con 11 000 m², 28 kg/m²·h.</p>
-<p><strong>Ten en cuenta:</strong> Con N efectos, el máximo teórico es N kg de agua por kg de vapor. Las pérdidas y las extracciones de vapor lo bajan.</p>
+<p><strong>Ten en cuenta:</strong> Con N efectos, el máximo teórico es N kg de agua por kg de vapor. Las pérdidas y las extracciones de vapor lo bajan. El agua y la economía salen de tus datos y no cambian al elegir los efectos; cambian el vapor mínimo y el aprovechamiento.</p>
 <p><strong>Fuente:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): pág. 318 (Rillieux) y tabla 12.1, tasas de evaporación.</p>
 
 <h2>Fundamento teórico y fórmulas</h2>
@@ -163,7 +165,7 @@
 </div>
 
 <script>
-var LBL = {"avSobreTeo": "La economía de vapor calculada al Brix objetivo ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): con ese vapor no se llega a ese Brix. Revisa el vapor, el flujo de jugo o el Brix.", "econTeo": "Economía teórica máxima ({0} efectos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economía al Brix objetivo / teórica", "pctEvap": "% de evaporación", "meladuraH": "Meladura producida", "tasa": "Tasa de evaporación específica", "bxTeorico": "Brix meladura teórico (por vapor)", "avMeladuraLiviana": "Meladura liviana ({0} °Bx, < 60): aumenta el tiempo de cocción en tachos y el consumo de vapor.", "avMeladuraConc": "Meladura muy concentrada ({0} °Bx, > 70): riesgo de cristalización no controlada y taponamiento.", "avEconBaja4": "Economía de vapor baja ({0} kg/kg, < 3.2 en cuádruple): posible incrustación o purga deficiente.", "avEconBaja5": "Economía de vapor baja ({0} kg/kg, < 4.0 en quíntuple): revisa incrustaciones o sangrados.", "avVacioBajo": "Vacío bajo en el condensador ({0} inHg, < 24): pérdida de capacidad de evaporación.", "avBrixDesv": "Brix de meladura real ({0}) se desvía del teórico por vapor ({1}) por más de 2 puntos: revisa el refractómetro o el flujo de vapor medido.", "aguaMedida": "Agua evaporada (Brix medido)", "econMedida": "Economía de vapor (Brix medido)", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_vacio": "Revisa el vacío: {0} inHg pasa de 29.92 inHg, la presión atmosférica normal a nivel del mar.", "av_evap_tasa_alta": "Tasa de evaporación de {0} kg/m²·h, muy alta para {1} efectos (en operación ronda {2}): revisa el área y el flujo de jugo.", "av_evap_sobre_teorico_medido": "La economía de vapor con el Brix medido ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): revisa la medición del vapor, del flujo de jugo o del Brix.", "av_evap_brix_medido": "Revisa el Brix real de la meladura: {0} °Bx no es posible con un jugo de {1} °Bx. Debe quedar entre ese valor y 100. No se usó en el cálculo.", "r_aprovechamiento_medido": "Economía con Brix medido / teórica"};
+var LBL = {"avSobreTeo": "La economía de vapor calculada al Brix objetivo ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): con ese vapor no se llega a ese Brix. Revisa el vapor, el flujo de jugo o el Brix.", "econTeo": "Economía teórica máxima ({0} efectos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economía al Brix objetivo / teórica", "pctEvap": "% de evaporación", "meladuraH": "Meladura producida", "tasa": "Tasa de evaporación específica", "bxTeorico": "Brix meladura teórico (por vapor)", "avMeladuraLiviana": "Meladura liviana ({0} °Bx, < 60): aumenta el tiempo de cocción en tachos y el consumo de vapor.", "avMeladuraConc": "Meladura muy concentrada ({0} °Bx, > 70): riesgo de cristalización no controlada y taponamiento.", "avEconBaja4": "Economía de vapor baja ({0} kg/kg, < 3.2 en cuádruple): posible incrustación o purga deficiente.", "avEconBaja5": "Economía de vapor baja ({0} kg/kg, < 4.0 en quíntuple): revisa incrustaciones o sangrados.", "avVacioBajo": "Vacío bajo en el condensador ({0} inHg, < 24): pérdida de capacidad de evaporación.", "avBrixDesv": "Brix de meladura real ({0}) se desvía del teórico por vapor ({1}) por más de 2 puntos: revisa el refractómetro o el flujo de vapor medido.", "aguaMedida": "Agua evaporada (Brix medido)", "econMedida": "Economía de vapor (Brix medido)", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_vacio": "Revisa el vacío: {0} inHg pasa de 29.92 inHg, la presión atmosférica normal a nivel del mar.", "av_evap_tasa_alta": "Tasa de evaporación de {0} kg/m²·h, muy alta para {1} efectos (en operación ronda {2}): revisa el área y el flujo de jugo.", "av_evap_sobre_teorico_medido": "La economía de vapor con el Brix medido ({0} kg/kg) supera el máximo teórico de {1} efectos ({1} kg/kg): revisa la medición del vapor, del flujo de jugo o del Brix.", "av_evap_brix_medido": "Revisa el Brix real de la meladura: {0} °Bx no es posible con un jugo de {1} °Bx. Debe quedar entre ese valor y 100. No se usó en el cálculo.", "r_aprovechamiento_medido": "Economía con Brix medido / teórica", "r_vapor_minimo_n": "Vapor mínimo con {0} efectos", "r_aprovechamiento_n": "Aprovechamiento del máximo de {0} efectos"};
 
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
@@ -204,7 +206,9 @@ function calcEvaporacion(){
   var flujo=n('ev_flujo'),bxc=n('ev_bxc'),bxt=n('ev_bxt'),bxr=n('ev_bxr'),vap=n('ev_vap'),
       numEf=parseInt(g('ev_efectos').value||"4",10),area=n('ev_area'),vac=n('ev_vac');
   var invalido=!(flujo>0)||!(bxc>0)||!(bxt>0)||bxt>=100||!(vap>0)||!(area>0)||bxt<=bxc||!(numEf>=1);
-  if(invalido){["ev_agua","ev_econ"].forEach(function(id){set(id,'—')});tabla('ev_det',[]);aviso('ev_w',null);return}
+  // Lo que cambia con el numero de efectos va a la vista, con el numero en el titulo.
+  set('ev_vminl',pon(LBL.r_vapor_minimo_n,numEf));set('ev_aprl',pon(LBL.r_aprovechamiento_n,numEf));
+  if(invalido){["ev_agua","ev_econ","ev_vmin","ev_apr"].forEach(function(id){set(id,'—')});tabla('ev_det',[]);aviso('ev_w',null);return}
   var pctEvap=(1-(bxc/bxt))*100;
   var aguaH=flujo*(pctEvap/100);
   var meladuraH=flujo-aguaH;
@@ -214,14 +218,12 @@ function calcEvaporacion(){
   var tasa=(aguaH*1000)/area;
   // Proyeccion al objetivo y, si hay lectura coherente, estimacion con el Brix medido.
   var hayMed=bxr>bxc&&bxr<100,aguaMed=hayMed?flujo*(1-bxc/bxr):NaN,econMed=aguaMed/vap;
-  set('ev_agua',f(aguaH,2));set('ev_econ',f(econ,2));
+  set('ev_agua',f(aguaH,2));set('ev_econ',f(econ,2));set('ev_vmin',f(vapMin,2));set('ev_apr',f(aprov,1));
   tabla('ev_det',[
     [LBL.pctEvap,f(pctEvap,2)+" %"],
     [LBL.meladuraH,f(meladuraH,2)+" t/h"],
     [LBL.tasa,f(tasa,1)+" kg/m²·h"],
     [LBL.econTeo.replace('{0}',numEf),f(econTeo,2)+" kg/kg"],
-    [LBL.vapMin,f(vapMin,2)+" t/h"],
-    [LBL.aprov,f(aprov,1)+" %"],
     [LBL.aguaMedida,hayMed?f(aguaMed,2)+" t/h":"—"],
     [LBL.econMedida,hayMed?f(econMed,2)+" kg/kg":"—"],
     [LBL.r_aprovechamiento_medido,hayMed?f(econMed/econTeo*100,1)+" %":"—"]
