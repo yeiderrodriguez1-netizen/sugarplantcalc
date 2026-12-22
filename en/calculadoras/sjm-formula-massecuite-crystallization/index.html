@@ -179,6 +179,9 @@ function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
   if(v>0&&v<0.5*Math.pow(10,-m))return"< "+Math.pow(10,-m).toFixed(m);
   var l=String(parseFloat(v.toFixed(m)));return (l.split(".")[1]||"").length<d?c:l}
+// Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
+function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
+function menos(a,b){return mas(-a,-b)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -255,7 +258,7 @@ function calcTachos(){
   set('tc_y', (sol.valida&&bxMiel>0)?f(sol.y,3):"—");
   set('tc_pc',f(pctCristal,1));
   // Fuera de 0-100 % no es un rendimiento: queda el aviso y no el numero.
-  set('tc_sjm',(sjm<0||sjm>100)?"—":f(sjm,1));
+  set('tc_sjm',(menos(sjm,0)||mas(sjm,100))?"—":f(sjm,1));
   pista('tc_pista',crNeg?{}:sol);
   tabla('tc_det',[
     [LBL.d_coef_usado, sol.valida?f(sol.coef,3):"—"],
@@ -266,9 +269,9 @@ function calcTachos(){
   ]);
   var avisos=[];
   if(pum<pumm||pum>pul)avisos.push(LBL.avPurezaInc.replace('{0}',f(pum,1)).replace('{1}',f(pumm,1)).replace('{2}',f(pul,1)));
-  if(sjm<0||sjm>100||crNeg||pctCristal>100)avisos.push(LBL.avInvalido);
+  if(menos(sjm,0)||mas(sjm,100)||crNeg||pctCristal>100)avisos.push(LBL.avInvalido);
   if(!crNeg){var az=avisoSolub(sol);if(az)avisos.push(az);}
-  if(!crNeg&&pctCristal<30)avisos.push(LBL.avBajoCristal.replace('{0}',f(pctCristal,1)));
+  if(!crNeg&&menos(pctCristal,30))avisos.push(LBL.avBajoCristal.replace('{0}',f(pctCristal,1)));
   if(vac>0&&vac<25)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   if(vac>29.92)avisos.push(pon(LBL.av_rango_vacio,lec(vac,1)));
   aviso('tc_w', avisos.length?avisos.join("\n\n"):null);

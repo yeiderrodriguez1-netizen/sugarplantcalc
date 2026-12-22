@@ -16,6 +16,7 @@
     gtag('config', GA_ID);
   }
 
+  var editando = false;
   function showBanner() {
     if (!banner) return;
     banner.hidden = false;
@@ -23,6 +24,7 @@
   }
   function hideBanner() {
     if (!banner) return;
+    editando = false;
     banner.classList.remove('show');
     setTimeout(function () { if (!banner.classList.contains('show')) banner.hidden = true; }, 350);
   }
@@ -44,6 +46,8 @@
   }
   window.addEventListener('storage', function (e) {
     if (e.key !== STORAGE_KEY) return;
+    // La decision tomada en otra pestana cierra aqui el aviso inicial, no uno que el usuario abrio.
+    if ((e.newValue === 'granted' || e.newValue === 'denied') && !editando) hideBanner();
     if (e.newValue === 'denied') stopGA();
     else if (e.newValue === 'granted') { window['ga-disable-' + GA_ID] = false; loadGA(); }
   });
@@ -61,6 +65,6 @@
   if (rejectBtn) rejectBtn.addEventListener('click', function () { applyConsent('denied'); hideBanner(); });
 
   prefLinks.forEach(function (link) {
-    link.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+    link.addEventListener('click', function (e) { e.preventDefault(); editando = true; showBanner(); });
   });
 })();

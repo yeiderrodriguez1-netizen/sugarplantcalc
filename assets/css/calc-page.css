@@ -19,6 +19,7 @@ article .intro p:first-child{font-size:16px;color:var(--text-main)}
 .kpi-table th{color:var(--accent-gold);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
 .kpi-table td{color:var(--text-muted)}
 .kpi-table td:first-child{color:var(--text-main);font-weight:500}
+@media(max-width:480px){.kpi-table th,.kpi-table td{padding:8px 6px;overflow-wrap:anywhere;hyphens:auto}.kpi-table th{letter-spacing:0}}
 .lit-ref{font-size:13px;font-style:italic}
 .related-calc{font-size:14px;margin-top:10px}
 .related-calc a{color:var(--accent-gold)}

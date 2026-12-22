@@ -176,6 +176,13 @@ function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.
 function lecF(v,lim,d,m){m=m||4;if(!isFinite(v)||!isFinite(lim)||Math.abs(v-lim)<=1e-9)return lec(v,d,m);
   for(var k=m;k<=8;k++){var s=lec(v,d,k),x=Number(s);if(isNaN(x))return s;if(x!==lim&&(x<lim)===(v<lim))return s}
   return(v<lim?"< ":"> ")+lec(lim,d,m)}
+// Suma de productos exactamente cero, con los decimales escritos: 13.2 / 1.1 da 11.999... y una jarra
+// justo en el minimo se descartaba. No es un margen. Igual que Calculos.sumaCero.
+function sumaCero(T){try{
+  var P=T.map(function(t){return t.reduce(function(p,x){var m=/^(-?)(\d+)\.?(\d*)(?:e([+-]\d+))?$/.exec(String(x));
+    return[p[0]*BigInt(m[1]+m[2]+m[3]),p[1]+Number(m[4]||0)-m[3].length]},[BigInt(1),0])});
+  var e=Math.min.apply(null,P.map(function(p){return p[1]}));
+  return P.reduce(function(s,p){return s+p[0]*BigInt("1"+"0".repeat(p[1]-e))},BigInt(0))===BigInt(0)}catch(x){return false}}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -257,7 +264,8 @@ function calcJarras(){
     set('j_ml'+i, (montajeOk&&ppm>0)? mlJ(ml)+" mL":"—");
     // Hallazgo 02: un 0 escrito es una medicion; un campo vacio es una lectura que falta.
     var hayVel=montajeOk&&ok(alt)&&alt>=0&&tm>0;
-    var vel=hayVel?alt/tm:0;
+    // Justo en un limite vale el limite, no el cociente binario.
+    var vel=!hayVel?0:(sumaCero([[alt],[-VEL_MIN,tm]])?VEL_MIN:(VEL_MAX>0&&sumaCero([[alt],[-VEL_MAX,tm]])?VEL_MAX:alt/tm));
     var valida=montajeOk&&ppm>0&&ok(ntu)&&ntu>=0;
     var okVel=hayVel&&vel>=VEL_MIN;
     var okTurb=valida&&ntu<=TURB_OBJ;

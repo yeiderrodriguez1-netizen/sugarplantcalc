@@ -178,6 +178,16 @@ function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.
 function lecF(v,lim,d,m){m=m||4;if(!isFinite(v)||!isFinite(lim)||Math.abs(v-lim)<=1e-9)return lec(v,d,m);
   for(var k=m;k<=8;k++){var s=lec(v,d,k),x=Number(s);if(isNaN(x))return s;if(x!==lim&&(x<lim)===(v<lim))return s}
   return(v<lim?"< ":"> ")+lec(lim,d,m)}
+// Suma de productos exactamente cero, con los decimales escritos: 13.2 / 1.1 da 11.999... y una jarra
+// justo en el minimo se descartaba. No es un margen. Igual que Calculos.sumaCero.
+function sumaCero(T){try{
+  var P=T.map(function(t){return t.reduce(function(p,x){var m=/^(-?)(\d+)\.?(\d*)(?:e([+-]\d+))?$/.exec(String(x));
+    return[p[0]*BigInt(m[1]+m[2]+m[3]),p[1]+Number(m[4]||0)-m[3].length]},[BigInt(1),0])});
+  var e=Math.min.apply(null,P.map(function(p){return p[1]}));
+  return P.reduce(function(s,p){return s+p[0]*BigInt("1"+"0".repeat(p[1]-e))},BigInt(0))===BigInt(0)}catch(x){return false}}
+// Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
+function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
+function menos(a,b){return mas(-a,-b)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -212,12 +222,15 @@ function calcEvaporacion(){
   var pctEvap=(1-(bxc/bxt))*100;
   var aguaH=flujo*(pctEvap/100);
   var meladuraH=flujo-aguaH;
-  var econ=aguaH/vap;
+  // Justo en el maximo teorico vale N, no 4.000000000000001: agua = N x vapor.
+  var enMax=function(b){return sumaCero([[flujo,b],[-flujo,bxc],[-numEf,vap,b]])};
+  var econ=enMax(bxt)?numEf:aguaH/vap;
   // Rillieux (1er principio): con N efectos 1 kg de vapor evapora como maximo N kg de agua.
   var econTeo=numEf,vapMin=aguaH/numEf,aprov=econ/econTeo*100;
   var tasa=(aguaH*1000)/area;
   // Proyeccion al objetivo y, si hay lectura coherente, estimacion con el Brix medido.
-  var hayMed=bxr>bxc&&bxr<100,aguaMed=hayMed?flujo*(1-bxc/bxr):NaN,econMed=aguaMed/vap;
+  var hayMed=bxr>bxc&&bxr<100,mismo=bxr===bxt,
+      aguaMed=!hayMed?NaN:(mismo?aguaH:flujo*(1-bxc/bxr)),econMed=!hayMed?NaN:(mismo?econ:(enMax(bxr)?numEf:aguaMed/vap));
   set('ev_agua',f(aguaH,2));set('ev_econ',f(econ,2));set('ev_vmin',f(vapMin,2));set('ev_apr',f(aprov,1));
   tabla('ev_det',[
     [LBL.pctEvap,f(pctEvap,2)+" %"],
@@ -238,7 +251,7 @@ function calcEvaporacion(){
   if(econMed>econTeo)avisos.push(pon(LBL.av_evap_sobre_teorico_medido,lecF(econMed,econTeo,2,2),numEf));
   // Medido en operacion (Birkett, en Rein 2012, tabla 12.1); 50 % mas ya apunta a un dato mal escrito.
   var ref={3:54,4:39,5:29}[numEf];
-  if(tasa>1.5*ref)avisos.push(pon(LBL.av_evap_tasa_alta,f(tasa,1),numEf,ref));
+  if(mas(tasa,1.5*ref))avisos.push(pon(LBL.av_evap_tasa_alta,f(tasa,1),numEf,ref));
   if(vac>29.92)avisos.push(pon(LBL.av_rango_vacio,lec(vac,1)));
   if(vac>0&&vac<24)avisos.push(LBL.avVacioBajo.replace('{0}',f(vac,1)));
   aviso('ev_w', avisos.length?avisos.join("\n\n"):null);

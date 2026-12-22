@@ -160,6 +160,9 @@ var LBL = {"densidadJugo": "Densidade do caldo", "flujoMasico": "Vazão mássica
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+// Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
+function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
+function menos(a,b){return mas(-a,-b)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -209,7 +212,7 @@ function calcFloc(){
   if(cs<0.3)av.push(LBL.avSolBaja);
   if(ppm<1)av.push(LBL.avDosisBaja);
   if(ppm>6)av.push(LBL.avDosisAlta);
-  if(dur>0&&dur<1.5)av.push(LBL.avBatch);
+  if(dur>0&&menos(dur,1.5))av.push(LBL.avBatch);
   aviso('f_w', av.length?av.join("\n\n"):null);
 }
 
