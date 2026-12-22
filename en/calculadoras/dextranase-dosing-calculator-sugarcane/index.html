@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/en/calculadoras/dextranase-dosing-calculator-sugarcane/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "What level of dextran in juice is considered severe?", "acceptedAnswer": { "@type": "Answer", "text": "Above 500 ppm is considered severe dextran, with high risk of increased viscosity, needle-like crystal elongation and false grain in the pans." } },
-        { "@type": "Question", "name": "What is the optimal temperature for dosing dextranase?", "acceptedAnswer": { "@type": "Answer", "text": "The calculator uses 45–60 °C as its working profile; Eggleston reports an optimum near 55 °C and pH 5.5. Above the profile the enzyme is thermally inactivated and below it acts too slowly. Check the values on the product data sheet." } },
+        { "@type": "Question", "name": "What is the optimal temperature for dosing dextranase?", "acceptedAnswer": { "@type": "Answer", "text": "The calculator uses 45–60 °C as its working profile; Eggleston reports an optimum near 55 °C and pH 5.5. Above the profile the enzyme may be inactivated (the limit depends on the product) and below it acts too slowly. Check the values on the product data sheet." } },
         { "@type": "Question", "name": "Why does retention time matter in addition to dose?", "acceptedAnswer": { "@type": "Answer", "text": "The enzyme needs at least 10 minutes of contact with the juice to effectively hydrolyse the dextran; a correct dose with insufficient retention time will not achieve the expected effect." } },
         { "@type": "Question", "name": "What does the \"double failure\" alert mean?", "acceptedAnswer": { "@type": "Answer", "text": "It appears when temperature is out of the optimal range AND retention time is low at the same time, indicating the enzyme is likely not effective at all, not just partially." } }
       ]
@@ -118,7 +118,7 @@
 <h2>How this calculation works</h2>
 <p><strong>What it calculates:</strong> How much dextranase you need and the pump flow.</p>
 <p><strong>How it calculates it:</strong> Flow (t/h) × dose (ppm) = g/h. Divided by density and dilution it gives the pump L/h. Example: 450 × 20 = 9000 g/h; that is 8.04 L/h of product, or 80.4 L/h at 10 %.</p>
-<p><strong>Keep in mind:</strong> The dose depends on the product activity: follow its data sheet. Above about 60 °C the enzyme becomes inactive.</p>
+<p><strong>Keep in mind:</strong> The dose depends on the product activity: follow its data sheet. Above about 60 °C the enzyme may be inactivated; the exact limit depends on the product.</p>
 <p><strong>Source:</strong> P. Rein, Cane Sugar Engineering (Spanish ed., 2012): pp. 366–367, temperature and point of application.</p>
 
 <h2>Theoretical background and formulas</h2>
@@ -126,7 +126,7 @@
 <div class="formula-block">\[Enzyme_{g/h} = Juice_{flow}\,(t/h) \times Target_{dose}\,(ppm)\]</div>
 <h3>Dosing pump flow (diluted enzyme)</h3>
 <div class="formula-block">\[Q_{pump}\,(L/h) = \frac{Enzyme_{g/h}/\rho_{enzyme}}{1000 \times (Dilution_{\%}/100)}\]</div>
-<p>The effective dextranase dose depends on temperature and retention time: outside its window the enzyme is inactivated or does not manage to hydrolyse the dextran. The calculator uses a 45–60 °C profile; Eggleston reports an optimum near 55 °C and pH 5.5. Activity varies widely between products (up to 14–20 times between concentrated and non-concentrated dextranases), so adjust the dose to the data sheet of the product you use.</p>
+<p>The effective dextranase dose depends on temperature and retention time: outside its window the enzyme may be inactivated or not manage to hydrolyse the dextran. The calculator uses a 45–60 °C profile; Eggleston reports an optimum near 55 °C and pH 5.5. Activity varies widely between products (up to 14–20 times between concentrated and non-concentrated dextranases), so adjust the dose to the data sheet of the product you use.</p>
 <p class="lit-ref"><strong>Reference literature:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (dextran and its enzymatic control); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (cane deterioration and dextran).</p>
 
 <h2>Typical operational ranges (KPIs)</h2>
@@ -143,12 +143,13 @@
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>What level of dextran in juice is considered severe?</h3><p>Above 500 ppm is considered severe dextran, with high risk of increased viscosity, needle-like crystal elongation and false grain in the pans.</p></div>
-<div class="faq-item"><h3>What is the optimal temperature for dosing dextranase?</h3><p>The calculator uses 45–60 °C as its working profile; Eggleston reports an optimum near 55 °C and pH 5.5. Above the profile the enzyme is thermally inactivated and below it acts too slowly. Check the values on the product data sheet.</p></div>
+<div class="faq-item"><h3>What is the optimal temperature for dosing dextranase?</h3><p>The calculator uses 45–60 °C as its working profile; Eggleston reports an optimum near 55 °C and pH 5.5. Above the profile the enzyme may be inactivated (the limit depends on the product) and below it acts too slowly. Check the values on the product data sheet.</p></div>
 <div class="faq-item"><h3>Why does retention time matter in addition to dose?</h3><p>The enzyme needs at least 10 minutes of contact with the juice to effectively hydrolyse the dextran; a correct dose with insufficient retention time will not achieve the expected effect.</p></div>
 <div class="faq-item"><h3>What does the "double failure" alert mean?</h3><p>It appears when temperature is out of the optimal range AND retention time is low at the same time, indicating the enzyme is likely not effective at all, not just partially.</p></div>
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/en/calculadoras/">&lsaquo; Back to all calculators</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Cookie preferences</a></p>
 </article>
 </div>
 
@@ -156,7 +157,7 @@
 var LBL = {"dextranoJugo": "Dextran in juice", "mlMin": "mL/min", "avDextranoSevero": "Severe dextran ({0} ppm, > 500): risk of high viscosity, crystal elongation and false grain.", "avDobleFalla": "Temperature ({0} °C) out of range AND low retention time ({1} min) at the same time: the enzyme is likely not working. Check both conditions.", "avTempAlta": "High temperature ({0} °C, > 60): the enzyme may be inactivated. Confirm the limit in your product data sheet.", "avTempBaja": "Low temperature ({0} °C, < 45): slow enzyme kinetics.", "avResidenciaBaja": "Low retention time ({0} min, < 10).", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_densidad": "Check the density: {0} is outside the possible range ({1}–{2} kg/L).", "av_enzima_sin_condiciones": "Juice temperature or residence time is missing: the dose is calculated, but there is no way to tell whether the enzyme works in its range."};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
@@ -168,7 +169,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -232,6 +233,8 @@ try{
 calcDextranasa();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_dextranasa",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

@@ -67,7 +67,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies próprios e do Google Analytics para entender como este site é usado e melhorá-lo. O Google Analytics só é ativado se você aceitar. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Mais informações</a>.</p>
 <div class="cookie-banner-actions">
@@ -151,6 +151,7 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></p>
 </article>
 </div>
 
@@ -158,7 +159,7 @@
 var LBL = {"u_kpa": "kPa", "u_bar": "bar", "u_psi": "psi", "u_kgcm2": "kg/cm²", "u_mmhg": "mmHg", "u_ls": "L/s", "u_m3h": "m³/h", "u_gpm": "gpm", "u_kg": "kg", "u_t": "t", "u_lb": "lb", "u_l": "L", "u_m3": "m³", "u_gal": "gal (US)", "u_pct": "%", "u_ppm": "ppm", "u_mgl": "mg/L", "u_kj": "kJ", "u_kcal": "kcal", "u_btu": "BTU", "u_kw": "kW", "u_hp": "HP", "u_uscm": "µS/cm", "u_mscm": "mS/cm", "u_cp": "cP", "u_pas": "Pa·s", "u_inhg": "inHg", "coma_pregunta": "Você quis dizer {0} ou {1}?", "cambiar_signo": "Trocar sinal"};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
@@ -170,7 +171,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -244,12 +245,14 @@ document.querySelectorAll("#cv_val,#cv_unidad,#cv_dens").forEach(function(e){
 // Muchos teclados numericos de telefono no traen el signo menos: boton para temperaturas bajo cero.
 var bSigno=document.createElement("button");bSigno.type="button";bSigno.textContent="±";bSigno.setAttribute("aria-label",LBL.cambiar_signo);bSigno.title=LBL.cambiar_signo;
 bSigno.style.cssText="margin-top:6px;min-width:44px;min-height:44px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:20px;cursor:pointer";
-bSigno.addEventListener("click",function(){var e=g("cv_val"),v=String(e.value).trim();e.value=v.charAt(0)==="-"?v.slice(1):"-"+v;e.dispatchEvent(new Event("input"))});
+bSigno.addEventListener("click",function(){var e=g("cv_val"),v=String(e.value).trim();e.value=v.charAt(0)==="-"?v.slice(1):"-"+v;preguntaComa(e);e.dispatchEvent(new Event("input"))});
 g("cv_val").insertAdjacentElement("afterend",bSigno);
 function verSigno(){bSigno.style.display=CATEGORIAS_CONV[g("cv_cat").value].esp==="temp"?"":"none"}
 g("cv_cat").addEventListener("change",verSigno);
 cambiarCategoriaConversion();verSigno();
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

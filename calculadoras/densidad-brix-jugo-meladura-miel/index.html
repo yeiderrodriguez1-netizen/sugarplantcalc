@@ -67,7 +67,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies propias y de Google Analytics para entender cómo se usa este sitio y mejorarlo. Google Analytics solo se activa si aceptas. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Más información</a>.</p>
 <div class="cookie-banner-actions">
@@ -122,7 +122,7 @@
 <h3>Densidad de solución de sacarosa (Brix y temperatura)</h3>
 <div class="formula-block">\[\rho\,(kg/m^3) = \sum_{i=0}^{3}\sum_{j=0}^{2} c_{ij}\,Bx^{\,i}\,(t-20)^{\,j}\]</div>
 <h3>Origen de los coeficientes</h3>
-<p>Los 12 coeficientes \(c_{ij}\) se ajustaron a la tabla de densidad de soluciones de sacarosa de Endress+Hauser (BA036D, datos atribuidos a la TU Braunschweig; 0–85 °Bx y 10–80 °C) y a la densidad del agua a 90 y 100 °C. La desviación máxima frente a la tabla es 0.10 %, y a 20 °C coincide con los valores de Landolt-Börnstein dentro de 0.02 % entre 0 y 60 °Bx. Fuera de 0–85 °Bx o de 10–105 °C la calculadora avisa que el resultado es una extrapolación.</p>
+<p>Los 12 coeficientes \(c_{ij}\) se ajustaron a la tabla de densidad de soluciones de sacarosa de Endress+Hauser (BA036D, datos atribuidos a la TU Braunschweig; 0–85 °Bx y 10–80 °C) y a la densidad del agua a 90 y 100 °C. La desviación máxima frente a la tabla es 0.10 %, y a 20 °C coincide con los valores de Landolt-Börnstein dentro de 0.02 % entre 0 y 60 °Bx. Entre 80 y 105 °C la densidad es una extrapolación ajustada con agua y la calculadora lo avisa. Fuera de 0–85 °Bx o de 10–105 °C avisa que está fuera del intervalo verificado.</p>
 <h3>Grados Baumé</h3>
 <div class="formula-block">\[°Bé = 145 - \frac{145}{SG}\]</div>
 <p>Jugo y meladura usan la densidad de solución de sacarosa sin corrección. Solo la miel lleva un factor de 1.010 por sus no-azúcares; es una aproximación que no se ha validado contra mediciones, así que para miel conviene confirmar con una densidad medida.</p>
@@ -136,6 +136,7 @@
 <tr><td>Brix típico de meladura</td><td>55 – 70 °Bx</td><td>&lt;55 o &gt;70 °Bx "fuera de rango típico"</td></tr>
 <tr><td>Brix típico de miel</td><td>80 – 95 °Bx</td><td>&lt;80 o &gt;95 °Bx "fuera de rango típico"</td></tr>
 <tr><td>Intervalo verificado del modelo</td><td>0 – 85 °Bx · 10 – 80 °C (agua hasta 100 °C)</td><td>Fuera de 0–85 °Bx o 10–105 °C: "fuera del intervalo verificado"</td></tr>
+<tr><td>Tramo caliente</td><td>Más de 80 y hasta 105 °C</td><td>"extrapolación ajustada con agua": puede variar en jugos y meladuras</td></tr>
 </tbody>
 </table>
 
@@ -148,6 +149,7 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/calculadoras/">&lsaquo; Volver a todas las calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></p>
 </article>
 </div>
 
@@ -155,7 +157,7 @@
 var LBL = {"sg": "Gravedad específica (20 °C)", "avBajo": "El Brix está por debajo del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avAlto": "El Brix está por encima del rango típico de este producto ({0}–{1} °Bx). Revisa si elegiste el producto correcto.", "avModelo": "Fuera del intervalo verificado del modelo (0–85 °Bx y 10–80 °C; hasta 105 °C extrapolado con el agua): mide la densidad si necesitas exactitud.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_temp": "Revisa la temperatura: {0} °C está fuera de 0–110 °C.", "av_dens_caliente": "Entre 80 y 105 °C la densidad es una extrapolación ajustada con agua: puede variar en jugos y meladuras."};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
@@ -167,7 +169,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -218,6 +220,8 @@ try{
 calcDensidad();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_densidad",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

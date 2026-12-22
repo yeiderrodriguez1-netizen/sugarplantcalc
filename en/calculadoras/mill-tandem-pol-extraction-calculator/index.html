@@ -160,14 +160,15 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/en/calculadoras/">&lsaquo; Back to all calculators</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Cookie preferences</a></p>
 </article>
 </div>
 
 <script>
-var LBL = {"fibra": "Fibre", "agua": "Imbibition water", "bagazo": "Bagasse % cane", "jugoPerdido": "Juice lost % fibre", "brixEsperado": "Expected mixed juice Brix", "tchPie": "Load per foot of roll", "uTchPie": "t/h·ft", "avImbBaja": "Low imbibition ({0} % fibre, < 200 %): risk of extraction loss.", "avImbAlta": "High imbibition ({0} % on fibre, > 350 %): little extraction gain and more load on the evaporators.", "avBrixDesv": "Mixed juice Brix ({0}) is more than 0.8 away from the dilution estimate ({1}). The estimate is approximate: first confirm the Brix readings and the imbibition water.", "avJugoAlto": "High juice lost % fibre ({0}, > 40): check mechanical work or cane preparation.", "avBagazoImposible": "Bagasse/cane of {0} % is impossible (bagasse always weighs less than the cane): check the cane and bagasse fibre readings, they may be swapped.", "avExtraccionBaja": "Low Pol extraction ({0} %, < 90): check cane preparation, mill performance, or the fibre/Pol data entered.", "avDatosIncompatibles": "The calculated extraction is {0} %, outside 0–100 %: check cane and bagasse Pol and fibre; they may be swapped or mistyped.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_pol": "Check the Pol: {0} % is not possible, the maximum is 100 %.", "av_pol_fibra": "Check the data: dissolved solids and fibre add up to {0} % and cannot exceed 100 %.", "base_brix": "(Brix basis)", "base_pol": "(Pol basis)", "av_molinos_bagazo_pol_brix": "Bagasse Brix ({0}) is lower than its Pol ({1}), which is not possible in the same sample: check both readings. Lost juice was not calculated.", "av_molinos_primario": "Check the primary juice: its Brix must be below 100 and its Pol cannot be higher than its Brix. Lost juice was not calculated.", "av_molinos_brix_bagazo_dato": "To use bagasse Brix you need a value greater than 0 and the primary juice Brix. Fill them in, or leave bagasse Brix empty to calculate with Pol.", "av_molinos_reducida": "Reduced extraction comes out negative ({0} %): the Deerr formula does not apply with this fibre and extraction."};
+var LBL = {"fibra": "Fibre", "agua": "Imbibition water", "bagazo": "Bagasse % cane", "jugoPerdido": "Juice lost % fibre", "brixEsperado": "Expected mixed juice Brix", "tchPie": "Load per foot of roll", "uTchPie": "t/h·ft", "avImbBaja": "Low imbibition ({0} % fibre, < 200 %): risk of extraction loss.", "avImbAlta": "High imbibition ({0} % on fibre, > 350 %): little extraction gain and more load on the evaporators.", "avBrixDesv": "Mixed juice Brix ({0}) is more than 0.8 away from the dilution estimate ({1}). The estimate is approximate: first confirm the Brix readings and the imbibition water.", "avJugoAlto": "High juice lost % fibre ({0}, > 40): check mechanical work or cane preparation.", "avBagazoImposible": "Bagasse/cane of {0} % is impossible (bagasse always weighs less than the cane): check the cane and bagasse fibre readings, they may be swapped.", "avExtraccionBaja": "Low Pol extraction ({0} %, < 90): check cane preparation, mill performance, or the fibre/Pol data entered.", "avDatosIncompatibles": "The calculated extraction is {0} %, outside 0–100 %: check cane and bagasse Pol and fibre; they may be swapped or mistyped.", "coma_pregunta": "Did you mean {0} or {1}?", "av_rango_pol": "Check the Pol: {0} % is not possible, the maximum is 100 %.", "av_pol_fibra": "Check the data: dissolved solids and fibre add up to {0} % and cannot exceed 100 %.", "base_brix": "(Brix basis)", "base_pol": "(Pol basis)", "av_molinos_bagazo_pol_brix": "Bagasse Brix ({0}) is lower than its Pol ({1}), which is not possible in the same sample: check both readings. Lost juice was not calculated.", "av_molinos_primario": "Check the primary juice: its Brix must be above 0 and below 100, and its Pol cannot be higher than its Brix. If you did not measure it, leave Brix empty. Lost juice was not calculated.", "av_molinos_brix_bagazo_dato": "To use bagasse Brix you need a value greater than 0 and the primary juice Brix. Fill them in, or leave bagasse Brix empty to calculate with Pol.", "av_molinos_reducida": "Reduced extraction comes out negative ({0} %): the Deerr formula does not apply with this fibre and extraction."};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 // Muestra la lectura sin perder nada: 20.3 no sale como 20 junto a un limite de 20. Igual que Calculos.lectura.
 function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
@@ -183,7 +184,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -213,7 +214,7 @@ function calcMolienda(){
   var extRed=100-((100-extPol)*(100-fibc)/(7*fibc));
   // Jugo perdido: base Brix (Rein 2012, ec. 5.7) si hay Brix del bagazo; si no, base Pol.
   // Si se dio el Brix del bagazo no se cambia a la base Pol en silencio; Pol > Brix en la misma muestra no es posible.
-  var baseBx=!isNaN(bxb),falta=baseBx&&!(bxb>0&&bxp>0),bagMalo=bxb>0&&bxb<polb,priMalo=bxp>=100||polp>100||(bxp>0&&polp>bxp);
+  var baseBx=!isNaN(bxb),falta=baseBx&&!(bxb>0&&bxp>0),bagMalo=bxb>0&&bxb<polb,priMalo=(!baseBx&&bxp<=0)||bxp>=100||polp>100||(bxp>0&&polp>bxp);
   var hayJP=(baseBx||polp>0)&&!falta&&!bagMalo&&!priMalo;
   var jugoPerdido=!hayJP?0:(baseBx?(bxb*100*100)/(bxp*fibb):(polb*100*100)/(polp*fibb));
   // Estimacion orientativa por dilucion en base 100 de cana, no un balance medido.
@@ -259,6 +260,8 @@ try{
 calcMolienda();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_molienda",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

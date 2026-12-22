@@ -25,6 +25,8 @@ article .intro p:first-child{font-size:16px;color:var(--text-main)}
 .back-link{margin-top:32px;padding-top:18px;border-top:1px solid var(--border-color)}
 .back-link a{color:var(--text-muted);text-decoration:none;font-size:14px}
 .back-link a:hover{color:var(--accent-gold)}
+.cookie-prefs-link{margin:14px 0 0}
+.cookie-prefs-link a{display:inline-block;padding:10px 0;color:var(--text-muted);font-size:13px;text-decoration:underline}
 mjx-container{overflow-x:auto;overflow-y:hidden;font-size:95%!important}
 .formula-block{margin:10px 0 16px;overflow-x:auto}
 /* Aviso de la app (enlace a Google Play con UTM) */

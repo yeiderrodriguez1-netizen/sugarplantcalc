@@ -67,7 +67,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies propias y de Google Analytics para entender cómo se usa este sitio y mejorarlo. Google Analytics solo se activa si aceptas. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Más información</a>.</p>
 <div class="cookie-banner-actions">
@@ -144,6 +144,7 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/calculadoras/">&lsaquo; Volver a todas las calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></p>
 </article>
 </div>
 
@@ -151,7 +152,7 @@
 var LBL = {"solPura": "Solubilidad sacarosa pura", "solGagua": "Solubilidad (g/100 g agua)", "relSacagua": "Relación sacarosa/agua real", "relSat": "Relación en saturación", "avTemp": "La correlación de solubilidad se verificó entre 0 y 90 °C: fuera de ese intervalo el resultado es una extrapolación.", "avLabil": "Zona lábil (y = {0}): nucleación espontánea, riesgo de grano falso.", "avIntermedia": "Zona intermedia (y = {0}): pueden aparecer núcleos sobre los cristales existentes.", "avMetaestable": "Zona metaestable (y = {0}): el cristal crece sin formar núcleos nuevos. Es la zona de trabajo.", "avInsaturada": "Insaturada (y = {0}): la fase líquida no está saturada y los cristales pueden disolverse. Verifica la temperatura y la composición de la fase líquida.", "avSaturada": "Saturación (y = 1.000): la fase líquida está en el punto de saturación; el cristal ni crece ni se disuelve.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_temp": "Revisa la temperatura: {0} °C está fuera de 0–110 °C.", "av_sol_coef_rango": "No se puede estimar el coeficiente de solubilidad para esta composición (más de 6 partes de no-sacarosa por parte de agua). Escribe el de tu fábrica.", "coef_estimado": "Coeficiente estimado: {0} (Rein). Para usar el de tu fábrica, escríbelo arriba.", "d_coef_usado": "Coeficiente de solubilidad usado"};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
@@ -163,7 +164,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -233,6 +234,8 @@ try{
 calcSolubilidad();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});o.v=2;localStorage.setItem("spc_calc_solubilidad",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

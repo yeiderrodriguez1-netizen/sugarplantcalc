@@ -24,13 +24,29 @@
   function hideBanner() {
     if (!banner) return;
     banner.classList.remove('show');
-    setTimeout(function () { banner.hidden = true; }, 350);
+    setTimeout(function () { if (!banner.classList.contains('show')) banner.hidden = true; }, 350);
   }
 
   function applyConsent(value) {
     try { localStorage.setItem(STORAGE_KEY, value); } catch (e) {}
-    if (value === 'granted') loadGA();
+    if (value === 'granted') { window['ga-disable-' + GA_ID] = false; loadGA(); } else stopGA();
   }
+
+  // Al retirar el permiso la medicion se detiene en esta pagina y en las demas abiertas.
+  function stopGA() {
+    window['ga-disable-' + GA_ID] = true;
+    document.cookie.split(';').forEach(function (c) {
+      var k = c.split('=')[0].trim();
+      if (!/^_ga/.test(k)) return;
+      var h = location.hostname.replace(/^www\./, ''), fin = '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      document.cookie = k + fin; document.cookie = k + fin + ';domain=.' + h;
+    });
+  }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORAGE_KEY) return;
+    if (e.newValue === 'denied') stopGA();
+    else if (e.newValue === 'granted') { window['ga-disable-' + GA_ID] = false; loadGA(); }
+  });
 
   var stored;
   try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { stored = null; }

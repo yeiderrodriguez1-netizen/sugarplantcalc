@@ -66,7 +66,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies próprios e do Google Analytics para entender como este site é usado e melhorá-lo. O Google Analytics só é ativado se você aceitar. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Mais informações</a>.</p>
 <div class="cookie-banner-actions">
@@ -158,6 +158,7 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></p>
 </article>
 </div>
 
@@ -165,12 +166,16 @@
 var LBL = {"avSobreTeo": "A economia de vapor calculada no Brix alvo ({0} kg/kg) supera o máximo teórico de {1} efeitos ({1} kg/kg): com esse vapor não se chega a esse Brix. Verifique o vapor, a vazão de caldo ou o Brix.", "econTeo": "Economia teórica máxima ({0} efeitos)", "vapMin": "Vapor mínimo teórico", "aprov": "Economia no Brix alvo / teórica", "pctEvap": "% de evaporação", "meladuraH": "Xarope produzido", "tasa": "Taxa de evaporação específica", "bxTeorico": "Brix teórico do xarope (pelo vapor)", "avMeladuraLiviana": "Xarope leve ({0} °Bx, < 60): aumenta o tempo de cozimento nas tachas e o consumo de vapor.", "avMeladuraConc": "Xarope muito concentrado ({0} °Bx, > 70): risco de cristalização não controlada e entupimento.", "avEconBaja4": "Economia de vapor baixa ({0} kg/kg, < 3,2 em quádruplo efeito): possível incrustação ou sangria deficiente.", "avEconBaja5": "Economia de vapor baixa ({0} kg/kg, < 4,0 em quíntuplo efeito): revise incrustações ou sangrias.", "avVacioBajo": "Vácuo baixo no condensador ({0} inHg, < 24): perda de capacidade de evaporação.", "avBrixDesv": "Brix real do xarope ({0}) se desvia do teórico pelo vapor ({1}) em mais de 2 pontos: revise o refratômetro ou o fluxo de vapor medido.", "aguaMedida": "Água evaporada (Brix medido)", "econMedida": "Economia de vapor (Brix medido)", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_vacio": "Verifique o vácuo: {0} inHg passa de 29.92 inHg, a pressão atmosférica normal ao nível do mar.", "av_evap_tasa_alta": "Taxa de evaporação de {0} kg/m²·h, muito alta para {1} efeitos (em operação fica perto de {2}): verifique a área e a vazão de caldo.", "av_evap_sobre_teorico_medido": "A economia de vapor com o Brix medido ({0} kg/kg) supera o máximo teórico de {1} efeitos ({1} kg/kg): verifique a medição do vapor, da vazão de caldo ou do Brix.", "av_evap_brix_medido": "Verifique o Brix real do xarope: {0} °Bx não é possível com um caldo de {1} °Bx. Deve ficar entre esse valor e 100. Não foi usado no cálculo.", "r_aprovechamiento_medido": "Economia com Brix medido / teórica"};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 // Muestra la lectura sin perder nada: 20.3 no sale como 20 junto a un limite de 20. Igual que Calculos.lectura.
 function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
   if(v>0&&v<0.5*Math.pow(10,-m))return"< "+Math.pow(10,-m).toFixed(m);
   var l=String(parseFloat(v.toFixed(m)));return (l.split(".")[1]||"").length<d?c:l}
+// Como lec, sin que el redondeo iguale el valor con el limite que no cumple o supera. Igual que Calculos.lecturaFrente.
+function lecF(v,lim,d,m){m=m||4;if(!isFinite(v)||!isFinite(lim)||Math.abs(v-lim)<=1e-9)return lec(v,d,m);
+  for(var k=m;k<=8;k++){var s=lec(v,d,k),x=Number(s);if(isNaN(x))return s;if(x!==lim&&(x<lim)===(v<lim))return s}
+  return(v<lim?"< ":"> ")+lec(lim,d,m)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -181,7 +186,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -226,8 +231,9 @@ function calcEvaporacion(){
   if(ok(bxr)&&!hayMed)avisos.push(pon(LBL.av_evap_brix_medido,lec(bxr,1),lec(bxc,1)));
   else if(hayMed&&bxr<60)avisos.push(LBL.avMeladuraLiviana.replace('{0}',f(bxr,1)));
   else if(hayMed&&bxr>70)avisos.push(LBL.avMeladuraConc.replace('{0}',f(bxr,1)));
-  if(econ>econTeo)avisos.push(pon(LBL.avSobreTeo,f(econ,2),numEf));
-  if(econMed>econTeo)avisos.push(pon(LBL.av_evap_sobre_teorico_medido,f(econMed,2),numEf));
+  // Si las dos son la misma (Brix medido = objetivo) basta un aviso.
+  if(econ>econTeo&&econMed!==econ)avisos.push(pon(LBL.avSobreTeo,lecF(econ,econTeo,2,2),numEf));
+  if(econMed>econTeo)avisos.push(pon(LBL.av_evap_sobre_teorico_medido,lecF(econMed,econTeo,2,2),numEf));
   // Medido en operacion (Birkett, en Rein 2012, tabla 12.1); 50 % mas ya apunta a un dato mal escrito.
   var ref={3:54,4:39,5:29}[numEf];
   if(tasa>1.5*ref)avisos.push(pon(LBL.av_evap_tasa_alta,f(tasa,1),numEf,ref));
@@ -244,13 +250,16 @@ document.querySelectorAll("#ev_flujo,#ev_bxc,#ev_bxt,#ev_bxr,#ev_vap,#ev_area,#e
 });
 try{
   var saved=JSON.parse(localStorage.getItem("spc_calc_evaporacion")||"{}");
-  // Quien nunca cambio el ejemplo viejo recibe el area corregida; un dato propio no se toca.
-  if(saved.ev_area==="3500"&&saved.ev_flujo==="400"&&saved.ev_bxc==="15"&&saved.ev_bxt==="65")delete saved.ev_area;
+  // Solo el ejemplo viejo intacto (todos sus datos sin tocar, guardado antes de la version 2) recibe
+  // el area corregida; si el usuario cambio algo, su area se respeta.
+  if(!saved.v&&saved.ev_area==="3500"&&CAMPOS.every(function(k){return k==="ev_area"||saved[k]===g(k).value}))delete saved.ev_area;
   CAMPOS.forEach(function(k){if(saved[k]!=null)g(k).value=saved[k]});
 }catch(_){}
 calcEvaporacion();
-window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_evaporacion",JSON.stringify(o))}catch(_){}});
+window.addEventListener('beforeunload',function(){try{var o={v:2};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_evaporacion",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

@@ -67,7 +67,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies próprios e do Google Analytics para entender como este site é usado e melhorá-lo. O Google Analytics só é ativado se você aceitar. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Mais informações</a>.</p>
 <div class="cookie-banner-actions">
@@ -155,14 +155,15 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/pt/calculadoras/">&lsaquo; Voltar a todas as calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferências de cookies</a></p>
 </article>
 </div>
 
 <script>
-var LBL = {"densidadJugo": "Densidade do caldo", "densidadLechada": "Densidade do leite de cal", "solidos": "Sólidos no leite de cal", "caoReq": "CaO requerido", "caoh2Eq": "Ca(OH)₂ equivalente", "calVivaCom": "Cal virgem comercial", "aguaApagado": "Água de extinção (aprox.)", "avBaja": "Leite de cal abaixo de 5 °Bé: vazões muito altas e diluição do caldo. A faixa operacional usual é 6–12 °Bé.", "avAlta": "Leite de cal acima de 15 °Bé: risco de sedimentação e entupimento em linhas e válvulas.", "avPoco": "Menos de 0,5 kg CaO por tonelada de cana: verifique a demanda, o caldo pode ficar sem neutralizar.", "avMucho": "Mais de 1,5 kg CaO por tonelada de cana: consumo alto, aumenta o volume de torta e a formação de cor.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %.", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_temp": "Verifique a temperatura: {0} °C está fora de 0–110 °C.", "av_cal_baume_rango": "Verifique os graus Baumé: {0} °Bé passa de 30, o limite das tabelas de leite de cal.", "av_cal_titulacion": "Verifique os g CaO/L medidos: esse valor não é possível com os graus Baumé indicados. Se não tiver o dado, deixe o campo vazio.", "av_cal_balance": "Os dados da cal não fecham: seriam necessários {0} kg/h de cal para preparar {1} kg/h de leite de cal. Verifique os g CaO/L medidos, os graus Baumé e a pureza da cal.", "av_cal_extrapolado": "Acima de 22 °Bé os g CaO/L são estimados fora da faixa da equação: confirme-os com uma titulação."};
+var LBL = {"densidadJugo": "Densidade do caldo", "densidadLechada": "Densidade do leite de cal", "solidos": "Sólidos no leite de cal", "caoReq": "CaO requerido", "caoh2Eq": "Ca(OH)₂ equivalente", "calVivaCom": "Cal virgem comercial", "aguaApagado": "Água de extinção (aprox.)", "avBaja": "Leite de cal abaixo de 5 °Bé: vazões muito altas e diluição do caldo. A faixa operacional usual é 6–12 °Bé.", "avAlta": "Leite de cal acima de 15 °Bé: risco de sedimentação e entupimento em linhas e válvulas.", "avPoco": "Menos de 0,5 kg CaO por tonelada de cana: verifique a demanda, o caldo pode ficar sem neutralizar.", "avMucho": "Mais de 1,5 kg CaO por tonelada de cana: consumo alto, aumenta o volume de torta e a formação de cor.", "avDatosInsuficientes": "Dados incompletos ou fora da faixa: verifique se a vazão e os dados do reagente estão completos e positivos, e se as porcentagens estão entre 0 e 100 %.", "coma_pregunta": "Você quis dizer {0} ou {1}?", "av_rango_temp": "Verifique a temperatura: {0} °C está fora de 0–110 °C.", "av_cal_baume_rango": "Verifique os graus Baumé: {0} °Bé passa de 30, o limite das tabelas de leite de cal.", "av_cal_titulacion": "Verifique os g CaO/L medidos: esse valor não é possível com os graus Baumé indicados. Se não tiver o dado, deixe o campo vazio.", "av_cal_balance": "Os dados da cal não fecham: seriam necessários {0} kg/h de cal para preparar {1} kg/h de leite de cal. Verifique os g CaO/L medidos, os graus Baumé e a pureza da cal.", "av_cal_extrapolado": "Acima de 22 °Bé os g CaO/L são estimados fora da faixa da equação: confirme-os com uma titulação.", "av_cal_agua": "Os dados da cal não fecham: restariam {0} kg/h de água e apagar essa cal precisa de pelo menos {1} kg/h. Verifique os g CaO/L medidos, os graus Baumé e a pureza da cal."};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
@@ -174,7 +175,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -214,7 +215,10 @@ function calcCal(){
   var rend=(pu/100)*(ea/100),cv=cao/rend;
   // La lechada no puede pesar menos que la cal que lleva: antes el agua se recortaba a 0 sin avisar.
   if(lh*sg<cv){set('c_lh','—');set('c_lm','—');set('c_td','—');tabla('c_det',[]);aviso('c_w',pon(LBL.av_cal_balance,f(cv,0),f(lh*sg,0)));return}
-  var agua=lh*sg-cv,caotc=tch>0?cao/tch:NaN;
+  var agua=lh*sg-cv;
+  // Apagar la cal consume agua (CaO + H2O = Ca(OH)2): si no queda ni esa, los datos no son posibles.
+  if(agua<coh-cao){set('c_lh','—');set('c_lm','—');set('c_td','—');tabla('c_det',[]);aviso('c_w',pon(LBL.av_cal_agua,f(agua,0),f(coh-cao,0)));return}
+  var caotc=tch>0?cao/tch:NaN;
   set('c_lh',f(lh,0));set('c_lm',f(lm,1));set('c_td',horasOk(hd)?f(cv*hd/1000,2):"—");
   tabla('c_det',[[LBL.densidadJugo,f(rho,1)+" kg/m³"],[LBL.densidadLechada,f(sg,4)+" kg/L"],
     [LBL.solidos,f(frac*100,1)+" % Ca(OH)₂ p/p"],["g CaO/L",f(gCao,1)],[LBL.caoReq,f(cao,1)+" kg/h"],
@@ -242,6 +246,8 @@ try{
 calcCal();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_cal",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

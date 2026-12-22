@@ -49,7 +49,7 @@
       "@id": "https://sugarplantcalc.com/calculadoras/dosificacion-dextranasa-cana/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "¿Qué nivel de dextrano en el jugo se considera severo?", "acceptedAnswer": { "@type": "Answer", "text": "Por encima de 500 ppm se considera dextrano severo, con alto riesgo de aumento de viscosidad, elongación de cristales (\"needle-like\") y falso grano en los tachos." } },
-        { "@type": "Question", "name": "¿Cuál es la temperatura óptima para dosificar dextranasa?", "acceptedAnswer": { "@type": "Answer", "text": "La calculadora usa 45–60 °C como perfil de trabajo; Eggleston reporta un óptimo cercano a 55 °C y pH 5.5. Por encima del perfil la enzima se inactiva térmicamente y por debajo actúa demasiado lento. Confirma los valores en la ficha técnica del producto." } },
+        { "@type": "Question", "name": "¿Cuál es la temperatura óptima para dosificar dextranasa?", "acceptedAnswer": { "@type": "Answer", "text": "La calculadora usa 45–60 °C como perfil de trabajo; Eggleston reporta un óptimo cercano a 55 °C y pH 5.5. Por encima del perfil la enzima puede inactivarse (el límite depende del producto) y por debajo actúa demasiado lento. Confirma los valores en la ficha técnica del producto." } },
         { "@type": "Question", "name": "¿Por qué importa el tiempo de retención además de la dosis?", "acceptedAnswer": { "@type": "Answer", "text": "La enzima necesita al menos 10 minutos de contacto con el jugo para hidrolizar el dextrano de forma efectiva; una dosis correcta con tiempo de retención insuficiente no logra el efecto esperado." } },
         { "@type": "Question", "name": "¿Qué significa la alerta de \"doble falla\"?", "acceptedAnswer": { "@type": "Answer", "text": "Aparece cuando la temperatura está fuera del rango óptimo Y el tiempo de retención es bajo al mismo tiempo, lo que indica que la enzima probablemente no está siendo efectiva en absoluto, no solo parcialmente." } }
       ]
@@ -67,7 +67,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies propias y de Google Analytics para entender cómo se usa este sitio y mejorarlo. Google Analytics solo se activa si aceptas. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Más información</a>.</p>
 <div class="cookie-banner-actions">
@@ -118,7 +118,7 @@
 <h2>Cómo funciona este cálculo</h2>
 <p><strong>Qué calcula:</strong> Cuánta dextranasa necesitas y a qué caudal va la bomba.</p>
 <p><strong>Cómo lo calcula:</strong> Flujo (t/h) × dosis (ppm) = g/h. Entre la densidad y la dilución da los L/h de la bomba. Ejemplo: 450 × 20 = 9000 g/h; son 8.04 L/h de producto, u 80.4 L/h al 10 %.</p>
-<p><strong>Ten en cuenta:</strong> La dosis depende de la actividad del producto: sigue su ficha. Por encima de unos 60 °C la enzima se inactiva.</p>
+<p><strong>Ten en cuenta:</strong> La dosis depende de la actividad del producto: sigue su ficha. Por encima de unos 60 °C la enzima puede inactivarse; el límite exacto depende del producto.</p>
 <p><strong>Fuente:</strong> P. Rein, Ingeniería de la caña de azúcar (2012): págs. 366–367, temperatura y punto de aplicación.</p>
 
 <h2>Fundamento teórico y fórmulas</h2>
@@ -126,7 +126,7 @@
 <div class="formula-block">\[Enzima_{g/h} = Caudal_{jugo}\,(t/h) \times Dosis_{objetivo}\,(ppm)\]</div>
 <h3>Caudal de bomba dosificadora (enzima diluida)</h3>
 <div class="formula-block">\[Q_{bomba}\,(L/h) = \frac{Enzima_{g/h}/\rho_{enzima}}{1000 \times (Dilución_{\%}/100)}\]</div>
-<p>La dosis efectiva de dextranasa depende de la temperatura y del tiempo de retención: fuera de su ventana la enzima se inactiva o no alcanza a hidrolizar el dextrano. La calculadora usa un perfil de 45–60 °C; Eggleston reporta un óptimo cercano a 55 °C y pH 5.5. La actividad cambia mucho entre productos (hasta 14–20 veces entre dextranasas concentradas y no concentradas), así que ajusta la dosis a la ficha del producto que uses.</p>
+<p>La dosis efectiva de dextranasa depende de la temperatura y del tiempo de retención: fuera de su ventana la enzima puede inactivarse o no alcanzar a hidrolizar el dextrano. La calculadora usa un perfil de 45–60 °C; Eggleston reporta un óptimo cercano a 55 °C y pH 5.5. La actividad cambia mucho entre productos (hasta 14–20 veces entre dextranasas concentradas y no concentradas), así que ajusta la dosis a la ficha del producto que uses.</p>
 <p class="lit-ref"><strong>Literatura de referencia:</strong> Peter Rein, <em>Cane Sugar Engineering</em> (dextrano y su control enzimático); E. Hugot, <em>Handbook of Cane Sugar Engineering</em>; Meade–Chen, <em>Cane Sugar Handbook</em> (deterioro de caña y dextrano).</p>
 
 <h2>Rangos operacionales típicos (KPIs)</h2>
@@ -143,12 +143,13 @@
 <h2>Preguntas frecuentes</h2>
 <div class="faq-list">
 <div class="faq-item"><h3>¿Qué nivel de dextrano en el jugo se considera severo?</h3><p>Por encima de 500 ppm se considera dextrano severo, con alto riesgo de aumento de viscosidad, elongación de cristales ("needle-like") y falso grano en los tachos.</p></div>
-<div class="faq-item"><h3>¿Cuál es la temperatura óptima para dosificar dextranasa?</h3><p>La calculadora usa 45–60 °C como perfil de trabajo; Eggleston reporta un óptimo cercano a 55 °C y pH 5.5. Por encima del perfil la enzima se inactiva térmicamente y por debajo actúa demasiado lento. Confirma los valores en la ficha técnica del producto.</p></div>
+<div class="faq-item"><h3>¿Cuál es la temperatura óptima para dosificar dextranasa?</h3><p>La calculadora usa 45–60 °C como perfil de trabajo; Eggleston reporta un óptimo cercano a 55 °C y pH 5.5. Por encima del perfil la enzima puede inactivarse (el límite depende del producto) y por debajo actúa demasiado lento. Confirma los valores en la ficha técnica del producto.</p></div>
 <div class="faq-item"><h3>¿Por qué importa el tiempo de retención además de la dosis?</h3><p>La enzima necesita al menos 10 minutos de contacto con el jugo para hidrolizar el dextrano de forma efectiva; una dosis correcta con tiempo de retención insuficiente no logra el efecto esperado.</p></div>
 <div class="faq-item"><h3>¿Qué significa la alerta de "doble falla"?</h3><p>Aparece cuando la temperatura está fuera del rango óptimo Y el tiempo de retención es bajo al mismo tiempo, lo que indica que la enzima probablemente no está siendo efectiva en absoluto, no solo parcialmente.</p></div>
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/calculadoras/">&lsaquo; Volver a todas las calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></p>
 </article>
 </div>
 
@@ -156,7 +157,7 @@
 var LBL = {"dextranoJugo": "Dextrano en jugo", "mlMin": "mL/min", "avDextranoSevero": "Dextrano severo ({0} ppm, > 500): riesgo de alta viscosidad, elongación de cristales y falsos granos.", "avDobleFalla": "Temperatura ({0} °C) fuera del óptimo Y tiempo de retención bajo ({1} min) a la vez: la enzima probablemente no está trabajando. Revisa ambas condiciones.", "avTempAlta": "Temperatura alta ({0} °C, > 60): la enzima puede inactivarse. Confirma el límite en la ficha de tu producto.", "avTempBaja": "Temperatura baja ({0} °C, < 45): cinética enzimática lenta.", "avResidenciaBaja": "Tiempo de retención bajo ({0} min, < 10).", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_densidad": "Revisa la densidad: {0} está fuera de lo posible ({1}–{2} kg/L).", "av_enzima_sin_condiciones": "Falta la temperatura del jugo o el tiempo de residencia: la dosis se calcula, pero no se puede saber si la enzima trabaja en su rango."};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
@@ -168,7 +169,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -232,6 +233,8 @@ try{
 calcDextranasa();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_dextranasa",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>

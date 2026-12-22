@@ -67,7 +67,7 @@
 </script>
 </head>
 <body>
-<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Cookie notice">
+<div class="cookie-banner" hidden id="cookieBanner" role="dialog" aria-label="Aviso de cookies">
 <div class="cookie-banner-inner">
 <p class="cookie-banner-text">Usamos cookies propias y de Google Analytics para entender cómo se usa este sitio y mejorarlo. Google Analytics solo se activa si aceptas. <a href="https://sites.google.com/view/sugarplantcalc-privacidad" rel="noopener" target="_blank">Más información</a>.</p>
 <div class="cookie-banner-actions">
@@ -160,14 +160,15 @@
 </div>
 
 <p class="back-link"><a href="https://sugarplantcalc.com/calculadoras/">&lsaquo; Volver a todas las calculadoras</a></p>
+<p class="cookie-prefs-link"><a class="js-cookie-prefs" href="#" role="button">Preferencias de cookies</a></p>
 </article>
 </div>
 
 <script>
-var LBL = {"fibra": "Fibra", "agua": "Agua de imbibición", "bagazo": "Bagazo % caña", "jugoPerdido": "Jugo perdido % fibra", "brixEsperado": "Brix mezclado esperado", "tchPie": "Carga por pie de maza", "uTchPie": "t/h·pie", "avImbBaja": "Imbibición baja ({0} % fibra, < 200 %): riesgo de pérdida de extracción.", "avImbAlta": "Imbibición alta ({0} % fibra, > 350 %): poca ganancia de extracción y más carga en los evaporadores.", "avBrixDesv": "El Brix mezclado ({0}) se aparta más de 0.8 del estimado por dilución ({1}). El estimado es aproximado: confirma primero las lecturas de Brix y el agua de imbibición.", "avJugoAlto": "Jugo perdido % fibra elevado ({0}, > 40): revisa el trabajo mecánico o la preparación de caña.", "avBagazoImposible": "Bagazo/caña de {0} % es imposible (el bagazo siempre pesa menos que la caña): revisa los datos de fibra en caña y en bagazo, pueden estar invertidos.", "avExtraccionBaja": "Extracción de Pol baja ({0} %, < 90): revisa la preparación de caña, el trabajo de los molinos o los datos de fibra/Pol cargados.", "avDatosIncompatibles": "La extracción calculada sale {0} %, fuera de 0–100 %: revisa el Pol y la fibra de caña y de bagazo; pueden estar invertidos o mal cargados.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_pol": "Revisa la Pol: {0} % no es posible, el máximo es 100 %.", "av_pol_fibra": "Revisa los datos: los sólidos disueltos y la fibra suman {0} % y no pueden pasar de 100 %.", "base_brix": "(base Brix)", "base_pol": "(base Pol)", "av_molinos_bagazo_pol_brix": "El Brix del bagazo ({0}) es menor que su Pol ({1}) y eso no es posible en la misma muestra: revisa las dos lecturas. No se calculó el jugo perdido.", "av_molinos_primario": "Revisa el jugo primario: su Brix debe ser menor que 100 y su Pol no puede ser mayor que el Brix. No se calculó el jugo perdido.", "av_molinos_brix_bagazo_dato": "Para usar el Brix del bagazo hacen falta un valor mayor que 0 y el Brix del jugo primario. Complétalos, o deja vacío el Brix del bagazo para calcular con la Pol.", "av_molinos_reducida": "La extracción reducida sale negativa ({0} %): con esta fibra y esta extracción la fórmula de Deerr no es aplicable."};
+var LBL = {"fibra": "Fibra", "agua": "Agua de imbibición", "bagazo": "Bagazo % caña", "jugoPerdido": "Jugo perdido % fibra", "brixEsperado": "Brix mezclado esperado", "tchPie": "Carga por pie de maza", "uTchPie": "t/h·pie", "avImbBaja": "Imbibición baja ({0} % fibra, < 200 %): riesgo de pérdida de extracción.", "avImbAlta": "Imbibición alta ({0} % fibra, > 350 %): poca ganancia de extracción y más carga en los evaporadores.", "avBrixDesv": "El Brix mezclado ({0}) se aparta más de 0.8 del estimado por dilución ({1}). El estimado es aproximado: confirma primero las lecturas de Brix y el agua de imbibición.", "avJugoAlto": "Jugo perdido % fibra elevado ({0}, > 40): revisa el trabajo mecánico o la preparación de caña.", "avBagazoImposible": "Bagazo/caña de {0} % es imposible (el bagazo siempre pesa menos que la caña): revisa los datos de fibra en caña y en bagazo, pueden estar invertidos.", "avExtraccionBaja": "Extracción de Pol baja ({0} %, < 90): revisa la preparación de caña, el trabajo de los molinos o los datos de fibra/Pol cargados.", "avDatosIncompatibles": "La extracción calculada sale {0} %, fuera de 0–100 %: revisa el Pol y la fibra de caña y de bagazo; pueden estar invertidos o mal cargados.", "coma_pregunta": "¿Quisiste decir {0} o {1}?", "av_rango_pol": "Revisa la Pol: {0} % no es posible, el máximo es 100 %.", "av_pol_fibra": "Revisa los datos: los sólidos disueltos y la fibra suman {0} % y no pueden pasar de 100 %.", "base_brix": "(base Brix)", "base_pol": "(base Pol)", "av_molinos_bagazo_pol_brix": "El Brix del bagazo ({0}) es menor que su Pol ({1}) y eso no es posible en la misma muestra: revisa las dos lecturas. No se calculó el jugo perdido.", "av_molinos_primario": "Revisa el jugo primario: su Brix debe ser mayor que 0 y menor que 100, y su Pol no puede ser mayor que el Brix. Si no lo mediste, deja el Brix vacío. No se calculó el jugo perdido.", "av_molinos_brix_bagazo_dato": "Para usar el Brix del bagazo hacen falta un valor mayor que 0 y el Brix del jugo primario. Complétalos, o deja vacío el Brix del bagazo para calcular con la Pol.", "av_molinos_reducida": "La extracción reducida sale negativa ({0} %): con esta fibra y esta extracción la fórmula de Deerr no es aplicable."};
 
 function g(id){return document.getElementById(id)}
-function dudosa(s){return /^[1-9]\d{0,2},\d{3}$/.test(s)}
+function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
 // Muestra la lectura sin perder nada: 20.3 no sale como 20 junto a un limite de 20. Igual que Calculos.lectura.
 function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
@@ -183,7 +184,7 @@ function preguntaComa(e){
   c=document.createElement("div");c.setAttribute("role","alert");c.style.cssText="font-size:13px;margin-top:6px";
   c.appendChild(document.createTextNode(pon(LBL.coma_pregunta,a,b)+" "));
   [a,b].forEach(function(x){var t=document.createElement("button");t.type="button";t.textContent=x;t.style.cssText="margin:4px 6px 0 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
-    t.addEventListener("click",function(){e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
+    t.addEventListener("click",function(){if(String(e.value).trim()!==v){preguntaComa(e);return}e.value=x;preguntaComa(e);e.dispatchEvent(new Event("input"));e.focus()});c.appendChild(t)});
   e.insertAdjacentElement("afterend",c);e._coma=c;
 }
 document.addEventListener("input",function(ev){if(ev.target&&ev.target.getAttribute&&ev.target.getAttribute("inputmode")==="decimal")preguntaComa(ev.target)});
@@ -213,7 +214,7 @@ function calcMolienda(){
   var extRed=100-((100-extPol)*(100-fibc)/(7*fibc));
   // Jugo perdido: base Brix (Rein 2012, ec. 5.7) si hay Brix del bagazo; si no, base Pol.
   // Si se dio el Brix del bagazo no se cambia a la base Pol en silencio; Pol > Brix en la misma muestra no es posible.
-  var baseBx=!isNaN(bxb),falta=baseBx&&!(bxb>0&&bxp>0),bagMalo=bxb>0&&bxb<polb,priMalo=bxp>=100||polp>100||(bxp>0&&polp>bxp);
+  var baseBx=!isNaN(bxb),falta=baseBx&&!(bxb>0&&bxp>0),bagMalo=bxb>0&&bxb<polb,priMalo=(!baseBx&&bxp<=0)||bxp>=100||polp>100||(bxp>0&&polp>bxp);
   var hayJP=(baseBx||polp>0)&&!falta&&!bagMalo&&!priMalo;
   var jugoPerdido=!hayJP?0:(baseBx?(bxb*100*100)/(bxp*fibb):(polb*100*100)/(polp*fibb));
   // Estimacion orientativa por dilucion en base 100 de cana, no un balance medido.
@@ -259,6 +260,8 @@ try{
 calcMolienda();
 window.addEventListener('beforeunload',function(){try{var o={};CAMPOS.forEach(function(k){o[k]=g(k).value});localStorage.setItem("spc_calc_molienda",JSON.stringify(o))}catch(_){}});
 
+// Al recargar, una coma dudosa guardada vuelve a preguntar.
+document.querySelectorAll('[inputmode="decimal"]').forEach(preguntaComa);
 </script>
 <script src="/assets/js/cookie-consent.js"></script>
 </body>
