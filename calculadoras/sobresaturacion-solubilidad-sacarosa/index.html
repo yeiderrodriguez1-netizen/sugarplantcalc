@@ -154,6 +154,9 @@ var LBL = {"solPura": "Solubilidad sacarosa pura", "solGagua": "Solubilidad (g/1
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+// Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
+function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
+function menos(a,b){return mas(-a,-b)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -185,7 +188,7 @@ function calcSolub(brix,pureza,temp,coef){
   // Auditoria 02: pureza > 100 % o coeficiente 0 son datos invalidos; vacio = se estima.
   if(!(brix>0)||brix>=100||!(pureza>0)||pureza>100||!ok(temp)||(!isNaN(coef)&&!(coef>0)))return{valida:false};
   // Auditoria 03 (C1): sin coeficiente de planta se estima con Rein (2012), ec. 18.5, monosacaridos/ceniza = 1.
-  var est=isNaN(coef),ns=brix*(1-pureza/100)/(100-brix),err=errTemp(temp)||((est&&ns>6)?LBL.av_sol_coef_rango:null);
+  var est=isNaN(coef),ns=brix*(1-pureza/100)/(100-brix),err=errTemp(temp)||((est&&mas(ns,6))?LBL.av_sol_coef_rango:null);
   if(err)return{valida:false,error:err};
   if(est)coef=0.14*ns+0.25+0.75*Math.exp(-0.4*ns);
   var satPura=solPuraPct(temp);

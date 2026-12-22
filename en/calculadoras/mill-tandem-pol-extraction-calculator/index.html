@@ -177,6 +177,10 @@ function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.
 // Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
 function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
 function menos(a,b){return mas(-a,-b)}
+// Como lec, sin que el redondeo iguale el valor con el limite que no cumple o supera. Igual que Calculos.lecturaFrente.
+function lecF(v,lim,d,m){m=m||4;if(!isFinite(v)||!isFinite(lim)||Math.abs(v-lim)<=1e-9)return lec(v,d,m);
+  for(var k=m;k<=8;k++){var s=lec(v,d,k),x=Number(s);if(isNaN(x))return s;if(x!==lim&&(x<lim)===(v<lim))return s}
+  return(v<lim?"< ":"> ")+lec(lim,d,m)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -206,7 +210,7 @@ function calcMolienda(){
       bxp=op('ml_bxp'),polp=n('ml_polp'),bxm=n('ml_bxm'),imb=n('ml_imb'),maza=n('ml_maza'),bxb=op('ml_bxb');
   var invalido=!(tch>0)||!(fibc>0)||fibc>=100||!(fibb>0)||fibb>100||!(polc>0)||!(maza>0)||!ok(polb)||polb<0||!ok(imb)||imb<0;
   if(invalido){["ml_ext","ml_extr","ml_imbf"].forEach(function(id){set(id,'—')});tabla('ml_det',[]);aviso('ml_w',null);return}
-  var err=polc>100?pon(LBL.av_rango_pol,f(polc,1)):(mas(polc+fibc,100)?pon(LBL.av_pol_fibra,f(polc+fibc,1)):(mas(polb+fibb,100)?pon(LBL.av_pol_fibra,f(polb+fibb,1)):(mas(bxb+fibb,100)?pon(LBL.av_pol_fibra,f(bxb+fibb,1)):null)));
+  var err=polc>100?pon(LBL.av_rango_pol,f(polc,1)):(mas(polc+fibc,100)?pon(LBL.av_pol_fibra,lecF(polc+fibc,100,1,1)):(mas(polb+fibb,100)?pon(LBL.av_pol_fibra,lecF(polb+fibb,100,1,1)):(mas(bxb+fibb,100)?pon(LBL.av_pol_fibra,lecF(bxb+fibb,100,1,1)):null)));
   if(err){["ml_ext","ml_extr","ml_imbf"].forEach(function(id){set(id,'—')});tabla('ml_det',[]);aviso('ml_w',err);return}
   var fibraTh=tch*(fibc/100);
   var imbFibra=(imb/fibc)*100;
@@ -237,16 +241,16 @@ function calcMolienda(){
     [LBL.tchPie,f(tchPie,2)+" "+LBL.uTchPie]
   ]);
   var avisos=[];
-  if(mas(bagCana,100))avisos.push(LBL.avBagazoImposible.replace('{0}',f(bagCana,1)));
+  if(mas(bagCana,100))avisos.push(LBL.avBagazoImposible.replace('{0}',lecF(bagCana,100,1,1)));
   if(falta)avisos.push(LBL.av_molinos_brix_bagazo_dato);
   if(bagMalo)avisos.push(pon(LBL.av_molinos_bagazo_pol_brix,lec(bxb,1),lec(polb,1)));
   if(priMalo)avisos.push(LBL.av_molinos_primario);
   if(extRed<0)avisos.push(pon(LBL.av_molinos_reducida,f(extRed,1)));
-  if(menos(extPol,90))avisos.push(LBL.avExtraccionBaja.replace('{0}',f(extPol,1)));
-  if(menos(imbFibra,200))avisos.push(LBL.avImbBaja.replace('{0}',f(imbFibra,1)));
-  if(mas(imbFibra,350))avisos.push(LBL.avImbAlta.replace('{0}',f(imbFibra,1)));
+  if(menos(extPol,90))avisos.push(LBL.avExtraccionBaja.replace('{0}',lecF(extPol,90,1,1)));
+  if(menos(imbFibra,200))avisos.push(LBL.avImbBaja.replace('{0}',lecF(imbFibra,200,1,1)));
+  if(mas(imbFibra,350))avisos.push(LBL.avImbAlta.replace('{0}',lecF(imbFibra,350,1,1)));
   if(hayBxp&&bxm>0&&mas(Math.abs(bxm-bxmEsperado),0.8))avisos.push(LBL.avBrixDesv.replace('{0}',f(bxm,1)).replace('{1}',f(bxmEsperado,1)));
-  if(hayJP&&mas(jugoPerdido,40))avisos.push(LBL.avJugoAlto.replace('{0}',f(jugoPerdido,1)));
+  if(hayJP&&mas(jugoPerdido,40))avisos.push(LBL.avJugoAlto.replace('{0}',lecF(jugoPerdido,40,1,1)));
   aviso('ml_w', avisos.length?avisos.join("\n\n"):null);
 }
 

@@ -161,6 +161,9 @@ var LBL = {"u_kpa": "kPa", "u_bar": "bar", "u_psi": "psi", "u_kgcm2": "kg/cm²",
 function g(id){return document.getElementById(id)}
 function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Auditoria 03 (I3): "1,500" puede ser 1500 o 1.5. No se adivina: se pregunta y mientras no hay dato.
+// Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
+function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
+function menos(a,b){return mas(-a,-b)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -216,7 +219,7 @@ function calcConversion(){
   var filas;
   if(cat.esp==='temp'){
     var c=cat.unidades[idx].c==='°F'?(val-32)*5/9:val;
-    if(c<-273.15)c=NaN; // por debajo del cero absoluto
+    if(menos(c,-273.15))c=NaN; // por debajo del cero absoluto
     filas=cat.unidades.map(function(u){var v=u.c==='°F'?c*9/5+32:c;return[u.c,f(v,2)]});
   } else if(cat.esp==='conc'){
     // Sin densidad valida no se inventa 1.0: mg/L queda sin valor.
@@ -225,7 +228,7 @@ function calcConversion(){
     if(cat.unidades[idx].k===LBL.u_pct)ppm=val*10000;
     else if(cat.unidades[idx].k===LBL.u_mgl)ppm=val/d;
     else ppm=val;
-    if(ppm<0||ppm>1e6)ppm=NaN; // menos de 0 o mas de 100 %
+    if(ppm<0||mas(ppm,1e6))ppm=NaN; // menos de 0 o mas de 100 %
     filas=cat.unidades.map(function(u){
       var v=u.k===LBL.u_pct?ppm/10000:(u.k===LBL.u_mgl?ppm*d:ppm);
       return[u.k,fA(v,2)];

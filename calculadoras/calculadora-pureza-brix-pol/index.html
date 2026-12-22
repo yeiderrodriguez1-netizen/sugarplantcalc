@@ -147,6 +147,13 @@ function dudosa(s){return /^[+-]?[1-9]\d{0,2},\d{3}$/.test(s)}
 // Comparar un valor calculado con el limite de un aviso, sin el ruido del ultimo digito binario.
 function mas(a,b){return a-b>1e-9*Math.max(1,Math.abs(b))}
 function menos(a,b){return mas(-a,-b)}
+function lec(v,d,m){m=m||4;if(!isFinite(v))return"-";var c=v.toFixed(d);if(Math.abs(v-parseFloat(c))<=1e-9)return c;
+  if(v>0&&v<0.5*Math.pow(10,-m))return"< "+Math.pow(10,-m).toFixed(m);
+  var l=String(parseFloat(v.toFixed(m)));return (l.split(".")[1]||"").length<d?c:l}
+// Como lec, sin que el redondeo iguale el valor con el limite que no cumple o supera. Igual que Calculos.lecturaFrente.
+function lecF(v,lim,d,m){m=m||4;if(!isFinite(v)||!isFinite(lim)||Math.abs(v-lim)<=1e-9)return lec(v,d,m);
+  for(var k=m;k<=8;k++){var s=lec(v,d,k),x=Number(s);if(isNaN(x))return s;if(x!==lim&&(x<lim)===(v<lim))return s}
+  return(v<lim?"< ":"> ")+lec(lim,d,m)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -176,7 +183,7 @@ function calcPureza(){
   var p=pol/bx*100;
   if(pol>bx){set('pz_r','—');aviso('pz_w',LBL.avImposible);return}
   set('pz_r',f(p,1));
-  aviso('pz_w', menos(p,70)?LBL.avBaja.replace('{0}',f(p,1)):null);
+  aviso('pz_w', menos(p,70)?LBL.avBaja.replace('{0}',lecF(p,70,1,1)):null);
 }
 
 var CAMPOS=[];

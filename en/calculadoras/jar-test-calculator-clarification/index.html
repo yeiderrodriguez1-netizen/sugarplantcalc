@@ -183,6 +183,8 @@ function sumaCero(T){try{
     return[p[0]*BigInt(m[1]+m[2]+m[3]),p[1]+Number(m[4]||0)-m[3].length]},[BigInt(1),0])});
   var e=Math.min.apply(null,P.map(function(p){return p[1]}));
   return P.reduce(function(s,p){return s+p[0]*BigInt("1"+"0".repeat(p[1]-e))},BigInt(0))===BigInt(0)}catch(x){return false}}
+// Velocidad igual en el resumen y en el aviso, sin tapar que pasa del maximo.
+function lecV(v,mi,ma){return lecF(v,ma>0&&v>ma?ma:mi,1,2)}
 function op(id){var e=g(id);if(!e||!String(e.value==null?"":e.value).trim())return NaN;var x=n(id);return isNaN(x)?-1:x} // opcional: vacio = NaN; mal escrito = -1 (invalido)
 function pon(s){for(var i=1;i<arguments.length;i++)s=s.split("{"+(i-1)+"}").join(arguments[i]);return s}
 function preguntaComa(e){
@@ -304,7 +306,7 @@ function calcJarras(){
       return a.ppm-b.ppm;
     })[0];
     g('j_row'+cercana.i).classList.add("mejor");
-    var detalle=tf(LBL.cDetalleCercana,cercana.i,lecF(cercana.ntu,TURB_OBJ,0),UNI_TXT,lec(TURB_OBJ,0),lecF(cercana.vel,VEL_MIN,1,2),lec(VEL_MIN,0),lec(cercana.ppm,2));
+    var detalle=tf(LBL.cDetalleCercana,cercana.i,lecF(cercana.ntu,TURB_OBJ,0),UNI_TXT,lec(TURB_OBJ,0),lecV(cercana.vel,VEL_MIN,VEL_MAX),lec(VEL_MIN,0),lec(cercana.ppm,2));
     var encabezado=ningunaVel&&ningunaTurb?tf(LBL.cNingunaAmbas,lecF(mejorVel,VEL_MIN,1,2),lec(VEL_MIN,0),lecF(mejorTurb,TURB_OBJ,0),UNI_TXT,lec(TURB_OBJ,0))
       :(ningunaVel?tf(LBL.cNingunaVel,lec(VEL_MIN,0),lecF(mejorVel,VEL_MIN,1,2)):(ningunaTurb?tf(LBL.cNingunaTurb,lec(TURB_OBJ,0),UNI_TXT,lecF(mejorTurb,TURB_OBJ,0)):LBL.c_ninguna_cruzada));
     var diagnostico=ningunaVel&&ningunaTurb?LBL.aAguasArriba:(ningunaTurb?LBL.aFlocInadecuado:(ningunaVel?LBL.aSubdosis:(validas.every(function(d){return d.ppm===validas[0].ppm})?LBL.a_una_dosis:LBL.a_cruzada)));
@@ -322,13 +324,13 @@ function calcJarras(){
   g('j_row'+mejor.i).classList.add("mejor");
 
   set('j_opt',lec(mejor.ppm,2));
-  var partes=[tf(LBL.cOptima,mejor.i,lecF(mejor.ntu,TURB_OBJ,0),UNI_TXT,lecF(mejor.vel,VEL_MIN,1,2))];
+  var partes=[tf(LBL.cOptima,mejor.i,lecF(mejor.ntu,TURB_OBJ,0),UNI_TXT,lecV(mejor.vel,VEL_MIN,VEL_MAX))];
   if(ok(mejor.lodo))partes.push(tf(LBL.cOptimaLodo,lec(mejor.lodo,0)));
   g('j_com').textContent=partes.join("")+"."+notas;
 
   var ordenadas=validas.slice().sort(function(a,b){return a.ppm-b.ppm});
   var msg=null;
-  if(VEL_MAX>VEL_MIN&&mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,lecF(mejor.vel,VEL_MAX,1,2),lec(VEL_MAX,0));
+  if(VEL_MAX>VEL_MIN&&mejor.vel>VEL_MAX)msg=tf(LBL.aSobredosisVel,lecV(mejor.vel,VEL_MIN,VEL_MAX),lec(VEL_MAX,0));
   else if(ordenadas[0].ppm===ordenadas[ordenadas.length-1].ppm)msg=LBL.a_una_dosis;
   else if(mejor.ppm===ordenadas[ordenadas.length-1].ppm)msg=LBL.bordeSuperior;
   else if(mejor.ppm===ordenadas[0].ppm)msg=LBL.bordeInferior;
